@@ -1,0 +1,36 @@
+2027-01-01T02:00Z|Dino Prizmic|Aleksandr Shevchenko|Group A · Croatia v Kazakhstan|a
+2027-01-01T02:00+|Donna Vekic|Yulia Putintseva|Group A · Croatia v Kazakhstan|w
+2027-01-01T09:00Z|Maja Chwalinska|Belinda Bencic|Group E · Poland v Switzerland|w
+2027-01-01T09:00+|Hubert Hurkacz|Jerome Kym|Group E · Poland v Switzerland|a
+2027-01-01T23:30Z|Diane Parry|Emma Raducanu|Group D · France v Great Britain|w
+2027-01-01T23:30+|Arthur Fils|Arthur Fery|Group D · France v Great Britain|a
+2027-01-02T02:00Z|Elisabetta Cocciaretto|Clara Tauson|Group C · Italy v Denmark|w
+2027-01-02T02:00+|Flavio Cobolli|Holger Rune|Group C · Italy v Denmark|a
+2027-01-02T06:30Z|Linda Noskova|Maria Sakkari|Group B · Czechia v Greece|w
+2027-01-02T06:30+|Jiri Lehecka|Stefanos Tsitsipas|Group B · Czechia v Greece|a
+2027-01-02T09:00Z|Coco Gauff|Yulia Putintseva|Group A · United States v Kazakhstan|w
+2027-01-02T09:00+|Ben Shelton|Aleksandr Shevchenko|Group A · United States v Kazakhstan|a
+2027-01-02T23:30Z|Alexander Blockx|Tomas Martin Etcheverry|Group F · Belgium v Argentina|a
+2027-01-02T23:30+|Elise Mertens|Solana Sierra|Group F · Belgium v Argentina|w
+2027-01-03T02:00Z|Yannick Hanfmann|Jerome Kym|Group E · Germany v Switzerland|a
+2027-01-03T02:00+|Tamara Korpatsch|Belinda Bencic|Group E · Germany v Switzerland|w
+2027-01-03T06:30Z|Talia Gibson|Emma Raducanu|Group D · Australia v Great Britain|w
+2027-01-03T08:00Z|Rinky Hijikata|Arthur Fery|Group D · Australia v Great Britain|a
+2027-01-03T09:00Z|Victoria Mboko|Elisabetta Cocciaretto|Group C · Canada v Italy|w
+2027-01-03T09:00+|Felix Auger-Aliassime|Flavio Cobolli|Group C · Canada v Italy|a
+2027-01-03T23:30Z|Jiri Lehecka|Fabian Marozsan|Group B · Czechia v Hungary|a
+2027-01-03T23:30+|Linda Noskova|Anna Bondar|Group B · Czechia v Hungary|w
+2027-01-04T02:00Z|Hubert Hurkacz|Yannick Hanfmann|Group E · Poland v Germany|a
+2027-01-04T02:00+|Maja Chwalinska|Tamara Korpatsch|Group E · Poland v Germany|w
+2027-01-04T06:30Z|Paula Badosa|Solana Sierra|Group F · Spain v Argentina|w
+2027-01-04T06:30+|Rafael Jodar|Tomas Martin Etcheverry|Group F · Spain v Argentina|a
+2027-01-04T09:00Z|Ben Shelton|Dino Prizmic|Group A · United States v Croatia|a
+2027-01-04T09:00+|Coco Gauff|Donna Vekic|Group A · United States v Croatia|w
+2027-01-04T23:30Z|Maria Sakkari|Anna Bondar|Group B · Greece v Hungary|w
+2027-01-04T23:30+|Stefanos Tsitsipas|Fabian Marozsan|Group B · Greece v Hungary|a
+2027-01-05T02:00Z|Victoria Mboko|Clara Tauson|Group C · Canada v Denmark|w
+2027-01-05T02:00+|Felix Auger-Aliassime|Holger Rune|Group C · Canada v Denmark|a
+2027-01-05T06:30Z|Diane Parry|Talia Gibson|Group D · France v Australia|w
+2027-01-05T08:00Z|Arthur Fils|Rinky Hijikata|Group D · France v Australia|a
+2027-01-05T23:30Z|Elise Mertens|Paula Badosa|Group F · Belgium v Spain|w
+2027-01-05T23:30+|Alexander Blockx|Rafael Jodar|Group F · Belgium v Spain|a

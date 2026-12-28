@@ -1,0 +1,25 @@
+2027-01-04|Bengaluru Open|Bengaluru|125|H
+2027-01-04|Canberra Tennis International|Canberra|125|H
+2027-01-04|BNC Tennis Open|Nouméa|75|H
+2027-01-04|Challenger del Biobío|Los Ángeles|50|C
+2027-01-04|Lexus Nottingham Challenger|Nottingham|50|I
+2027-01-11|Glasgow Challenger|Glasgow|75|I
+2027-01-11|Baton Rouge Challenger|Baton Rouge|50|I
+2027-01-11|Challenger de Tigre|Tigre|50|C
+2027-01-18|Itajaí Open|Itajaí|75|C
+2027-01-18|All In Open|Lyon|75|I
+2027-01-18|Koblenz Open|Koblenz|75|I
+2027-01-18|San Diego Open|San Diego|75|H
+2027-01-25|Open Quimper Bretagne|Quimper|125|I
+2027-01-25|Challenger Concepción|Concepción|100|C
+2027-01-25|Oeiras Indoors|Oeiras|75|I
+2027-01-25|San Diego Challenger|San Diego|75|H
+2027-01-25|Empire Trnava Open|Trnava|50|I
+2027-01-25|Trofeo Città di Cesenatico|Cesenatico|50|I
+2027-02-01|Trofeo Faip-Perrel|Bergamo|125|I
+2027-02-01|Rosario Challenger|Rosario|125|C
+2027-02-01|Queensland International|Brisbane|75|H
+2027-02-01|Cleveland Open|Cleveland|75|I
+2027-02-08|Queensland International II|Brisbane|75|H
+2027-02-08|Monastir Open|Monastir|50|H
+2027-02-08|Chennai Open Challenger|Chennai|50|H
