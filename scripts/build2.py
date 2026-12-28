@@ -1,6 +1,8 @@
 # second half of build.py: ratings, court speed, player totals, files
 import itertools
 os.makedirs(OUT, exist_ok=True)
+for i, c in {"as0h2": "KAZ", "w215713": "AUT"}.items():          # changed country, the source still has the old one
+    if i in P: P[i]["cc"] = c
 W = lambda p, o: (os.makedirs(os.path.dirname(os.path.join(OUT, p)), exist_ok=True), json.dump(o, open(os.path.join(OUT, p), "w"), separators=(",", ":"), ensure_ascii=False))
 # 1. Elo (all matches in time order; surface ratings: hard incl. indoor, clay, grass)
 elo, se, cnt, scn = {}, {}, collections.Counter(), collections.Counter()
