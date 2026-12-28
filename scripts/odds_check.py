@@ -6,14 +6,14 @@ def t(name, url, n=700, f=None):
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r: b = r.read(); print("OK ", name, r.status, r.headers.get("Content-Type"), len(b)); s = f(b) if f else b[:n].decode("utf8", "replace"); print("    ", str(s)[:n].replace("\n", " "))
     except urllib.error.HTTPError as e: print("NO ", name, e.code, e.read()[:100])
     except Exception as e: print("NO ", name, type(e).__name__, str(e)[:120])
-import re
-def around(b, w, n=600, k=2):
-    x = b.decode("utf8", "replace"); return [x[max(0, m.start() - n // 2):m.start() + n // 2] for m in list(re.finditer(w, x))[:k]]
-t("rg list", "https://www.rolandgarros.com/en-us/players", 6000, lambda b: (sorted(set(re.findall(rb'/en-us/players/[^"?#]+', b)))[:12], len(set(re.findall(rb'/en-us/players/[^"?#]+', b))), around(b, "(?i)sinner", 1200, 2), around(b, "(?i)backhand|weight", 800, 2)))
-for u in ("https://www.rolandgarros.com/en-us/players/48760/jannik-sinner", "https://www.rolandgarros.com/en-us/players/jannik-sinner"): t("rg player", u, 5000, lambda b: around(b, "(?i)backhand|height\"|weight\"|handed", 900, 4))
-for u in ("https://www.wtatennis.com/players/324166/elena-rybakina", "https://www.wtatennis.com/players/324166/elena-rybakina/bio"): t("wta page", u, 5000, lambda b: around(b, "(?i)right-handed|backhand|height</|data-height", 700, 4))
-for u in ("https://api.wtatennis.com/tennis/players/324166/year/2026", "https://api.wtatennis.com/tennis/players/324166?expand=metadata", "https://api.wtatennis.com/content/wta/player/en/324166", "https://api.wtatennis.com/tennis/players/324166/bio"): t("wta api", u, 900)
-t("ta", "https://www.tennisabstract.com/cgi-bin/player-classic.cgi?p=AlexanderShevchenko", 1500, lambda b: re.findall(rb"var (\w+) ?= ?([^;]{1,60});", b)[:60])
-t("ta robots", "https://www.tennisabstract.com/robots.txt"); t("rg robots", "https://www.rolandgarros.com/robots.txt"); t("wta robots", "https://www.wtatennis.com/robots.txt")
-t("ausopen", "https://ausopen.com/players", 3000, lambda b: around(b, "(?i)sinner|zverev", 900, 2))
-t("usopen", "https://www.usopen.org/en_US/scores/feeds/2026/players/players.json", 1200); t("wimbledon", "https://www.wimbledon.com/en_GB/scores/feeds/2026/players/players.json", 1200)
+import re, collections
+def wim(b):
+    P = json.loads(b)["players"]; S = [p for p in P if p["last_name"].upper() in ("SINNER", "SHEVCHENKO", "SHELTON", "DJOKOVIC", "ALCARAZ", "ZVEREV", "RYBAKINA", "GAUFF", "SABALENKA", "PRIZMIC")]
+    return len(P), {g: [sum(bool(p[k].strip()) for p in P if p["gender"] == g and p["id"][:3] in ("atp", "wta")) for k in ("height", "weight", "plays", "id")] for g in "MF"}, collections.Counter(p["plays"] for p in P).most_common(12), [(p["id"], p["tv_name"], p["height"], p["weight"], p["plays"], p["birth_date"]) for p in S]
+for y in ("2026", "2025", "2024"): t("wimbledon " + y, f"https://www.wimbledon.com/en_GB/scores/feeds/{y}/players/players.json", 5000, wim)
+def rg(b):
+    x = b.decode(); a = re.search(r"window.__NUXT__=\(function\(([^)]*)\)", x); return len(a.group(1)) if a else None, x[-6000:][:200], [x[m.start() - 500:m.start() + 900] for m in list(re.finditer("weight:", x))[:2]], re.findall(r'hand:"[^"]*"|height:"[^"]*"|weight:"[^"]*"', x)[:20]
+t("rg player", "https://www.rolandgarros.com/en-us/players/39723-j.sinner", 6000, rg)
+for y in ("2026", "2025"): t("usopen " + y, f"https://www.usopen.org/en_US/scores/feeds/{y}/players/players.json", 5000, wim)
+t("ao", "https://prod-scores-api.ausopen.com/players", 2500)
+t("wiki", "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&titles=Jannik_Sinner|Alexander_Shevchenko_(tennis)|Mirra_Andreeva|Ben_Shelton", 5000, lambda b: [(p["title"], re.findall(r"\|\s*(?:plays|height|turnedpro|weight)\s*=.*", p["revisions"][0]["slots"]["main"]["content"])) for p in json.loads(b)["query"]["pages"]])
