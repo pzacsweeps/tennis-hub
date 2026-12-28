@@ -32,7 +32,7 @@ jobs:
           python3 scripts/fixtures.py $T
           python3 scripts/auto.py --mark "${{ steps.c.outputs.due || 'manual' }}"
           sed -i "s/?v=[0-9]*/?v=$(date +%s)/g" index.html
-          mkdir -p _site && cp -r index.html app.js style.css propkit.js propkit.css flags.png icon.svg icon.png data _site/
+          mkdir -p _site && cp -r index.html app.js style.css propkit.js propkit.css flags.png icon.svg icon.png logo.svg data _site/
           git config user.name tennis-hub-bot; git config user.email actions@users.noreply.github.com
           git add state && git commit -qm "Update $(date -u +'%F %H:%M UTC')" && git pull -q --rebase --autostash && git push -q || true
       - if: steps.c.outputs.due != '' || inputs.force
