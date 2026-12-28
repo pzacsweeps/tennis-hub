@@ -34,7 +34,7 @@ jobs:
           sed -i "s/?v=[0-9]*/?v=$(date +%s)/g" index.html
           mkdir -p _site && cp -r index.html app.js style.css propkit.js propkit.css flags.png data _site/
           git config user.name tennis-hub-bot; git config user.email actions@users.noreply.github.com
-          git add state && git commit -qm "Update $(date -u +'%F %H:%M UTC')" && git pull -q --rebase && git push -q || true
+          git add state && git commit -qm "Update $(date -u +'%F %H:%M UTC')" && git pull -q --rebase --autostash && git push -q || true
       - if: steps.c.outputs.due != '' || inputs.force
         uses: actions/upload-pages-artifact@v3
       - if: steps.c.outputs.due != '' || inputs.force

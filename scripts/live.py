@@ -1,13 +1,20 @@
 """Runs after build.py: draws of the tournaments on now or about to start (Wikipedia), today's and tomorrow's matches (ESPN)
 and match prices, first seen and current (The Odds API when ODDS_API_KEY is set, otherwise Kalshi).
 Writes data/live.json, the pages of the running events, and state/odds.json (first prices, kept between runs)."""
-import collections, datetime as dt, json, os, re, sys, unicodedata, urllib.parse, urllib.request
+import collections, datetime as dt, json, os, random, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, "data"); ST = os.path.join(ROOT, "state")
-UA = {"User-Agent": "tennis-hub/1.0 (github.com/pzacsweeps)", "Accept": "application/json"}
+UA = {"User-Agent": "tennis-hub/1.0 (https://github.com/pzacsweeps/tennis-hub)", "Accept": "application/json"}
 
 
 def get(url, **q):
-    with urllib.request.urlopen(urllib.request.Request(url + ("?" + urllib.parse.urlencode(q) if q else ""), headers=UA), timeout=30) as r: return json.load(r)
+    wiki_ = "wikipedia.org" in url
+    for n in range(4):
+        if wiki_: time.sleep(1.5)                                    # Wikipedia limits shared addresses such as GitHub's: go slowly, wait when told to
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url + ("?" + urllib.parse.urlencode(q) if q else ""), headers=UA), timeout=30) as r: return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or n == 3: raise
+            time.sleep(min(60, int(e.headers.get("Retry-After") or 0) or 15 * (n + 1)))
 
 
 def safe(f, *a, **k):
@@ -300,10 +307,12 @@ def main():
         if e["id"] not in have: ev.append([e["id"], e["n"], e["t"], e["y"], e["lv"], e["s"], e["a"], e["b"], e["city"], e["c2"], e["alt"], None, None, e["dr"], None, None])
     # finished women's events of the season: keep their draw pages, build.py completes the results feed with them
     os.makedirs(os.path.join(ST, "draws"), exist_ok=True); todo = [e for e in ev if e[2] == "w" and e[6] > R("meta.json")["wtaBox"] and e[7] < now.date().isoformat() and e[4] not in ("Finals", "Team")]
-    for x in todo:
+    fails = 0; random.shuffle(todo)
+    for x in [x for x in todo if not os.path.exists(os.path.join(ST, "draws", x[0] + ".json"))][:20]:       # a few each run
+        if fails > 3: break
         f = os.path.join(ST, "draws", x[0] + ".json")
         if os.path.exists(f): continue
-        e = R(f"e/{x[0]}.json"); w = safe(wiki, e)
+        e = R(f"e/{x[0]}.json"); w = safe(wiki, e); fails = 0 if w else fails + 1
         if w and any(m and m[0] and m[0][3] or m and m[1] and m[1][3] for m in w[0].get("F", [])): json.dump(w, open(f, "w"), separators=(",", ":"), ensure_ascii=False)
     W("events.json", sorted(ev, key=lambda e: (e[6], e[0])))
     days = [now.date() + dt.timedelta(i) for i in (0, 1)]; boards = [b for d in days for b in (safe(espn, d) or [])]
