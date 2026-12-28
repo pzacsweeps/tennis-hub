@@ -233,13 +233,22 @@ def kalshi_rows(markets, t):
 
 def kalshi():
     out = []
-    for s, t in (("KXATPMATCH", "a"), ("KXWTAMATCH", "w"), ("KXATPCHALLENGERMATCH", "a"), ("KXWTACHALLENGERMATCH", "w")):
+    for s, t in (("KXATPMATCH", "a"), ("KXWTAMATCH", "w"), ("KXATPCHALLENGERMATCH", "a"), ("KXWTACHALLENGERMATCH", "w"), ("KXUNITEDCUPMATCH", None)):
         cur, L = "", []
         for _ in range(10):
             d = safe(get, "https://api.elections.kalshi.com/trade-api/v2/markets", series_ticker=s, status="open", limit=1000, **({"cursor": cur} if cur else {})) or {}
             L += d.get("markets", []); cur = d.get("cursor")
             if not cur: break
         out += kalshi_rows(L, t)
+    return out
+
+
+def prices_of(key, N):
+    """bookmakers first (Grand Slams, 1000 and 500 events), Kalshi for every other match"""
+    out = (safe(odds_api, key) if key else None) or []; pair = lambda r: frozenset(plain(x).split(" ")[-1] for x in r[1:3]); seen = {pair(r) for r in out}
+    for r in safe(kalshi) or []:
+        t = r[0] or next((g for g in "aw" if N.find(g, r[1]) and N.find(g, r[2])), None)       # the United Cup series holds men and women
+        if t and pair(r) not in seen: out.append((t, *r[1:]))
     return out
 
 
@@ -317,7 +326,7 @@ def main():
         if w and any(m and m[0] and m[0][3] or m and m[1] and m[1][3] for m in w[0].get("F", [])): json.dump(w, open(f, "w"), separators=(",", ":"), ensure_ascii=False)
     W("events.json", sorted(ev, key=lambda e: (e[6], e[0])))
     days = [now.date() + dt.timedelta(i) for i in (0, 1)]; boards = [b for d in days for b in (safe(espn, d) or [])]
-    sched = schedule(boards, {d.isoformat() for d in days}, N); key = os.environ.get("ODDS_API_KEY"); prices = (safe(odds_api, key) if key else None) or safe(kalshi) or []
+    sched = schedule(boards, {d.isoformat() for d in days}, N); key = os.environ.get("ODDS_API_KEY"); prices = prices_of(key, N)
     os.makedirs(ST, exist_ok=True); sp = os.path.join(ST, "odds.json"); state = json.load(open(sp)) if os.path.exists(sp) else {}
     rows = merge(sched, prices, state, N, now, act); json.dump(state, open(sp, "w"), separators=(",", ":"), sort_keys=True, ensure_ascii=False)
     first = {}

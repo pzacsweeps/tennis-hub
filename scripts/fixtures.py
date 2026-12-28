@@ -17,4 +17,9 @@ for i, x in enumerate(open("scripts/fixtures_2027.txt", encoding="utf-8").read()
     if not b: miss.append(bn)
     if u[:10] < today or frozenset((a, b)) in have or not a or not b: continue
     live["matches"].append(dict(a=a, b=b, an=by[a][1], bn=by[b][1], ac=by[a][2], bc=by[b][2], day=u[:10], utc=u.replace("+", "Z"), after=u.endswith("+"), r="RR", note=note, ev=t + "2027-9900", evn="United Cup", lv="Team", s="H", tour="atp" if t == "a" else "wta", h2h=h2h(a, b), o=i))
+# prices already seen for these matches (state/odds.json, written by live.py)
+S = json.load(open("state/odds.json")) if os.path.exists("state/odds.json") else {}
+for m in live["matches"]:
+    z = next((v for k, v in S.items() if k.startswith("|".join(sorted((m["a"], m["b"]))) + "|") and abs((dt.date.fromisoformat(k[-10:]) - dt.date.fromisoformat(m["day"])).days) <= 3), None)
+    if z and "cur" not in m: m["open"], m["cur"] = [z["open"][m["a"]], z["open"][m["b"]]], [z["cur"][m["a"]], z["cur"][m["b"]]]
 json.dump(live, open(f, "w"), separators=(",", ":"), ensure_ascii=False); print("fixtures", len(live["matches"]), "not found", miss)
