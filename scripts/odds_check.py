@@ -6,18 +6,14 @@ def t(name, url, n=700, f=None):
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r: b = r.read(); print("OK ", name, r.status, r.headers.get("Content-Type"), len(b)); s = f(b) if f else b[:n].decode("utf8", "replace"); print("    ", str(s)[:n].replace("\n", " "))
     except urllib.error.HTTPError as e: print("NO ", name, e.code, e.read()[:100])
     except Exception as e: print("NO ", name, type(e).__name__, str(e)[:120])
-def kam(b):
-    d = json.loads(b); E = d.get("events", []); return len(E), [(e["event"]["name"], e["event"].get("group"), e["event"].get("start"), [[(o.get("label"), o.get("odds")) for o in x.get("outcomes", [])] for x in e.get("betOffers", [])][:2]) for e in E if "United" in json.dumps(e)][:6], sorted({e["event"].get("group", "") for e in E})[:40]
-for h in ("eu-offering-api.kambicdn.com", "eu-offering.kambicdn.org", "eu1.offering-api.kambicdn.com"):
-    for o in ("ub", "ubuk", "888"): t(f"kambi {h} {o}", f"https://{h}/offering/v2018/{o}/listView/tennis.json?lang=en_GB&market=GB&client_id=2&channel_id=1&useCombined=true", 2500, kam)
-t("bovada", "https://www.bovada.lv/services/sports/event/coupon/events/A/description/tennis?lang=en&preMatchOnly=true", 2500, lambda b: [(x["path"][0]["description"], [(e["description"], [[(o["description"], o["price"]["decimal"]) for o in m["outcomes"]] for g in e["displayGroups"] for m in g["markets"]][:3]) for e in x["events"]][:5]) for x in json.loads(b)][:6])
-for y in ("2026/2026.xlsx", "2026w/2026.xlsx", "2026/2026.zip"): t("tennis-data " + y, "http://www.tennis-data.co.uk/" + y, 100)
-t("atp hero", "https://www.atptour.com/en/-/www/players/hero/s0h2?v=1")
-t("atp page", "https://www.atptour.com/en/players/alexander-shevchenko/s0h2/overview", 200)
-t("wta player", "https://api.wtatennis.com/tennis/players/324166/")
-t("wta ranked", "https://api.wtatennis.com/tennis/players/ranked?page=0&pageSize=5&type=rankSingles&sort=asc&metric=SINGLES")
-t("rg", "https://www.rolandgarros.com/en-us/players", 200)
-t("espn athletes", "https://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/athletes?limit=3")
-t("espn athlete", "https://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/athletes/3623", 1500)
-t("wikidata", "https://query.wikidata.org/sparql?format=json&query=SELECT%20(COUNT(*)%20AS%20%3Fn)%20WHERE%20%7B%3Fp%20wdt%3AP536%20%3Fa.%20%3Fp%20wdt%3AP2048%20%3Fh%7D")
-t("tennisabstract", "https://www.tennisabstract.com/cgi-bin/player-classic.cgi?p=AlexanderShevchenko", 1500)
+import re
+def around(b, w, n=600, k=2):
+    x = b.decode("utf8", "replace"); return [x[max(0, m.start() - n // 2):m.start() + n // 2] for m in list(re.finditer(w, x))[:k]]
+t("rg list", "https://www.rolandgarros.com/en-us/players", 6000, lambda b: (sorted(set(re.findall(rb'/en-us/players/[^"?#]+', b)))[:12], len(set(re.findall(rb'/en-us/players/[^"?#]+', b))), around(b, "(?i)sinner", 1200, 2), around(b, "(?i)backhand|weight", 800, 2)))
+for u in ("https://www.rolandgarros.com/en-us/players/48760/jannik-sinner", "https://www.rolandgarros.com/en-us/players/jannik-sinner"): t("rg player", u, 5000, lambda b: around(b, "(?i)backhand|height\"|weight\"|handed", 900, 4))
+for u in ("https://www.wtatennis.com/players/324166/elena-rybakina", "https://www.wtatennis.com/players/324166/elena-rybakina/bio"): t("wta page", u, 5000, lambda b: around(b, "(?i)right-handed|backhand|height</|data-height", 700, 4))
+for u in ("https://api.wtatennis.com/tennis/players/324166/year/2026", "https://api.wtatennis.com/tennis/players/324166?expand=metadata", "https://api.wtatennis.com/content/wta/player/en/324166", "https://api.wtatennis.com/tennis/players/324166/bio"): t("wta api", u, 900)
+t("ta", "https://www.tennisabstract.com/cgi-bin/player-classic.cgi?p=AlexanderShevchenko", 1500, lambda b: re.findall(rb"var (\w+) ?= ?([^;]{1,60});", b)[:60])
+t("ta robots", "https://www.tennisabstract.com/robots.txt"); t("rg robots", "https://www.rolandgarros.com/robots.txt"); t("wta robots", "https://www.wtatennis.com/robots.txt")
+t("ausopen", "https://ausopen.com/players", 3000, lambda b: around(b, "(?i)sinner|zverev", 900, 2))
+t("usopen", "https://www.usopen.org/en_US/scores/feeds/2026/players/players.json", 1200); t("wimbledon", "https://www.wimbledon.com/en_GB/scores/feeds/2026/players/players.json", 1200)
