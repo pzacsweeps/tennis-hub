@@ -246,7 +246,7 @@ for e, L in bye.items():
         if not i or not j: continue
         m = at.get(frozenset((i, j)))
         if m and (m["sc"] != sc or m["w"] != i) and sc:
-            if m["w"] != i: m["o"] = [m["o"][1], m["o"][0], m["o"][3], m["o"][2]]
+            if m["w"] != i: m["o"] = [m["o"][1], m["o"][0], m["o"][3], m["o"][2]] if m["o"] else None
             m.update(w=i, l=j, sc=sc, ret=ret, r=r); fixed += 1
         elif not m: M.append(dict(e=e, r=r, w=i, l=j, sc=sc, ret=ret, wo=not sc, mn=None, b=None, sw="", sl="", d=None, o=None, feed=1)); added_w += 1
 print("from draw pages: scores corrected", fixed, "matches added", added_w)
@@ -265,7 +265,7 @@ for m in M:
     if not m.get("feed"): continue
     nx = NEXT.get(m["r"])
     if nx and nx in where[(m["e"], m["l"])] and nx not in where[(m["e"], m["w"])]:
-        m["w"], m["l"] = m["l"], m["w"]; m["sc"] = [(b, a, t) for a, b, t in m["sc"]]; m["o"] = [m["o"][1], m["o"][0], m["o"][3], m["o"][2]]; swaps += 1
+        m["w"], m["l"] = m["l"], m["w"]; m["sc"] = [(b, a, t) for a, b, t in m["sc"]]; m["o"] = [m["o"][1], m["o"][0], m["o"][3], m["o"][2]] if m["o"] else None; swaps += 1
     if not m["ret"]:
         done = [x for x in m["sc"] if ended(x[0], x[1])]; won = sum(a > b for a, b, _ in done)
         if won < 2: m["inc"] = 1; inc += 1

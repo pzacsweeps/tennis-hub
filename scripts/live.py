@@ -103,7 +103,7 @@ def draws(txt):
     return {r: md[r] for r in od if r in md}, qd
 
 
-def wiki(ev):
+def wiki(ev, N):
     y, g = ev["a"][:4], "Men" if ev["t"] == "a" else "Women"; seen = []
     for q in (ev["n"], ev["city"]):
         q = re.sub(r"\b(ATP|WTA|Masters 1000|presented by.*|powered by.*)\b", "", q)
@@ -113,7 +113,8 @@ def wiki(ev):
             if t.startswith(y) and re.search(rf"– ({g}'s singles|Singles)$", t, re.I) and set(plain(q).split()) & (set(plain(t).split()) - {"open", "international", "singles", "mens", "womens", "tennis"}): seen.append(t)
     for t in dict.fromkeys(seen):
         md, qd = draws(get("https://en.wikipedia.org/w/api.php", action="parse", page=t, prop="wikitext", format="json", formatversion=2)["parse"]["wikitext"])
-        if md: return md, qd, t
+        who = {x[0] for r in md.values() for m in r for x in (m or []) if x}
+        if md and sum(N.find(ev["t"], n) is not None for n in who) >= 0.4 * len(who): return md, qd, t      # not the men's event of the same town
     return None
 
 
@@ -301,7 +302,7 @@ def main():
     print("running or next", [e["id"] for e in act])
     for e in act:
         if e["lv"] in ("Team",): continue
-        w = safe(wiki, e)
+        w = safe(wiki, e, N)
         if w: overlay(e, w[0], w[1], N); print("  draw", e["id"], w[2], {r: len(x) for r, x in w[0].items()})
         W(f"e/{e['id']}.json", e)
         if e["id"] not in have: ev.append([e["id"], e["n"], e["t"], e["y"], e["lv"], e["s"], e["a"], e["b"], e["city"], e["c2"], e["alt"], None, None, e["dr"], None, None])
@@ -312,7 +313,7 @@ def main():
         if fails > 3: break
         f = os.path.join(ST, "draws", x[0] + ".json")
         if os.path.exists(f): continue
-        e = R(f"e/{x[0]}.json"); w = safe(wiki, e); fails = 0 if w else fails + 1
+        e = R(f"e/{x[0]}.json"); w = safe(wiki, e, N); fails = 0 if w else fails + 1
         if w and any(m and m[0] and m[0][3] or m and m[1] and m[1][3] for m in w[0].get("F", [])): json.dump(w, open(f, "w"), separators=(",", ":"), ensure_ascii=False)
     W("events.json", sorted(ev, key=lambda e: (e[6], e[0])))
     days = [now.date() + dt.timedelta(i) for i in (0, 1)]; boards = [b for d in days for b in (safe(espn, d) or [])]
