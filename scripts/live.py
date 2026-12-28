@@ -2,6 +2,7 @@
 and match prices, first seen and current (The Odds API when ODDS_API_KEY is set, otherwise Kalshi).
 Writes data/live.json, the pages of the running events, and state/odds.json (first prices, kept between runs)."""
 import collections, datetime as dt, json, os, random, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from books import unibet, bovada, turn
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, "data"); ST = os.path.join(ROOT, "state")
 UA = {"User-Agent": "tennis-hub/1.0 (https://github.com/pzacsweeps/tennis-hub)", "Accept": "application/json"}
 
@@ -207,12 +208,16 @@ def book_moves(rec, a, bk, x):
     """each price next to the first one seen for it; x = the listed first player is player a of the row"""
     op = rec.setdefault("bk", {}); out = []
     for b in bk:
-        o = op.setdefault(b["k"], {}); h = b["h2h"] if x else b["h2h"][::-1]; f = o.setdefault("h", dict(zip(sorted((a[0], a[1])), h if a[0] < a[1] else h[::-1]))); r = dict(n=b["n"], h2h=[[f[a[0]], h[0]], [f[a[1]], h[1]]])
-        if b["tot"]:
-            z = b["tot"]; f = o.setdefault(f"t{z['line']}", [z["o"], z["u"]]); r["tot"] = dict(line=z["line"], o=[f[0], z["o"]], u=[f[1], z["u"]])
-        if b["hc"]:
-            z = b["hc"]; l, p, q = (z["line"], z["a"], z["b"]) if x else (-z["line"], z["b"], z["a"]); f = o.setdefault(f"s{l}", [p, q]); r["hc"] = dict(line=l, a=[f[0], p], b=[f[1], q])
-        out.append(r)
+        b = b if x else turn(b); o = op.setdefault(b["k"], {}); h = b["h2h"]; f = o.setdefault("h", dict(zip((a[0], a[1]), h))); q = dict(n=b["n"], h2h=[[f[a[0]], h[0]], [f[a[1]], h[1]]])
+        s = a[0] < a[1]                                             # first prices are kept from the side of the player whose id sorts first
+        for k, c in (("tot", "t"), ("ts", "ts")):
+            z = b.get(k)
+            if z: f = o.setdefault(f"{c}{z['line']}", [z["o"], z["u"]]); q[k] = dict(line=z["line"], o=[f[0], z["o"]], u=[f[1], z["u"]])
+        for k, c in (("hc", "s"), ("sh", "sh")):
+            z = b.get(k)
+            if z: f = o.setdefault(f"{c}{z['line'] if s else 0 - z['line']}", [z["a"], z["b"]] if s else [z["b"], z["a"]]); f = f if s else f[::-1]; q[k] = dict(line=z["line"], a=[f[0], z["a"]], b=[f[1], z["b"]])
+        if b.get("cs"): q["cs"] = {k: [o.setdefault("c" + (k if s else k[::-1]), v), v] for k, v in b["cs"].items()}
+        out.append(q)
     return out
 
 
@@ -244,12 +249,24 @@ def kalshi():
 
 
 def prices_of(key, N):
-    """bookmakers first (Grand Slams, 1000 and 500 events), Kalshi for every other match"""
-    out = (safe(odds_api, key) if key else None) or []; pair = lambda r: frozenset(plain(x).split(" ")[-1] for x in r[1:3]); seen = {pair(r) for r in out}
-    for r in safe(kalshi) or []:
-        t = r[0] or next((g for g in "aw" if N.find(g, r[1]) and N.find(g, r[2])), None)       # the United Cup series holds men and women
-        if t and pair(r) not in seen: out.append((t, *r[1:]))
-    return out
+    """Unibet and Bovada first, then up to three from The Odds API; Kalshi only for a match none of them has"""
+    last = lambda n: plain(n).split(" ")[-1]; out = {}
+    for L in (safe(unibet, get, safe), safe(bovada, get, safe), safe(odds_api, key) if key else None, safe(kalshi)):
+        print("  prices", len(L or []))
+        for r in L or []:
+            t = r[0] or next((g for g in "aw" if N.find(g, r[1]) and N.find(g, r[2])), None); k = (t, frozenset((last(r[1]), last(r[2])))); bk = r[6] if len(r) > 6 else []
+            if not t: continue
+            if k not in out: out[k] = [t, *r[1:6], list(bk)]
+            elif bk and out[k][6]:
+                x = last(r[1]) == last(out[k][1]); have = {b["n"].split(" ")[0] for b in out[k][6]}; out[k][6] += [b if x else turn(b) for b in bk if b["n"].split(" ")[0] not in have]
+    return [tuple(r) for r in out.values()]
+
+
+def book_side(rec, a):
+    """the stored prices of a match, seen from player a"""
+    if rec["who"] == a: return rec["books"]
+    f = lambda z: dict(line=0 - z["line"], a=z["b"], b=z["a"])
+    return [{**b, "h2h": b["h2h"][::-1], **{k: f(b[k]) for k in ("hc", "sh") if k in b}, **({"cs": {k[::-1]: v for k, v in b["cs"].items()}} if "cs" in b else {})} for b in rec["books"]]
 
 
 def merge(sched, prices, state, N, now, active):
@@ -275,12 +292,18 @@ def merge(sched, prices, state, N, now, active):
         old = next((z for z in state if z.startswith(sk) and abs((dt.date.fromisoformat(z[-10:]) - dt.date.fromisoformat(day)).days) <= 3), None)
         rec = state.setdefault(old or sk + day, dict(open={a: p, b: q}, at=now.strftime("%Y-%m-%dT%H:%MZ"))); rec["cur"] = {a: p, b: q}
         if k not in rows:
-            if not (now.date().isoformat() <= day <= (now.date() + dt.timedelta(1)).isoformat()): continue
-            e = event(t, a, b)
-            rows[k] = dict(a=a, b=b, an=x, bn=y, day=day, utc=when if when and "T" in when else None, r=None, ev=e and e["id"], evn=e["n"] if e else "", tour=cls(e, t))
-        z = rows[k]; z["open"] = [rec["open"][z["a"]], rec["open"][z["b"]]]; z["cur"] = [rec["cur"][z["a"]], rec["cur"][z["b"]]]
-        if bk and bk[0]: z["books"] = book_moves(rec, (z["a"], z["b"]), bk[0], z["a"] == a)
-    for z in [z for z in state if (now.date() - dt.date.fromisoformat(z[-10:])).days > 10]: del state[z]
+            if now.date().isoformat() <= day <= (now.date() + dt.timedelta(1)).isoformat():
+                e = event(t, a, b); rows[k] = dict(a=a, b=b, an=x, bn=y, day=day, utc=when if when and "T" in when else None, r=None, ev=e and e["id"], evn=e["n"] if e else "", tour=cls(e, t))
+        z = rows.get(k)
+        if bk and bk[0]:
+            rec["who"] = a; rec["books"] = book_moves(rec, (a, b), bk[0], True); f = rec["books"][0]["h2h"]; rec["open"] = {a: f[0][0], b: f[1][0]}
+        if not z: continue
+        z["open"] = [rec["open"][z["a"]], rec["open"][z["b"]]]; z["cur"] = [rec["cur"][z["a"]], rec["cur"][z["b"]]]
+        if rec.get("books"): z["books"] = book_side(rec, z["a"])
+    # played matches: only the first and the last price stay, for a history of our own
+    f = os.path.join(ST, "odds_log.json"); log = json.load(open(f)) if os.path.exists(f) else {}
+    for z in [z for z in state if (now.date() - dt.date.fromisoformat(z[-10:])).days > 3]: v = state.pop(z); log[z] = [v["open"], v["cur"]]
+    json.dump(log, open(f, "w"), separators=(",", ":"), sort_keys=True)
     for z in rows.values():
         e = next((e for e in active if e["id"] == z["ev"]), None); z["ac"], z["bc"] = (N.n[i][2] if i in N.n else None for i in (z["a"], z["b"]))
         z["s"], z["lv"] = (e["s"], e["lv"]) if e else ("H", "250"); z["h2h"] = meetings(z["a"], z["b"])

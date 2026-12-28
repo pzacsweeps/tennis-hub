@@ -1,6 +1,6 @@
 """Matches announced before the live feeds carry them (scripts/fixtures_2027.txt) -> added to data/live.json. "+" after the time means: follows the match before it."""
 import datetime as dt, json, os, sys
-sys.path.insert(0, "scripts"); from live import Names
+sys.path.insert(0, "scripts"); from live import Names, book_side
 today = sys.argv[1]; pl = json.load(open("data/players.json")); N = Names(pl); by = {p[0]: p for p in pl}; f = "data/live.json"
 live = json.load(open(f)) if os.path.exists(f) else dict(at="", matches=[]); have = {frozenset((m["a"], m["b"])) for m in live["matches"]}; miss = []
 
@@ -22,4 +22,5 @@ S = json.load(open("state/odds.json")) if os.path.exists("state/odds.json") else
 for m in live["matches"]:
     z = next((v for k, v in S.items() if k.startswith("|".join(sorted((m["a"], m["b"]))) + "|") and abs((dt.date.fromisoformat(k[-10:]) - dt.date.fromisoformat(m["day"])).days) <= 3), None)
     if z and "cur" not in m: m["open"], m["cur"] = [z["open"][m["a"]], z["open"][m["b"]]], [z["cur"][m["a"]], z["cur"][m["b"]]]
+    if z and z.get("books") and "books" not in m: m["books"] = book_side(z, m["a"])
 json.dump(live, open(f, "w"), separators=(",", ":"), ensure_ascii=False); print("fixtures", len(live["matches"]), "not found", miss)
