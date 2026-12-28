@@ -18,6 +18,23 @@ for t in cal:
             if c in nk((t.get("venue") or "") + " " + (t.get("city") or "") + " " + t["name"]): t["tier"] = v; t["headline_tier"] = v
 for a, b, n, c, s in (("2027-06-14", "2027-06-20", "HSBC Championships", "London", "Grass"), ("2027-09-29", "2027-10-05", "China Open", "Beijing", "Hard")):
     if not any(t["tour"] == "ATP" and t["start"] == a and not t.get("projected") and c in str(t) for t in cal): cal.append(dict(start=a, end=b, name=n, city=c, tour="ATP", tier="ATP 500", surface=s))
+import collections, collections.abc
+import pycountry
+IOC = {"GER": "DE", "SUI": "CH", "NED": "NL", "POR": "PT", "CRO": "HR", "DEN": "DK", "GRE": "GR", "BUL": "BG", "SLO": "SI", "LAT": "LV", "RSA": "ZA", "CHI": "CL", "PAR": "PY", "URU": "UY", "PHI": "PH", "INA": "ID", "MAS": "MY", "VIE": "VN", "UAE": "AE", "KSA": "SA", "PUR": "PR", "GUA": "GT", "ESA": "SV", "MON": "MC", "BRN": "BH"}
+CITY = {"los angeles": "CL", "pune": "IN", "perth": "AU", "bergamo": "IT", "hua hin": "TH", "foggia": "IT", "miami": "US", "manila": "PH"}
+
+
+def land(t, city, p):
+    """ISO code of the country: named by the calendar, else last season's edition, else a few towns by hand"""
+    if "hong kong" in city.lower(): return "HK"
+    x = (t.get("country") or city.rpartition(",")[2] if "," in city or t.get("country") else "").strip()
+    if len(x) == 3 and x.isupper():
+        c = pycountry.countries.get(alpha_3=x); c = IOC.get(x) or (c and c.alpha_2)
+        if c: return c
+    c = pycountry.countries.get(name=x) if x else None
+    return c.alpha_2 if c else {"United States": "US", "Great Britain": "GB", "Czech Republic": "CZ", "Turkey": "TR", "South Korea": "KR"}.get(x) or CITY.get(nk(city.split(",")[0]).strip()) or (p[9] if p else None)
+
+
 newest = {}
 for e in ev:
     k = (e[2], e[0].split("-", 1)[1])
@@ -41,7 +58,7 @@ for t in cal:
         k = (tour, t["start"], p[0] if p else t["name"])
         if k in seen: continue
         seen.add(k); nm = re.sub(r"\s+(presented|présenté|presentado|powered) (by|par|por) .*|\s+by .*|^20\d\d\s+|\s+20\d\d\b|\s+·.*|\s+- 's$", "", t["name"], flags=re.I); nm = nm.title() if nm.isupper() else nm
-        out.append([nm, "125" if g == "w" and low else "ch" if low else "wta" if g == "w" else "atp", "Grand Slam" if "Slam" in tier else "Team" if tier == "Team" else (("WTA " if g == "w" else "ATP ") + p[4] if p and p[4].isdigit() and tier[:3] != ("WTA" if g == "w" else "ATP") and not low else tier), {"C": "C", "I": "I"}.get({"Clay": "C", "Indoor": "I"}.get(t.get("surface")) or (p[5] if p else ""), p[5] if p else None) or {"Clay": "C", "Grass": "G", "Indoor": "I"}.get(t.get("surface"), "H"), t["start"], t["end"], re.sub(r",.*", "", city) or (p[8] if p else ""), p[0] if p else None, bool(t.get("projected")), p[10] if p else None, p[11] if p else None, p[12] if p else None, p[14] if p else None, p[15] if p else None])
+        out.append([nm, "125" if g == "w" and low else "ch" if low else "wta" if g == "w" else "atp", "Grand Slam" if "Slam" in tier else "Team" if tier == "Team" else (("WTA " if g == "w" else "ATP ") + p[4] if p and p[4].isdigit() and tier[:3] != ("WTA" if g == "w" else "ATP") and not low else tier), {"C": "C", "I": "I"}.get({"Clay": "C", "Indoor": "I"}.get(t.get("surface")) or (p[5] if p else ""), p[5] if p else None) or {"Clay": "C", "Grass": "G", "Indoor": "I"}.get(t.get("surface"), "H"), t["start"], t["end"], re.sub(r",.*", "", city) or (p[8] if p else ""), p[0] if p else None, bool(t.get("projected")), p[10] if p else None, p[11] if p else None, p[12] if p else None, p[14] if p else None, p[15] if p else None, land(t, city, p)])
 sure = {(x[1], x[7]) for x in out if x[7] and not x[8]}; out = [x for x in out if not (x[8] and (x[1], x[7]) in sure)]      # expected entry of an event that is confirmed elsewhere
 out.sort(key=lambda x: x[4]); json.dump(out, open("data/next.json", "w"), separators=(",", ":"), ensure_ascii=False); print(len(out), sum(1 for x in out if x[7]))
 import os

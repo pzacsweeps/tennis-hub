@@ -1,8 +1,11 @@
 # second half of build.py: ratings, court speed, player totals, files
 import itertools
 os.makedirs(OUT, exist_ok=True)
-for i, c in {"as0h2": "KAZ", "w215713": "AUT"}.items():          # changed country, the source still has the old one
+# the country a player represents, from the official ranking lists (written by rankings.py)
+NAT = json.load(open(os.path.join(ROOT, "state", "nations.json"))) if os.path.exists(os.path.join(ROOT, "state", "nations.json")) else {}
+for i, c in NAT.items():
     if i in P: P[i]["cc"] = c
+for p in P.values(): p["cc"] = {"COR": "KOR", "NMI": "MNP", "POC": ""}.get(p["cc"], p["cc"] or "")
 W = lambda p, o: (os.makedirs(os.path.dirname(os.path.join(OUT, p)), exist_ok=True), json.dump(o, open(os.path.join(OUT, p), "w"), separators=(",", ":"), ensure_ascii=False))
 # 1. Elo (all matches in time order; surface ratings: hard incl. indoor, clay, grass)
 elo, se, cnt, scn = {}, {}, collections.Counter(), collections.Counter()
@@ -80,8 +83,13 @@ FIX = {"washington": ("Washington, D.C.", "US"), "washingtondc": ("Washington, D
 miss = collections.Counter()
 
 
+# the country where the feed gives only a town that has a bigger namesake, or no town at all
+C2X = {"valencia": "ES", "santacruz": "BO", "bali": "ID", "bol": "HR", "grado": "IT", "biel": "CH", "antwerp": "BE", "hanover": "DE", "andorra": "AD", "tenerife": "ES", "mauthausen": "AT", "danubeupperaustriaopen": "AT", "kozerki": "PL", "szekesfehevar": "HU", "kachreti": "GE",
+       "unitedcup": "AU", "ameliaisland": "US", "belgianopen": "BE", "hopeisland": "AU", "japanopen": "JP", "japanopentokyo": "JP", "kremlincup": "RU", "portschach": "AT", "warrnambool": "AU", "victoria": "AU"}
+
+
 def place(city, cc):
-    city = re.sub(r"( 125K?)?( \d)?$", "", city); k = nk(city); c2 = iso2(cc)
+    city = re.sub(r"( 125K?)?( \d)?$", "", city); k = nk(city); c2 = iso2(cc) or C2X.get(k)
     if k in FIX: k, c2 = nk(FIX[k][0]), FIX[k][1]
     L = [c for c in byc.get(k, []) if not c2 or c.country_code == c2]
     L = [c for c in L if k in (nk(c.name), nk(c.asciiname))] or L          # the real name before a nickname
@@ -96,6 +104,17 @@ for e in E.values():
     k = (e["city"], e["cc"])
     if e["y"] >= EVENTS_FROM and k not in VEN: VEN[k] = place(*k)
 print("venues", len(VEN), "without altitude", len(miss), list(miss) if os.environ.get("MISS") else "")
+PLC = {}
+
+
+def land(e):
+    """ISO code of the country an event is played in"""
+    k = (e["city"], e["cc"])
+    if k not in PLC: v = VEN.get(k) or (place(*k) if " vs " not in e["city"] and "BJK" not in e["city"] else None); PLC[k] = ("HK" if "hongkong" in nk(e["city"]) else None) or iso2(e["cc"]) or (v or {}).get("c2") or C2X.get(nk(re.sub(r"( 125K?)?( \d)?$", "", e["city"])))
+    return PLC[k]
+
+
+for e in E.values(): e["c2"] = land(e)
 # 4. totals per player: one list of counts per period and surface
 F = "W L sw sl gw gl tw tl dw dl mn nm n ace df sp in1 w1 w2 sg bs bf oace odf rp ri rw1 rw2 rg bc bo f1w f1l cb f0 st s0 RW RL LW LL FW FL UW UL pr prn gt gn".split(); FI = {k: i for i, k in enumerate(F)}
 Y0, L0 = dt.date(TODAY.year if TODAY.month > 1 else TODAY.year, 1, 1), TODAY - dt.timedelta(364)
@@ -174,7 +193,7 @@ R3 = lambda v: None if v is None else round(v, 2)
 WOP = collections.defaultdict(list)                                # matches given up before the start
 for k, L in byev.items():
     for m in L:
-        if m.get("wo") and k in E and m["l"] in use: WOP[m["l"]].append([E[k]["a"].isoformat(), k if k in evs else None, E[k]["n"], E[k]["s"], E[k]["lv"], m["r"], m["w"] if m["w"] in use else None, P[m["w"]]["n"], P[m["w"]]["cc"]])
+        if m.get("wo") and k in E and m["l"] in use: WOP[m["l"]].append([E[k]["a"].isoformat(), k if k in evs else None, E[k]["n"], E[k]["s"], E[k]["lv"], m["r"], m["w"] if m["w"] in use else None, P[m["w"]]["n"], P[m["w"]]["cc"], E[k]["c2"]])
 for v in WOP.values(): v.sort(key=lambda z: z[0], reverse=True)
 seen_h = collections.Counter()                                     # meetings before each match
 for m in M: a, b = (m["w"], m["l"]); m["h2h"] = [seen_h[(a, b)], seen_h[(b, a)]]; seen_h[(a, b)] += 1
@@ -185,7 +204,7 @@ for i in use:
     for m, won in reversed(PM[i]):
         e = E[m["e"]]; op = m["l"] if won else m["w"]; o = m["o"] or [None] * 4
         ms.append([m["day"].isoformat() if m["d"] else m["day"].isoformat()[:7], m["e"] if m["e"] in evs else None, mid.get(id(m)), e["n"], e["s"], e["lv"], m["r"], op if op in use else None, P[op]["n"], P[op]["cc"], P[op]["hand"], won, SC(m["sc"] if won else [(b, a, t) for a, b, t in m["sc"]]) + (" ret." if m["ret"] else "…" if m.get("inc") else ""),
-            R3(o[0] if won else o[1]), R3(o[1] if won else o[0]), R3(o[2] if won else o[3]), R3(o[3] if won else o[2]), [*(m["b"][0 if won else 1][:9]), *(m["b"][1 if won else 0][:9])] if m["b"] else 0, e["ser"], m["mn"], 1 if m["r"][0] == "Q" and m["r"] != "QF" else 0])
+            R3(o[0] if won else o[1]), R3(o[1] if won else o[0]), R3(o[2] if won else o[3]), R3(o[3] if won else o[2]), [*(m["b"][0 if won else 1][:9]), *(m["b"][1 if won else 0][:9])] if m["b"] else 0, e["ser"], m["mn"], 1 if m["r"][0] == "Q" and m["r"] != "QF" else 0, e["c2"]])
     t = i[0]
     W(f"p/{i}.json", dict(id=i, n=p["n"], cc=p["cc"], age=age, dob=p["dob"], hand=p["hand"], bh=p["bh"], ht=p["ht"], wt=p["wt"], pro=p["pro"], birth=p["birth"], res=p["res"],
         elo=[round(elo[i]), rankE[t].get(i), *itertools.chain(*[(SEL(i, g), rankE[t + g].get(i)) for g in "HCG"])], titles=sum(1 for m, w in PM[i] if w and m["r"] == "F" and E[m["e"]]["lv"] != "Team"), wo=WOP.get(i, []), m=ms))
@@ -229,9 +248,9 @@ for k, e in evs.items():
     ms = [[m["w"], m["l"], m["r"], SC(m["sc"]) + (" ret." if m["ret"] else "…" if m.get("inc") else ""), m["d"].date().isoformat() if m["d"] else None, m["mn"], m["b"], [R3(x) for x in m["o"]] if m["o"] else None, m.get("h2h")] for m in L]
     q = draw(L, ["Q1", "Q2", "Q3"], None); mainr = [r for r in ("R128", "R64", "R32", "R16", "QF", "SF", "F")]
     n1 = sum(m["r"] in mainr for m in L); e["dr"] = e["dr"] or max([n1 + 1] + [E[x]["dr"] for x in series[e["ser"]] if E[x]["y"] == e["y"] - 1 and E[x]["lv"] == e["lv"] and E[x]["dr"] < 129])
-    e["v"] = v; e["city"] = re.sub(r" 125K?( \d)?$", "", e["city"]); W(f"e/{k}.json", dict(id=k, t=e["t"], n=e["n"], y=e["y"], ser=e["ser"], city=e["city"], cc=e["cc"], c2=v.get("c2"), alt=v.get("alt"), tz=v.get("tz"), s=e["s"], lv=e["lv"], a=e["a"].isoformat(), b=e["b"].isoformat(), dr=e["dr"], pm=e["pm"], cur=e["cur"], sp=speed.get(k), spl=lab(k),
+    e["v"] = v; e["city"] = re.sub(r" 125K?( \d)?$", "", e["city"]); W(f"e/{k}.json", dict(id=k, t=e["t"], n=e["n"], y=e["y"], ser=e["ser"], city=e["city"], cc=e["cc"], c2=e["c2"], alt=v.get("alt"), tz=v.get("tz"), s=e["s"], lv=e["lv"], a=e["a"].isoformat(), b=e["b"].isoformat(), dr=e["dr"], pm=e["pm"], cur=e["cur"], sp=speed.get(k), spl=lab(k),
         pl=pl, m=ms, md=draw(L, mainr, None), qd=q, rr=[mid[id(m)] for m in L if m["r"] in ("RR", "BR")], past=past, hist=hist))
-W("events.json", [[k, e["n"], e["t"], e["y"], e["lv"], e["s"], e["a"].isoformat(), e["b"].isoformat(), e["city"], e["v"].get("c2"), e["v"].get("alt"), speed.get(k), lab(k), e["dr"], next((P[m["w"]]["n"] for m in byev[k] if m["r"] == "F"), None), next((m["w"] for m in byev[k] if m["r"] == "F" and m["w"] in use), None)] for k, e in sorted(evs.items(), key=lambda x: (x[1]["a"], x[0]))])
+W("events.json", [[k, e["n"], e["t"], e["y"], e["lv"], e["s"], e["a"].isoformat(), e["b"].isoformat(), e["city"], e["c2"], e["v"].get("alt"), speed.get(k), lab(k), e["dr"], next((P[m["w"]]["n"] for m in byev[k] if m["r"] == "F"), None), next((m["w"] for m in byev[k] if m["r"] == "F" and m["w"] in use), None)] for k, e in sorted(evs.items(), key=lambda x: (x[1]["a"], x[0]))])
 W("players.json", [[i, P[i]["n"], P[i]["cc"], rankE[i[0]].get(i), round(elo[i]), P[i]["hand"], TODAY.year - int(P[i]["dob"][:4]) if P[i]["dob"] else None, sum(T[(i, "Y", "A")][:1]) if (i, "Y", "A") in T else 0, T[(i, "Y", "A")][1] if (i, "Y", "A") in T else 0] for i in sorted(use, key=lambda i: (rankE[i[0]].get(i) or 9999, -elo[i]))])
 days = collections.defaultdict(list)
 for k, e in evs.items():
