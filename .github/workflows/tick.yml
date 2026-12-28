@@ -38,4 +38,10 @@ jobs:
       - if: steps.c.outputs.due != '' || inputs.force
         uses: actions/upload-pages-artifact@v3
       - if: steps.c.outputs.due != '' || inputs.force
+        id: d1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.d1.outcome == 'failure'              # GitHub sometimes needs a moment to see the upload
+        run: sleep 45
+      - if: steps.d1.outcome == 'failure'
         uses: actions/deploy-pages@v4
