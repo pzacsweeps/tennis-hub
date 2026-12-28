@@ -1,0 +1,11 @@
+name: Odds check
+# By hand: lists which bookmakers and markets have prices for the next matches.
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/odds_check.py
+        env: {ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}"}
