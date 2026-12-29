@@ -365,6 +365,8 @@ async function pgProps(a, b, ev, mi) {
 const PRS = [['L', 'Last 52 weeks'], ...[0, 1, 2].map(i => { const y = String(new Date().getFullYear() - i); return [y, y]; }), ['T', 'Career']], keepY = () => { const y = scrollY, x = $('.pc-m')?.scrollLeft || 0; Promise.resolve(again()).then(() => { scrollTo(0, y); if ($('.pc-m')) $('.pc-m').scrollLeft = x; }); };
 
 // ---------- routes ----------
+// the title: today's schedule, all tours and tournaments, singles
+$('.brand').addEventListener('click', e => { e.preventDefault(); Object.assign(S, { sd: 's', g: 'all', cat: 'all', dsf: 'A', dq: '', wk: 0 }); save(); if (location.hash === '#/s') { again(); scrollTo(0, 0); } else location.hash = '#/s'; });
 const NAV = [['s', 'Schedule'], ['rank', 'Rankings'], ['h', 'Head to Head'], ['players', 'Players']];
 let again = () => {}, tick = 0;
 const PG = { s: p => pgSchedule(p[1]), cal: () => pgTours(), rank: () => pgRank(), t: p => pgTour(p[1], p[2]), players: () => pgPlayers(), p: p => pgPlayer(p[1]), m: p => pgMatches(p[1], p[2], p[3], p[4]), dh: p => pgDH(p[1], p[2], p[3]), h: p => pgH2H(p[1], p[2], p[3], p[4] != null ? +p[4] : null), c: p => pgProps(p[1], p[2], p[3], p[4] != null ? +p[4] : null) };
@@ -376,7 +378,9 @@ function tabTitle(k, p) {
 }
 async function route() {
   close(); const p = location.hash.replace(/^#\/?/, '').split('/'), k = PG[p[0]] ? p[0] : 's', top = k === 'p' || k === 'm' ? 'players' : k === 't' || k === 'cal' ? 's' : k === 'c' || k === 'dh' ? 'h' : k, me = ++tick;
-  const links = NAV.map(([v, l]) => `<a class="${v === top ? 'on' : ''}" href="#/${v}"${v === top ? ' aria-current="page"' : ''}>${l}</a>`).join(''); $('#topnav').innerHTML = $('#bar').innerHTML = links;
+  // Head to Head in the menu: from any other page the last matchup, on the comparison; from the comparison itself an empty one
+  if ('hc'.includes(k) && p[1] && p[2] && p[1] !== '-' && p[2] !== '-') { S.lh = ['h', ...p.slice(1)].join('/'); save(); } else if (k === 'dh' && p[1] && p[2] && !/(^|\+)(-|$|\+)/.test(p[1] + '+' + p[2])) { S.lh = p.join('/'); save(); }
+  const links = NAV.map(([v, l]) => `<a class="${v === top ? 'on' : ''}" href="#/${v === 'h' && k !== 'h' && k !== 'dh' && S.lh || v}"${v === top ? ' aria-current="page"' : ''}>${l}</a>`).join(''); $('#topnav').innerHTML = $('#bar').innerHTML = links;
   again = () => Promise.resolve(PG[k](p)).then(() => { main.querySelectorAll('select').forEach(x => x.onchange = () => onSeg(x.name, x.name === 'yr' ? +x.value : x.value)); });
   try { if (!META) { let rk; [META, FLG, rk] = await Promise.all([get('meta.json'), get('flags.json'), get('rk.json')]); RK = rk; RKD = await opt('rkd.json') || {}; const lv = await opt('live.json'); (lv?.doubles || []).forEach(m => { if (m.utc) m.day = lday(m.utc); }); (lv?.matches || []).forEach(m => { if (m.utc) m.day = lday(m.utc); }); } if (me !== tick) return; await again(); }
   catch (e) { main.innerHTML = '<p class="empty">This page could not be loaded. <a href="#/s">Back to the schedule</a></p>'; if (typeof e !== 'number') throw e; }
