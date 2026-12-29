@@ -1,0 +1,2844 @@
+1|Harri Heliovaara|FIN|8530
+1|Henry Patten|GBR|8530
+3|Christian Harrison|USA|6890
+3|Neal Skupski|GBR|6890
+5|Marcelo Arevalo|ESA|6000
+6|Mate Pavic|CRO|6000
+7|Horacio Zeballos|ARG|5530
+8|Marcel Granollers|ESP|5530
+9|Kevin Krawietz|GER|5340
+10|Andrea Vavassori|ITA|5140
+11|Tim Puetz|GER|5070
+12|Albano Olivetti|FRA|4930
+13|Theo Arribage|FRA|4930
+14|Simone Bolelli|ITA|4840
+15|Neil Oberleitner|AUT|3975
+16|Lucas Miedler|AUT|3750
+17|Orlando Luz|BRA|3735
+17|Rafael Matos|BRA|3735
+19|Guido Andreozzi|ARG|3730
+20|Manuel Guinard|FRA|3730
+21|Marc Polmans|AUS|3145
+22|Julian Cash|GBR|3130
+22|Lloyd Glasspool|GBR|3130
+24|Nikola Mektic|CRO|2970
+25|Fabien Reboul|FRA|2960
+26|Sadio Doumbia|FRA|2930
+27|Austin Krajicek|USA|2820
+28|Edouard Roger-Vasselin|FRA|2660
+29|Pierre-Hugues Herbert|FRA|2650
+30|Hugo Nys|MON|2555
+31|JJ Tracy|USA|2335
+32|Francisco Cabral|POR|2330
+33|Constantin Frantzen|GER|2330
+34|Jakob Schnaitter|GER|2315
+34|Mark Wallner|GER|2315
+36|Patrik Rikl|CZE|2245
+37|Quentin Halys|FRA|2095
+38|Robin Haase|NED|2080
+39|Jan Zielinski|POL|2040
+40|Petr Nouza|CZE|2040
+41|Adam Pavlasek|CZE|2035
+42|Sander Arends|NED|2025
+43|Andre Goransson|SWE|1965
+44|Luke Johnson|GBR|1965
+45|Robert Galloway|USA|1855
+46|Ryan Seggerman|USA|1815
+47|Yuki Bhambri|IND|1795
+48|Alexander Erler|AUT|1780
+49|David Pel|NED|1745
+50|N.Sriram Balaji|IND|1685
+51|Robert Cash|USA|1600
+52|Bart Stevens|NED|1570
+53|Marcelo Melo|BRA|1555
+54|Andres Molteni|ARG|1495
+55|Jakub Paul|SUI|1477
+56|Evan King|USA|1470
+57|Theodore Winegar|USA|1451
+58|Maximo Gonzalez|ARG|1420
+59|Vasil Kirkov|USA|1347
+60|Jason Kubler|AUS|1275
+61|Jean-Julien Rojer|NED|1275
+62|Romain Arneodo|MON|1262
+63|Hendrik Jebens|GER|1210
+64|Ray Ho|TPE|1202
+65|Andrew Paulson|CZE|1183
+66|Marcus Willis|GBR|1180
+67|Sem Verbeek|NED|1180
+68|Finn Reynolds|NZL|1180
+69|James Watt|NZL|1180
+70|Patrik Trhac|USA|1159
+71|Matej Vocel|CZE|1156
+72|Sander Gille|BEL|1155
+73|Niki Kaliyanda Poonacha|IND|1140
+74|Arthur Reymond|FRA|1136
+75|Rajeev Ram|USA|1125
+76|Michael Venus|NZL|1125
+77|Luca Sanchez|FRA|1115
+78|David Stevenson|GBR|1112
+79|Filip Pieczonka|POL|1105
+80|Marcelo Demoliner|BRA|1090
+81|Miguel Reyes-Varela|MEX|1087
+82|Ivan Liutarevich||1084
+83|Tomas Martin Etcheverry|ARG|1080
+84|Kaito Uesugi|JPN|1057
+85|Nathaniel Lammons|USA|1026
+86|Mariano Kestelboim|ARG|1025
+87|Ariel Behar|URU|1006
+88|Nicolas Barrientos|COL|1003
+89|Diego Hidalgo|ECU|993
+90|Stefan Latinovic|SRB|993
+91|John-Patrick Smith|AUS|988
+92|Jackson Withrow|USA|986
+93|Alexander Donski|BUL|983
+94|Gonzalo Escobar|ECU|965
+95|John Peers|AUS|947
+96|Milos Karol|SVK|932
+97|Arthur Rinderknech|FRA|930
+98|Jarno Jans|NED|929
+99|Mac Kiger|USA|926
+100|Adam Heinonen|SWE|913
+101|Reese Stalder|USA|911
+102|Fernando Romboli|BRA|905
+103|Aleksandar Kovacevic|USA|900
+104|Santiago Gonzalez|MEX|890
+105|Benjamin Kittay|USA|886
+106|Marcelo Zormann|BRA|885
+107|Alexander Zverev|GER|860
+108|Erik Grevelius|SWE|857
+109|Nino Serdarusic|CRO|857
+110|Anirudh Chandrasekar|IND|852
+111|Pruchya Isaro|THA|850
+112|Tiago Pereira|POR|845
+113|Inigo Cervantes|ESP|838
+114|Thijmen Loof|NED|832
+115|Joao Fonseca|BRA|825
+116|Piotr Matuszewski|POL|821
+117|Daniel Cukierman|ISR|809
+118|Karol Drzewiecki|POL|801
+119|Valentin Vacherot|MON|800
+120|Benjamin Winter Lopez|ESP|800
+121|Joshua Paris|GBR|788
+122|Francisco Cerundolo|ARG|765
+123|Trey Hilderbrand|USA|760
+124|Admir Kalender|CRO|758
+125|Joran Vliegen|BEL|754
+126|Siddhant Banthia|IND|752
+127|Denys Molchanov|UKR|750
+128|Thanasi Kokkinakis|AUS|740
+129|Michael Vrbensky|CZE|732
+130|JiSung Nam|KOR|728
+131|Blake Bayldon|AUS|696
+132|Federico Zeballos|BOL|694
+133|Alexandru Jecan|ROU|690
+134|Eduardo Ribeiro|BRA|685
+135|Szymon Walkow|POL|683
+136|David Poljak|CZE|677
+137|Sergio Martos Gornes|ESP|646
+138|Mili Poljicak|CRO|626
+139|Jake Delaney|AUS|622
+140|Ajeet Rai|NZL|622
+141|Patrik Niklas-Salminen|FIN|619
+142|Filip Duda|CZE|607
+143|Szymon Kielan|POL|606
+144|Bogdan Pavel|ROU|580
+145|Boris Arias|BOL|571
+146|Ignacio Carou|URU|568
+147|Santiago Rodriguez Taverna|ARG|560
+148|Mario Mansilla Diez|ESP|553
+149|Niels Visker|NED|549
+150|Takeru Yuzuki|JPN|546
+151|Arjun Kadhe|IND|538
+152|David Vega Hernandez|ESP|535
+153|Maximilian Neuchrist|AUT|526
+154|Cleeve Harper|CAN|524
+155|Ben Shelton|USA|520
+156|Thomas Fancutt|AUS|516
+157|Kai Wehnelt|GER|516
+158|George Goldhoff|USA|514
+159|Tom Hands|GBR|510
+160|Daniel Milavsky|USA|504
+161|Younes Lalami|MAR|501
+162|Karl Poling|USA|495
+163|Tim Ruehl|GER|489
+164|Calum Puttergill|AUS|483
+165|Andy Andrade|ECU|470
+166|Constantin Bittoun Kouzmine|FRA|469
+167|Finn Bass|GBR|468
+168|Oskar Brostrom Poulsen|DEN|465
+169|Mick Veldheer|NED|464
+170|Jason Jung|TPE|463
+171|Scott Duncan|GBR|460
+172|Tallon Griekspoor|NED|450
+173|Botic van de Zandschulp|NED|450
+174|Ben Jones|GBR|450
+175|Johannes Ingildsen|DEN|448
+176|Facundo Mena|ARG|445
+177|Francesco Forti|ITA|445
+178|Alan Magadan|MEX|443
+179|Alejandro Tabilo|CHI|441
+180|Seita Watanabe|JPN|438
+181|Filippo Romano|ITA|435
+182|Victor Cornea|ROU|434
+183|Titouan Droguet|FRA|430
+184|Rinky Hijikata|AUS|430
+185|Daniel Masur|GER|428
+186|Rodrigo Pacheco Mendez|MEX|424
+187|S D Prajwal Dev|IND|421
+188|Dominic Stricker|SUI|415
+189|Anthony Genov|BUL|412
+190|Guto Miguel|BRA|406
+191|Luciano Darderi|ITA|405
+192|Skander Mansouri|TUN|403
+193|Joshua Charlton|AUS|402
+194|Matthew Summers|GBR|400
+195|Alafia Ayeni|USA|400
+196|Igor Marcondes|BRA|399
+197|Braden Shick|USA|396
+198|Joshua Sheehy|USA|395
+199|Zdenek Kolar|CZE|394
+200|Jody Maginley|ANT|393
+201|Learner Tien|USA|390
+202|Ramkumar Ramanathan|IND|385
+203|Jannik Opitz|GER|383
+204|Jeevan Nedunchezhiyan|IND|377
+205|Oleksandr Ovcharenko|UKR|372
+206|Daniel Altmaier|GER|370
+207|Franco Ribero|ARG|369
+208|Paulo Andre Saraiva Dos Santos|BRA|366
+209|Matthew Romios|AUS|365
+210|Baoluo Zheng|CHN|363
+211|Alexander Bublik|KAZ|360
+212|Bruno Oliveira|BRA|358
+213|Daniel Siniakov|CZE|348
+214|Roman Andres Burruchaga|ARG|347
+215|Mats Hermans|NED|346
+216|Mark Whitehouse|GBR|342
+217|Aoran Wang|CHN|341
+218|Lorenzo Musetti|ITA|340
+219|Jan-Lennard Struff|GER|340
+220|Arda Azkara|TUR|339
+221|Alberto Barroso Campos|ESP|337
+222|Ignasi Forcano Aparicio|ESP|336
+223|Nitin Kumar Sinha|IND|335
+224|Dominik Recek|CZE|334
+225|Rithvik Choudary Bollipalli|IND|333
+226|Billy Suarez|USA|332
+227|Nikola Slavic|SWE|331
+228|Andrey Rublev||330
+229|Karen Khachanov||330
+230|Lukas Pokorny|SVK|330
+231|Jesse Delaney|AUS|330
+232|Luis Carlos Alvarez|MEX|322
+233|Gonzalo Villanueva|ARG|321
+234|Charles Barry|IRL|318
+235|Li Tu|AUS|317
+236|Henry Bernet|SUI|316
+237|Brandon Perez|VEN|310
+238|Bruno Pujol Navarro|ESP|309
+239|Natan Rodrigues|BRA|307
+240|Juan Jose Bianchi|VEN|306
+241|Pedro Martinez|ESP|305
+242|James Mackinlay|GBR|305
+243|Luis David Martinez|VEN|303
+244|Arklon Huertas Del Pino Cordova|PER|302
+245|Kyrian Jacquet|FRA|300
+246|Joao Victor Couto Loureiro|BRA|298
+247|Nikita Samuel Filin|USA|297
+248|Vijay Sundar Prashanth|IND|294
+249|Tomas Machac|CZE|290
+250|Brandon Nakashima|USA|290
+251|Santiago De La Fuente|ARG|289
+252|Duncan Chan|CAN|285
+253|Alexander Merino|PER|280
+254|Christopher Papa|USA|278
+255|Yuta Shimizu|JPN|277
+256|Petros Tsitsipas|GRE|276
+257|Vitaliy Sachko|UKR|275
+258|Cheng-Peng Hsieh|TPE|274
+259|Daniil Medvedev||270
+260|Juncheng Shang|CHN|270
+261|Stefanos Tsitsipas|GRE|270
+262|Fabian Marozsan|HUN|270
+263|Yusuke Kusuhara|JPN|269
+264|Michael Geerts|BEL|269
+265|Justin Boulais|CAN|268
+266|Petr Bar Biryukov||267
+267|Kody Pearson|AUS|266
+268|Brandon Carpico|USA|265
+269|Anton Shepp|NZL|265
+270|Uisung Park|KOR|263
+271|Eleftherios Neos|CYP|263
+272|Jeffrey Chuan En Hsu|TPE|261
+273|Zachary Fuchs|USA|260
+274|Dan Added|FRA|257
+275|Juan Sebastian Gomez|COL|256
+276|Oriol Roca Batalla|ESP|256
+277|Jacopo Bilardo|ITA|255
+278|Valentin Basel|ARG|255
+279|Isaac Becroft|NZL|254
+280|S Mert Ozdemir|TUR|254
+281|James Trotter|JPN|252
+282|Patrick Harper|AUS|252
+283|Yamato Sueoka|JPN|252
+284|Lorenzo Sonego|ITA|250
+285|Yannick Hanfmann|GER|250
+286|Thiago Agustin Tirante|ARG|250
+287|Hernan Casanova|ARG|249
+288|Yu Hsiou Hsu|TPE|249
+289|Fajing Sun|CHN|249
+290|Shunsuke Nakagawa|JPN|248
+291|Daniel De Jonge|NED|248
+292|Gustavo Heide|BRA|247
+293|Ethan Cook|AUS|246
+294|Yi Zhou|CHN|242
+295|Akira Santillan|JPN|242
+296|Matias Soto|CHI|241
+297|Mateus Alves|BRA|241
+298|Robert Strombachs|LAT|240
+299|Conner Huertas del Pino|PER|236
+300|Facundo Bagnis|ARG|235
+301|Alexis Galarneau|CAN|232
+302|Taisei Ichikawa|JPN|232
+303|Tai Sach|AUS|232
+304|Jay Clarke|GBR|231
+305|Reece Falck|NZL|231
+306|Hynek Barton|CZE|229
+307|Saketh Myneni|IND|229
+308|Pablo Llamas Ruiz|ESP|227
+309|Hans Hach Verdugo|MEX|227
+310|Alejo Sanchez Quilez|ESP|227
+311|Dane Sweeny|AUS|227
+312|Murkel Dellien|BOL|227
+313|Keshav Chopra|USA|226
+314|Lucio Ratti|ARG|226
+315|Grigoriy Lomakin|KAZ|226
+316|Alex Michelsen|USA|225
+317|Nuno Borges|POR|225
+318|Nicolas Kicker|ARG|221
+319|Charles Broom|GBR|221
+320|Courtney John Lock|ZIM|218
+321|Max Houkes|NED|216
+322|Finn Murgett|GBR|216
+323|Daniel Dutra da Silva|BRA|214
+324|Benjamin Bonzi|FRA|212
+325|Gianluca Cadenasso|ITA|211
+326|Masamichi Imamura|JPN|209
+327|James Hopper|GBR|208
+328|Federico Agustin Gomez|ARG|206
+329|Keegan Smith|USA|206
+330|Adil Kalyanpur|IND|206
+331|Johan Nikles|SUI|205
+332|Aziz Ouakaa|TUN|205
+333|Felipe Meligeni Alves|BRA|204
+334|Kaichi Uchida|JPN|202
+335|Andrea Collarini|ARG|200
+336|Alex Rybakov|USA|200
+337|Pranav Kumar|USA|200
+338|Thiago Cigarran|ARG|200
+339|Garrett Johns|USA|199
+340|Rafael Izquierdo Luque|ESP|199
+341|Sergey Betov||198
+342|Stefan Popovic|SRB|197
+343|Tadija Radovanovic|SRB|196
+344|Mateo Del Pino|ARG|194
+345|Jay Friend|JPN|192
+346|Semen Pankin||191
+347|Ivan Marrero Curbelo|ESP|186
+348|Luis Britto|BRA|186
+349|Ivan Sabanov|SRB|185
+350|Nicolas Alvarez Varona|ESP|182
+351|Valerio Aboian|ARG|182
+352|Joaquin Aguilar Cardozo|URU|181
+353|Arthur Nagel|FRA|181
+354|Hugo Gaston|FRA|180
+355|James McCabe|AUS|180
+356|Rafael Jodar|ESP|180
+357|Matteo Arnaldi|ITA|180
+358|Corentin Moutet|FRA|180
+359|Camilo Ugo Carabelli|ARG|180
+360|Jiri Lehecka|CZE|180
+361|Zhizhen Zhang|CHN|180
+362|Flavio Cobolli|ITA|180
+363|Luka Pavlovic|FRA|180
+364|Geoffrey Blancaneaux|FRA|179
+365|Matej Sabanov|SRB|179
+366|Niklas Schell|GER|179
+367|Eric Padgham|AUS|178
+368|Giorgio Ricca|ITA|178
+369|Jan Hrazdil|CZE|178
+370|Mert Naci Turker|TUR|177
+371|Buvaysar Gadamauri|BEL|176
+372|Pablo Perez Ramos|ESP|176
+373|Giulio Perego|ITA|176
+374|Herman Hoeyeraal|NOR|174
+375|Luciano Emanuel Ambrogi|ARG|174
+376|Pedro Sakamoto|BRA|173
+377|Liam Broady|GBR|172
+378|Carl Emil Overbeck|DEN|171
+379|Georgii Kravchenko|UKR|171
+380|Marcus Walters|GBR|171
+381|Michael Wright|IRL|168
+382|Alexander Binda|ITA|168
+383|Francisco Rocha|POR|168
+384|Daniel Rincon|ESP|167
+385|Pedro Vives Marcos|ESP|167
+386|Noah Zamora|USA|160
+387|Andres Urrea|COL|160
+388|Andrea Colombo|ITA|160
+389|Oliver Okonkwo|GBR|159
+390|Luka Mikrut|CRO|157
+391|Tsung-Hao Huang|TPE|157
+392|Timofei Derepasko||156
+393|Atharva Sharma|IND|156
+394|Daniil Glinka|EST|150
+395|Stefanos Sakellaridis|GRE|150
+396|Zizou Bergs|BEL|150
+397|Iiro Vasa|FIN|149
+398|Dimitris Sakellaridis|GRE|148
+399|Andres Martin|USA|147
+400|Zijiang Yang|CHN|147
+401|Alex Hernandez|MEX|146
+402|Maximo Zeitune|ARG|145
+403|Mukund Sasikumar|IND|143
+404|Matteo Martineau|FRA|142
+405|Guillaume Dalmasso|FRA|142
+406|Oliver Johansson|SWE|142
+407|Max Purcell|AUS|141
+408|Matt Hulme|AUS|141
+409|Nicolas Parizzia|SUI|141
+410|Mark Vervoort|NED|141
+411|Matteo Sciahbasi|ITA|141
+412|Rafael Tosetto|BRA|141
+413|Mackenzie McDonald|USA|140
+414|Vignesh Gogineni|USA|140
+415|Christoph Negritu|GER|139
+416|Diogo Marques|POR|139
+417|Louis Wessels|GER|139
+418|Adrien Burdet|SUI|139
+419|Tiago Torres|POR|138
+420|Diogo Morais|POR|138
+421|Luca Castelnuovo|SUI|138
+422|Gray Voelzke|USA|138
+423|Luis Felipe Miguel|BRA|137
+424|Felix Balshaw|FRA|137
+425|Liam Draxl|CAN|136
+426|Martin Damm|USA|136
+427|Riccardo Perin|ITA|136
+428|Adrian Oetzbach|GER|136
+429|Tomohiro Masabayashi|JPN|136
+430|Ignacio Buse|PER|135
+431|Emile Hudd|GBR|135
+432|Max Wiskandt|GER|134
+433|Harry Wendelken|GBR|134
+434|Michael Zhu|USA|134
+435|Juan Estevez|ARG|133
+436|Calvin Mueller|GER|133
+437|Juan Manuel La Serna|ARG|131
+438|Miles Jones|USA|131
+438|Alex Jones|USA|131
+440|Matteo Covato|ITA|131
+441|Sergey Fomin|UZB|130
+442|Max Alcala Gurri|ESP|130
+443|Fabrizio Andaloro|ITA|129
+444|Pawit Sornlaksup|THA|129
+445|Cedric Stanke|GER|129
+446|Naoki Tajima|JPN|129
+447|Tadeo Meneo|ARG|128
+448|Alex Chang|USA|127
+449|Ryan Dickerson|USA|127
+450|Brian Bozemoj|NED|127
+451|Hikaru Shiraishi|JPN|127
+452|Stijn Pel|NED|127
+453|Pavlos Tsitsipas|GRE|127
+454|Nikita Ianin||127
+455|Tuncay Duran|TUR|126
+456|Manish Sureshkumar|IND|126
+457|Marko Maric|FRA|126
+458|Simone Agostini|ITA|126
+459|Yanaki Milev|BUL|125
+460|Andre Ilagan|USA|124
+461|Stepan Pecak|CZE|124
+462|Shinji Hazawa|JPN|124
+463|Volodoymyr Uzhylovskyi|UKR|124
+464|Tyler Zink|USA|122
+465|Giovanni Oradini|ITA|122
+466|Remy Bertola|SUI|121
+467|Jesper de Jong|NED|120
+468|Jaime Faria|POR|120
+469|Stian Klaassen|NED|120
+470|Henrique Rocha|POR|120
+471|Blake Ellis|AUS|120
+472|Guido Ivan Justo|ARG|120
+473|Tristan Schoolkate|AUS|120
+474|Clement Chidekh|FRA|120
+475|Ryan Nijboer|NED|120
+476|Jeffrey Fradkin|USA|120
+477|Andriy Poritskyi|UKR|120
+478|Adan Freire Da Silva|FRA|120
+479|Madhwin Kamath|IND|120
+480|Yanki Erel|TUR|119
+481|Yun seong Chung|KOR|119
+482|Jesse Flores|CRC|119
+483|Benjamin Pietri|FRA|119
+484|Giles Hussey|GBR|118
+485|Stefan Vujic|AUS|118
+486|Anders Matta|CHI|118
+487|Alejandro Garcia Carbajal|ESP|117
+488|Ivan Biletic|BIH|117
+489|Nikita Mashtakov|UKR|117
+490|Federico Bondioli|ITA|116
+491|Rio Noguchi|JPN|116
+492|Karlo Kajin|CRO|116
+493|Hunter Heck|USA|116
+494|Tom Zeuch|GER|116
+495|Vladyslav Orlov|UKR|116
+496|Ryuki Matsuda|JPN|116
+497|Joel Schwärzler|AUT|115
+498|Ugo Blanchet|FRA|115
+499|Cooper Woestendick|USA|114
+500|Gabriel Ghetu|ROU|114
+501|Franco Roncadelli|URU|114
+502|Matt Ponchet|FRA|114
+503|Carlos Sanchez Jover|ESP|113
+504|Aleksandr Braynin|UKR|113
+505|Matt Kuhar|USA|111
+506|Nikolas Sanchez Izquierdo|ESP|111
+507|Franco Agamenone|ITA|111
+508|Petr Nesterov|BUL|111
+509|Cesar Bouchelaghem|FRA|111
+510|Lorenzo Joaquin Rodriguez|ARG|111
+511|Sebastian Korda|USA|110
+512|Joao Lucas Reis Da Silva|BRA|110
+513|Vasco Leote Prata|POR|110
+514|David Eichenseher|GER|110
+515|Toufik Sahtali|ALG|110
+516|Alessandro Spadola|ITA|109
+517|Tomas Farjat|ARG|109
+518|Lorenzo Rottoli|ITA|109
+519|Conor Gannon|IRL|109
+520|Federico Valle|ITA|109
+521|Adam Nagoudi|TUN|109
+522|Adria Soriano Barrera|COL|108
+523|Shunsuke Mitsui|JPN|108
+524|Cristian Rodriguez|COL|108
+525|Daniil Ostapenkov||108
+526|Piotr Pawlak|POL|108
+527|Albert Pedrico Kravtsov|ESP|107
+528|Matteo Vavassori|ITA|107
+529|Oleksii Krutykh|UKR|107
+530|Stefan Horia Haita|ROU|107
+531|Daniil Sarksian|ARM|107
+532|Matthew Shearer|NZL|107
+533|Jack Vance|USA|107
+534|Kilian Feldbausch|SUI|106
+535|Jan Kumstát|CZE|106
+536|Philip Henning|RSA|106
+537|Nicolas Zanellato|BRA|106
+538|Matyas Cerny|CZE|105
+539|Bruno Fernandez|BRA|105
+540|Fons Van Sambeek|NED|105
+541|August Holmgren|DEN|104
+542|Cannon Kingsley|USA|104
+543|Radu David Turcanu|ROU|103
+544|Nathan Cox|USA|103
+545|Yanis Ghazouani Durand|FRA|103
+546|Nicolas Hollender|ARG|103
+547|Victor Pagotto|BRA|103
+548|Matisse Bobichon|FRA|102
+549|Miguel Tobon|COL|101
+550|Tommaso Compagnucci|ITA|101
+551|Tomas Lanik|SVK|101
+552|Stefan Cooper|GBR|101
+553|Qian Sun|CHN|101
+554|Arthur Bouquier|FRA|100
+555|Theodore Dean|USA|100
+556|James Beaven|GBR|100
+557|Volodymyr Gurenko|CAN|100
+558|Shaoyun Liu|CHN|100
+559|Carlo Alberto Caniato|ITA|99
+560|Stijn Paardekooper|NED|99
+561|Eero Vasa|FIN|99
+562|Ty Host|AUS|99
+563|Seongwoo Cho|KOR|99
+564|Egor Agafonov||98
+565|Yaroslav Demin||98
+566|Karan Singh|IND|98
+567|Francesco Ferrari|ITA|98
+568|Hamish Stewart|GBR|97
+569|Adolfo Daniel Vallejo|PAR|97
+570|Tanapatt Nirundorn|THA|97
+571|Nico Hipfl|AUT|97
+572|Kokoro Isomura|JPN|97
+573|Fermin Tenti|ARG|97
+574|Louis Van Herck|LUX|96
+575|Izan Almazan Valiente|ESP|95
+576|Michiel De Krom|NED|95
+577|Yeong-Seok Jeong|KOR|95
+578|Yuichiro Inui|JPN|95
+579|Eliakim Coulibaly|CIV|94
+580|Pedro Boscardin Dias|BRA|94
+581|Maximus Jones|THA|94
+582|John Sperle|GER|94
+583|Sora Fukuda|JPN|94
+584|Gabriele Volpi|ITA|94
+585|Francis Casey Alcantara|PHI|94
+586|Maxence Beauge|FRA|93
+587|Matej Dodig|CRO|93
+588|Gabriel Roveri Sidney|BRA|93
+589|Noah Perfetti|ITA|93
+590|Essa Qabazard|KUW|93
+591|Stefan Dostanic|USA|92
+592|Colin Sinclair|NMI|92
+593|Lorenzo Lorusso|ITA|92
+594|Rocco Piatti|ITA|92
+595|Abdullah Shelbayh|JOR|91
+596|Novak Djokovic|SRB|90
+597|Matteo Berrettini|ITA|90
+598|Felix Auger-Aliassime|CAN|90
+598|Mattia Bellucci|ITA|90
+598|Jan Choinski|GBR|90
+598|Matthew Ebden|AUS|90
+598|Casper Ruud|NOR|90
+603|Jakub Mensik|CZE|90
+603|Alexei Popyrin|AUS|90
+605|Vit Kopriva|CZE|90
+605|Jaume Munar|ESP|90
+605|Marco Trungelliti|ARG|90
+608|Luca Van Assche|FRA|90
+609|Valentin Royer|FRA|90
+610|Gabriel Diallo|CAN|90
+611|Juan Manuel Cerundolo|ARG|90
+612|Mert Alkaya|TUR|90
+613|William Nolan|GBR|90
+614|Preston Brown|USA|90
+615|Niels McDonald|GER|89
+616|Vuk Radjenovic|SRB|89
+617|Leonardo Vega|USA|89
+618|Maxwell Mckennon|USA|89
+619|Yuquan Jin|CHN|89
+620|Manuel Mouilleron Salvo|ARG|89
+621|Jakub Vrba|CZE|88
+622|Matheus Pucinelli De Almeida|BRA|88
+623|Aadarsh Tripathi|USA|88
+624|Pavel Lagutin||88
+625|Gabriele Crivellaro|ITA|88
+626|Aryan Lakshmanan|IND|88
+627|Mirza Basic|BIH|87
+628|Filippo Moroni|ITA|87
+629|Marlon Vankan|GER|87
+630|Dakotah Bobo|USA|87
+631|Victor Braga|BRA|87
+632|Benjamin Lock|ZIM|86
+633|Stepan Baum|CZE|86
+634|Kristjan Tamm|EST|86
+635|Andrei Kunitsyn||86
+636|M Rifki Fitriadi|INA|86
+637|John Echeverria|ESP|86
+638|Samir Hamza Reguig|ALG|86
+639|Gabriel Debru|FRA|85
+639|Marc-Andrea Huesler|SUI|85
+641|Dan Martin|CAN|85
+642|Wally Thayne|USA|85
+643|Alex Ganchev|BUL|85
+644|Jayson Blando|USA|85
+645|Benjamin Hassan|LBN|84
+646|Gustavo Ribeiro De Almeida|BRA|84
+647|Josip Simundza|CRO|84
+648|Isaac Nortey|GHA|84
+649|Nicolas Ifi|BEL|84
+650|Imanol Lopez Morillo|ESP|84
+651|Kris Van Wyk|RSA|84
+652|Jonas Forejtek|CZE|83
+653|Kristijan Juhas|SRB|83
+654|Gabriele Bosio|ITA|83
+655|Dev Javia|IND|83
+656|Liam Hignett|GBR|83
+657|Maxence Bertimon|FRA|83
+658|Matthew Howse|GBR|83
+659|Maximilian Figl|ITA|83
+660|Mathieu Scaglia|FRA|83
+661|Wishaya Trongcharoenchaikul|THA|83
+662|Lui Maxted|GBR|82
+663|Joao Eduardo Schiessl|BRA|82
+664|Nino Ehrenschneider|GER|82
+665|Gregoire Jacq|FRA|82
+666|Liam Branger|FRA|82
+667|Kosuke Ogura|JPN|82
+668|Emilio Nava|USA|81
+669|Miguel Damas|ESP|81
+670|Gavin Young|USA|81
+671|Maxim Shin|UZB|81
+672|Leo Vithoontien|JPN|81
+673|Lorenzo Angelini|ITA|81
+674|Tomasz Berkieta|POL|80
+675|Ignacio Monzon|ARG|80
+676|Tibo Colson|BEL|79
+677|Abel Forger|NED|79
+678|Corentin Denolly|FRA|79
+679|Giorgio Tabacco|ITA|79
+680|Chirag Duhan|IND|79
+681|Karim Ibrahim|EGY|79
+682|Victor Paganetti|FRA|79
+683|Adhithya Ganesan|USA|78
+684|Viktor Durasovic|NOR|78
+685|Anton Arzhankin||78
+686|Digvijay Pratap Singh|IND|78
+687|Romain Faucon|BEL|78
+688|Carles Rojas|ESP|78
+689|Melih Anavatan|TUR|78
+690|Vladislav Melnic|ROU|78
+691|Andrea Pellegrino|ITA|77
+692|Maks Kasnikowski|POL|77
+693|Max Sheldon|USA|77
+694|Juan Cruz Martin Manzano|ITA|77
+695|Jack Anthrop|USA|77
+696|Jelle Sels|NED|77
+697|Elgin Khoeblal|NED|77
+698|Patrick Zahraj|GER|77
+699|Tiago Cacao|POR|77
+700|Alex Martinez|ESP|76
+701|Ignacio Antonio Becerra Otarola|CHI|76
+702|Maxwell Exsted|USA|76
+703|Guilherme Valdoleiros|POR|76
+704|Sebastian Ofner|AUT|75
+705|Federico Aguilar Cardozo|URU|75
+706|Sergio Callejon Hernando|ESP|75
+707|Axel Nefve|USA|75
+708|Jan Werblinski|POL|75
+709|Bogdan Seleznev||75
+710|Lukas Neumayer|AUT|74
+711|Sebastian Dominko|SLO|74
+712|Sandro Kopp|AUT|74
+713|Axel Garcian|FRA|74
+714|Fares Zakaria|EGY|74
+715|Samuel Heredia|COL|74
+716|Kasra Rahmani|IRI|74
+717|Nicolas Arseneault|CAN|73
+718|Nikolai Barsukov|GER|73
+719|Oskari Paldanius|FIN|73
+720|Tomas Martinez|ARG|73
+721|David Naharro|ESP|73
+722|Lachlan Vickery|AUS|73
+723|Alexander Ikenna Okonkwo|GBR|72
+724|Edas Butvilas|LTU|72
+725|Manuel Plunger|ITA|72
+726|Lorenzo Carboni|ITA|72
+727|Joao Domingues|POR|72
+728|Vadym Ursu|UKR|72
+729|Jorge Plans|ESP|72
+730|Pieter De Lange|NED|72
+731|Thantub Suksumrarn|THA|72
+732|Robin Bertrand|FRA|72
+733|Adrian Arcon|AUS|72
+734|Dali Blanch|USA|71
+735|Stefan Kozlov|USA|71
+736|Zsombor Velcz|HUN|71
+737|Ilia Simakin||71
+738|Nikola Jovic|SRB|71
+739|Yaojie Zeng|CHN|71
+740|Joshua Peck|CAN|71
+741|Nicolas Mejia|COL|70
+742|Mattia Nannelli|ITA|70
+743|Kabeer Kapasi|USA|70
+744|Federico Iannaccone|ITA|70
+745|Florent Bax|FRA|70
+746|Xavi Palomar|ESP|70
+747|Michael Blando|USA|70
+748|Obrad Markovski|MKD|69
+749|Alexander Rozin|CAN|69
+750|Viktor Frydrych|GBR|69
+751|Khololwam Montsi|RSA|68
+752|Jan Jermar|CZE|68
+753|Evan Zhu|USA|68
+754|Sacha Maes|LUX|68
+755|Jared Horwood|CAN|68
+756|Julian Cundom|ARG|68
+757|Dusan Obradovic|SRB|68
+758|Vardan Manukyan||68
+759|Stefan Storch|AUS|68
+760|Kenta Miyoshi|JPN|67
+761|Vasilios Caripi|RSA|67
+762|Jacopo Berrettini|ITA|66
+762|Kimmer Coppejans|BEL|66
+764|Roberto Carballes Baena|ESP|66
+765|Jeremy Gschwendtner|GBR|66
+766|Enzo Kohlmann De Freitas|BRA|65
+767|Juan Sebastian Osorio|COL|65
+768|Rares Teodor Pieleanu|ROU|65
+769|Ammar Elamin|IRL|65
+770|Casey Hoole|AUS|64
+771|Thanapet Chanta|THA|64
+772|Jan Sadzik|POL|63
+773|Matei Florin Breazu|ROU|63
+774|Mikael Arseneault|CAN|63
+775|Giovanni Branchetti|ARG|63
+776|Filip Jeff Planinsek|SLO|63
+777|Ryotaro Taguchi|JPN|63
+778|Eric Vanshelboim|UKR|63
+779|Max Westphal|FRA|62
+780|Duje Ajdukovic|CRO|62
+781|Kazuma Kawachi|JPN|62
+782|Matthieu Chambonniere|FRA|61
+783|Francesco Maestrelli|ITA|61
+784|Lars Wagenaar|NED|61
+785|Nicolas Villalon|CHI|61
+786|Stefan Adrian Andreescu|ROU|61
+787|Nicola Senn|SUI|61
+788|Nan Hsun Lin|TPE|61
+789|Leonardo Taddia|ITA|61
+790|Xianfeng Chen|CHN|61
+791|Daniel Michalski|POL|60
+792|Vlad Cristian Breazu|ROU|60
+793|Spencer Papa|USA|60
+794|Samuel De Felipe Garcia|ESP|60
+795|Rafael De Alba|MEX|60
+796|Ozan Baris|USA|59
+797|Marco Furlanetto|ITA|59
+798|Duje Markovina|AUS|59
+799|Mac Visser|NED|59
+800|Alessandro Mondazzi|ITA|59
+801|Denis Yevseyev|KAZ|59
+802|Massimo Giunta|ITA|59
+803|Michael Bassem Sobhy|EGY|59
+804|Iannis Miletich|ITA|59
+805|Benjamin Thomas George|CAN|59
+806|David Bakonyi|HUN|58
+807|Linus Lagerbohm|FIN|58
+808|Mickael Kaouk|FRA|58
+809|Tristan McCormick|USA|58
+810|Fausto Tabacco|ITA|58
+811|Carlos Maria Zarate|ARG|58
+812|Breno Braga|BRA|58
+813|Tung-Lin Wu|TPE|57
+814|Taym Al Azmeh|SYR|57
+815|Florian Broska|GER|57
+816|Ronald Hohmann|USA|57
+817|Pietro Fellin|ITA|57
+818|Peter Makk|HUN|57
+819|Oscar Jose Gutierrez|ESP|57
+820|James Connel|GBR|57
+821|Kerem Yilmaz|TUR|57
+822|Svyatoslav Gulin||56
+823|Alastair Gray|GBR|56
+824|Daniel Antonio Nunez|CHI|56
+825|Jerry Roddick|USA|56
+826|Luca Potenza|ITA|56
+827|Geun Jun Kim|KOR|56
+828|Juan Ignacio Gallego|ARG|56
+829|Lorenzo Bocchi|ITA|56
+830|Jordi Garcia Mestre|ESP|56
+831|Pietro Marino|ITA|56
+832|Jamie Vance|USA|56
+833|Rei Sakamoto|JPN|55
+834|Lucas Poullain|FRA|55
+835|Jacopo Vasami|ITA|55
+836|Stefano Travaglia|ITA|55
+837|Koki Matsuda|JPN|55
+838|Maan Kesharwani|IND|55
+839|Mitchell Sheldon|USA|54
+840|Radu Albot|MDA|54
+841|Keaton Hance|USA|54
+842|Brandon Walkin|GBR|54
+843|Masakatsu Noguchi|JPN|54
+844|William Rejchtman Vinciguerra|SWE|54
+845|Caheer Warik|IND|54
+846|Luca Staeheli|SUI|53
+847|Denis Petak|CZE|53
+848|Emilien Demanet|BEL|53
+849|Nikita Belozertsev|UZB|53
+850|Keisuke Saitoh|JPN|53
+851|Rahul Dhokia|GBR|53
+852|Milledge Cossu|USA|53
+853|Rodrigo Alujas|MEX|53
+854|Adrian Constantin|ROU|53
+855|Jeffrey Von Der Schulenburg|SUI|52
+856|Alex Barrena|ARG|52
+857|Goncalo Marques|POR|52
+858|Dong Ju Kim|KOR|52
+859|Connor Henry Van Schalkwyk|NAM|51
+860|Ryan Augusto Dos Santos|BRA|51
+861|Ewen Lumsden|GBR|51
+862|Michal Krajci|SVK|51
+863|Kirill Kivattsev||51
+864|Conor Brady|GBR|51
+865|Amir Omarkhanov|KAZ|51
+866|Alan Raul Sau Franco|MEX|51
+867|Gabriele Maria Noce|ITA|51
+868|Filippo Francesco Garbero|ITA|51
+869|Reid Jarvis|USA|51
+870|Blaz Kavcic|SLO|50
+870|Max Hans Rehberg|GER|50
+872|Juan Carlos Prado Angelo|BOL|50
+873|Lucas Andrade Da Silva|BRA|50
+874|Nerman Fatic|BIH|50
+875|Elias Ymer|SWE|50
+876|Adam Jilly|HUN|50
+877|Billy Harris|GBR|50
+878|Andrej Nedic|BIH|50
+879|Gonzalo Zeitune|ARG|50
+880|Oskar Grzegorzewski|POL|50
+881|Fabrice Martin|FRA|50
+882|Raul Brancaccio|ITA|50
+883|Grigory Shebekin||50
+884|Gheorghe Claudiu Schinteie|ROU|50
+885|Saba Purtseladze|GEO|50
+886|James Markiewicz|GBR|50
+887|Ioannis Stamatopoulos|GRE|50
+888|Niklas Waldner|AUT|50
+889|Henry Lieberman|USA|50
+890|Stefano Napolitano|ITA|49
+891|Aydan Gomez Osorio|CUW|49
+892|Martin Van Der Meerschen|BEL|49
+893|Rohan Mehra|IND|49
+894|Pablo Aunion|ESP|49
+895|Gabriel Schenekenberg|BRA|49
+896|Ivan Gretskiy||49
+897|Pierluigi Basile|ITA|48
+898|Peter Alam|LBN|48
+899|Alvaro Guillen Meza|ECU|48
+900|Ezequiel Monferrer|ARG|48
+901|Daisuke Sumizawa|JPN|48
+902|Niccolo Catini|ITA|48
+903|Egor Pleshivtsev||48
+904|Tsz Fu Wong|HKG|48
+905|Devin Badenhorst|RSA|47
+905|Luc Koenig|RSA|47
+907|Romain Gales|FRA|47
+907|Simone Massellani|ITA|47
+909|Andrej Martin|SVK|47
+910|Noah Johnston|USA|47
+911|Valentin Gonzalez-Galino|ESP|47
+912|Jie Cui|CHN|47
+913|Noah Schachter|USA|47
+914|Kirill Mishkin||47
+915|Mingyuan Yang|CHN|47
+916|Daniel Blazka|CZE|47
+917|Charlie Camus|AUS|46
+918|Ryan Cozad|USA|46
+919|Alessandro Battiston|ITA|46
+920|Chen Dong|AUS|46
+921|Sai Karteek Reddy Ganta|IND|46
+922|Alec Beckley|RSA|46
+923|Ioannis Kountourakis|GRE|46
+924|Coleman Wong|HKG|45
+925|David Pichler|AUT|45
+926|Dylan Dietrich|SUI|45
+926|Hubert Hurkacz|POL|45
+926|Kamil Majchrzak|POL|45
+929|David Jorda Sanchis|ESP|45
+930|Lautaro Midon|ARG|45
+931|Jakub Nicod|CZE|45
+932|Martin Antonio Vergara Del Puerto|PAR|45
+933|Juan Pablo Ficovich|ARG|45
+934|Damir Dzumhur|BIH|45
+935|Cezar Cretu|ROU|45
+936|Felix Mischker|GBR|45
+937|Edouard Villoslada|FRA|45
+938|Leonid Sheyngezikht|BUL|45
+939|Karim Mabrouk|EGY|45
+940|Amr Elsayed|EGY|45
+941|Taiyo Yamanaka|JPN|45
+942|Preston Stearns|USA|44
+943|Thomas Faurel|FRA|44
+944|Matthew Forbes|USA|44
+945|Hoyoung Roh|KOR|44
+946|Andreja Petrovic|NOR|44
+947|Leonardo Primucci|ITA|44
+948|Matthias Ujvary|AUT|44
+949|Muzammil Murtaza|PAK|44
+950|Edison Ambarzumjan|GER|44
+951|Alessio De Bernardis|ITA|44
+952|Lars Aregger|SUI|44
+953|Chen-Yu Lu|TPE|44
+954|Hernando Jose Escurra Isnardi|PAR|43
+955|Novak Novakovic|SRB|43
+956|Hugo Maia|POR|43
+957|Lucca Pinto|BRA|43
+958|Sebastiano Cocola|ITA|43
+959|Egor Khotchenkov||43
+960|Valentin De Carvalho|FRA|43
+961|Yannik Alvarez|PUR|42
+962|Nemanja Malesevic|BIH|42
+963|Melios Efstathiou|CYP|42
+964|Billy Blaydes|GBR|42
+965|Julio Cesar Porras|ARG|42
+966|Tianhui Zhang|CHN|42
+967|Lucca C Pignaton|BRA|42
+968|Chin Kuan Lai|TPE|42
+969|Gastao Elias|POR|41
+970|Alex Bolt|AUS|41
+971|Elijah Sanogo|FRA|41
+972|Hugo Car|FRA|41
+973|Oleg Prihodko|MKD|41
+974|Jaesung Choe|KOR|41
+975|Botond Kisantal|HUN|41
+976|Amine Jamji|MAR|41
+977|Sven Corbinais|FRA|41
+978|Jan Wygona|POL|41
+979|Christian Djonov|GER|41
+980|Ye Hongyu|CHN|41
+981|Ali Yazdani|IRI|41
+982|Yukun Wang|CHN|41
+983|Jordan Lee|USA|40
+984|Lucas Marionneau|FRA|40
+985|Alessandro Ingarao|ITA|40
+986|Carles Hernandez|ESP|40
+987|Mans Dahlberg|SWE|40
+988|Maximilian Homberg|GER|40
+989|Enrico Baldisserri|ITA|40
+990|Remy Dugardin|FRA|40
+991|Marko Mesarovic|USA|40
+992|Karim Bennani|MAR|40
+993|Ivan López Martos|ESP|40
+994|Dinko Dinev|BUL|40
+995|Andrea De Marchi|ITA|40
+996|Cameron Fryer|GBR|39
+996|Kyle Mckay|GBR|39
+998|Nicholas Godsick|USA|39
+998|Jack Kennedy|USA|39
+998|Jules Leroux|FRA|39
+998|Iliyan Radulov|BUL|39
+1002|Francisco Fontes D'Amorim|BRA|39
+1003|Aidan McHugh|GBR|39
+1003|Alexander Weis|ITA|39
+1005|Calvin Hemery|FRA|39
+1006|Andrin Casanova|SUI|39
+1007|Pedro Henrique Chabalgoity|BRA|39
+1008|Rafalentino Ali Da Costa|INA|39
+1009|Ishaque Eqbal|IND|39
+1010|Pierre Antoine Faut|FRA|39
+1011|Alexander Frusina|USA|39
+1012|Abhinav Sanjeev Shanmugam|IND|39
+1013|Matteo Liusso|ITA|39
+1014|Mihai Razvan Marinescu|ROU|39
+1015|Hazem Naw|SYR|39
+1016|Tomas Curras Abasolo|ESP|39
+1017|Alan Wazny|POL|39
+1018|Benoit Torcq|BEL|39
+1019|Riku Takahata|JPN|39
+1020|Andrey Chepelev||39
+1021|Lambert Ruland|GER|38
+1022|Scott Jones|AUS|38
+1023|Roan Jones|GBR|38
+1024|Ergi Kirkin|TUR|38
+1025|Frazier Rengifo|COL|38
+1026|Takuya Kumasaka|JPN|38
+1027|Samuel Vincent Ruggeri|ITA|38
+1028|John Hallquist Lithen|SWE|38
+1029|Alexandre Aubriot|FRA|38
+1030|Alex Blanchar|ESP|38
+1031|Zaharije-Zak Talic|AUS|38
+1032|Enzo Camargo Lima|BRA|38
+1033|Mario Arce Fernandez|ESP|38
+1034|Yassine Smiej|MAR|38
+1035|Eugenio Gonzalez Fitzmaurice|MEX|37
+1035|Matteo Gribaldo|ITA|37
+1035|Erik Schiessl|GER|37
+1038|Pavle Marinkov|AUS|37
+1039|Raffaele Ciurnelli|ITA|37
+1040|Santiago Giamichelle|ARG|37
+1041|Sean Cuenin|FRA|37
+1042|Anton Matusevich|GBR|37
+1043|Karl Friberg|SWE|37
+1044|Aleksa Ciric|SRB|37
+1045|Rik Muller|NED|37
+1046|Lorenzo Beraldo|ITA|37
+1047|Edoardo cherie Ligniere|ITA|37
+1048|Vilius Gaubas|LTU|36
+1049|Francesco Passaro|ITA|36
+1050|Alejandro Arcila|COL|36
+1051|Filip Cristian Jianu|ROU|36
+1052|Julien Penzlin|GER|36
+1053|Adrian Boitan|ROU|36
+1054|Wilson Leite|BRA|36
+1055|Matyas Fuele|HUN|36
+1056|Emanuel Ivanisevic|CRO|36
+1057|Dmitry Dolzhenkov||36
+1057|Arturs Zagars|LAT|36
+1059|Lorenzo Gagliardo|ITA|36
+1060|Adam Farag Cao|CAN|36
+1061|Theo Herrmann|FRA|36
+1062|Yurii Dzhavakian|UKR|36
+1063|Thando Longwe-Smit|RSA|36
+1064|Nick Beamish|NZL|36
+1065|Sam Landau|USA|35
+1066|Dhakshineswar Suresh|IND|35
+1067|Bader Alabdullah|KUW|35
+1068|Manvydas Balciunas|NED|35
+1069|Martin Borisiouk||35
+1070|Yannick Theodor Alexandrescou|FRA|35
+1071|Filiberto Fumagalli|ITA|35
+1072|Kaue Noatto|BRA|35
+1073|Sydney Zick|GER|35
+1074|Tyler Bowers|USA|35
+1075|Allan Gatoto|BDI|35
+1076|Enzo Aguiard|AUS|35
+1077|Kabir Hans|IND|35
+1078|Daniel Aleksandar Amarandei|ITA|35
+1079|Leyton Rivera|NOR|35
+1079|Xiaoyin Yang|CHN|35
+1081|Niels Peter Van Noord|CAN|35
+1082|Ognjen Milic|SRB|34
+1083|Connor Thomson|GBR|34
+1084|Amador Salazar|CHI|34
+1085|Johannus Monday|GBR|34
+1086|Niccolò Ciavarella|ITA|34
+1087|Frederic Schlossmann|GER|34
+1088|Dominik Palan|CZE|34
+1089|Bernardo Munk Mesa|ESP|34
+1090|Alexandre Reco|FRA|34
+1091|Sungbeen Sim|KOR|34
+1092|Zhenxiong Dong|CHN|34
+1093|Michele Ribecai|ITA|34
+1094|Oren Vasser|USA|34
+1095|Cem Christopher Kucukhuseyin|TUR|34
+1096|Luka Bojicic Ono|BRA|34
+1097|Vincent Dullinger|GER|33
+1097|Niels Ratiu|BEL|33
+1099|Pedro Rodrigues|BRA|33
+1100|Liam Gavrielides|GER|33
+1101|Kaipo Marshall|BAR|33
+1102|Roman Kharlamov||33
+1103|Moerani Bouzige|AUS|33
+1104|Daniel Domingos|ANG|33
+1105|Valentin Guadagno|ARG|33
+1106|Patrik Homola|CZE|33
+1107|Seydina Andre|SEN|33
+1108|Chase Ferguson|AUS|33
+1109|Maxence Rivet|FRA|33
+1110|Stefan Ilie Bogdan Petre|ROU|33
+1111|Joao Silva|POR|33
+1112|Chanyeong Oh|KOR|33
+1113|Daniel Verbeek|NED|33
+1114|Liam Delicata|MLT|33
+1115|Nicolo Toffanin|ITA|33
+1116|Rocco Valente|ARG|33
+1117|Aaron Funk|GER|33
+1118|Nicolas Bruna|CHI|33
+1119|Moritz Kudernatsch|GER|32
+1120|Markus Molder|EST|32
+1121|Lorenzo Claverie|ITA|32
+1122|Alex Santino Nuñez Vera|PAR|32
+1123|Hayato Matsuoka|JPN|32
+1124|Jip Van Assendelft|NED|32
+1125|Rhys Lawlor|GBR|32
+1126|Aaron Gabet|FRA|32
+1127|Marc Van Der Merwe|RSA|32
+1128|Kael Shalin Shah|KEN|32
+1129|Calin Apostol|ROU|32
+1130|Manuel Mazza|ITA|32
+1131|Yuta Kawahashi|JPN|32
+1132|Oswaldo Alejandro Reyes Tirado|MEX|32
+1133|Hugo Hashimoto|JPN|32
+1134|Andy Allen|AUS|32
+1135|Vitali Shvets||32
+1136|Esteban Talavera Cortes|ESP|32
+1137|Nikola Keremedchiev|BUL|31
+1138|Kelly Giese|USA|31
+1139|Olle Wallin|SWE|31
+1140|Seonyong Han|KOR|31
+1141|Jose Pereira|BRA|31
+1142|Yua Taka|JPN|31
+1143|Leonardo Angeloni|ITA|31
+1144|Matteo Fondriest|ITA|31
+1145|Pranav Karthik|IND|31
+1146|Aditya Vishal Balsekar|IND|31
+1147|Darwin Blanch|USA|30
+1147|Emilio Gomez|ECU|30
+1147|Vid Maric|CRO|30
+1150|Jerome Kym|SUI|30
+1150|Jordan Thompson|AUS|30
+1150|Michael Zheng|USA|30
+1153|Cosme Rolland De Ravel|FRA|30
+1154|Max Schoenhaus|GER|30
+1155|Inaki Montes-De La Torre|ESP|30
+1156|Alex Marti Pujolras|ESP|30
+1157|Leonardo Suarez|BOL|30
+1158|Jan Kupcic|SLO|30
+1159|Segundo Goity Zapico|ARG|30
+1160|Tanguy Genier|SUI|30
+1161|Mustafa Ege Sik|AUS|30
+1162|Sebastian Gima|ROU|30
+1163|Luca Castagnola|ITA|30
+1164|Melvin Kumar|SWE|30
+1165|Zhao Zhao|CHN|30
+1166|Yuto Oki|JPN|30
+1167|Sheng Tang|CHN|30
+1168|Togan Tokac|TUR|29
+1169|Tyler Stice|USA|29
+1170|Alex Kuperstein|USA|29
+1171|Yu Tanaka|JPN|29
+1172|Leo Deflandre|FRA|29
+1173|Nicolas Jadoun|FRA|29
+1174|Arian Barbic|GER|29
+1175|Marc Majdandzic|GER|29
+1176|Jose Dominguez Alonso|ESP|29
+1177|Valentino Grippo|ARG|29
+1178|Joe Tyler|GBR|28
+1179|Wojciech Marek|POL|28
+1180|Stefano D'Agostino|ITA|28
+1181|Federico Arnaboldi|ITA|28
+1182|James Weber|USA|28
+1183|Benjamin O'Connell|AUS|28
+1184|Toby Martin|GBR|28
+1185|Sanhui Shin|KOR|28
+1186|Lorenzo Berto|ITA|28
+1187|Alexey Aleshchev||28
+1188|Hiromasa Koyama|JPN|28
+1189|Victor Bini|BRA|28
+1190|Felipe De Dios|ARG|28
+1191|Darrshan Suresh|MAS|28
+1192|JJ Mercer|USA|27
+1193|Vincent Marysko|GER|27
+1194|Matthew Rankin|GBR|27
+1195|Raphael Perot|FRA|27
+1196|Louis Tessa|FRA|27
+1197|Elijah Strode|USA|27
+1198|Haydar Cem Gokpinar|TUR|27
+1199|Cody Atkinson|NZL|27
+1200|Viktor Markov|BUL|27
+1201|Justas Trainauskas|LTU|27
+1202|Marko Milosavljevic|SRB|27
+1203|Louis Larue|FRA|27
+1204|Charles Bertimon|FRA|27
+1205|Saki Tange|JPN|27
+1206|Tilen Kovac|SLO|27
+1207|Bautista De La Pena|CHI|27
+1208|Yuki Mochizuki|JPN|27
+1209|Noritaka Koizumi|JPN|27
+1210|Kasidit Samrej|THA|27
+1211|Leo Borg|SWE|27
+1212|Mihai David Haita|ROU|27
+1213|Denis Spiridon|ITA|27
+1214|Hitesh Chauhan|IND|27
+1215|Jiri Cizek|CZE|27
+1216|Radovan Michalik|SVK|27
+1217|Michele Mecarelli|ITA|27
+1218|Wissam Abderrahman|TUN|26
+1219|Ilya Snitari|MDA|26
+1220|Ioannis Xilas|GRE|26
+1221|Spencer Johnson|USA|26
+1222|Patricio Alvarado|ECU|26
+1223|Kacper Szymkowiak|POL|26
+1224|Divij Sharan|IND|26
+1225|Lorenzo Comino|ITA|26
+1226|Timo Rosenkranz Koenig|AUT|26
+1227|Kristian Tumbas Kajgo|CRO|26
+1228|Fumin Jiang|CHN|26
+1229|Georgios Mitalas|GRE|26
+1230|Makoto Ochi|JPN|26
+1231|Alexandru Cristian Dumitru|ROU|26
+1232|Dmitry Bessonov||26
+1233|Denis Klok||26
+1234|Gokberk Saritas|TUR|26
+1235|Yuta Tomida|JPN|26
+1236|Ioan Alexandru Chirita|ROU|25
+1236|Denis Istomin|UZB|25
+1236|Alvaro Nunez Serrano|ESP|25
+1236|Gorazd Srbljak|MKD|25
+1236|Sho Shimabukuro|JPN|25
+1241|Michael Antonius|USA|25
+1241|Asahi Harazaki|JPN|25
+1241|Renzo Olivo|ARG|25
+1241|Aleksa Pisaric|SRB|25
+1241|Leandro Riedi|SUI|25
+1241|Frederico Ferreira Silva|POR|25
+1247|Gus Grumet|USA|25
+1247|Hugo Grenier|FRA|25
+1247|Alessandro Hunziker|SUI|25
+1247|Bruno Kuzuhara|USA|25
+1247|William Manning|USA|25
+1252|Eli Stephenson|USA|25
+1253|Yasutaka Uchiyama|JPN|25
+1254|Adrien Berrut|SUI|25
+1255|Evgeny Philippov||25
+1256|Henry Best|GBR|25
+1257|David Jeanne-Grandinot|FRA|25
+1257|Antoine Walch|FRA|25
+1259|Jack Loge|BEL|25
+1260|Vlado Jankanj|SRB|25
+1261|Adam Walton|AUS|25
+1262|Johan Alexander Rodriguez|COL|25
+1263|Johannes Seeman|EST|25
+1264|Glauco Pinheiro Da Cruz Junior|BRA|25
+1265|Asier Meneses Perny|ESP|25
+1266|Evan Bynoe|USA|25
+1267|Jozef Kovalik|SVK|24
+1268|Ondrej Horak|CZE|24
+1269|Karim Al-Amin|GER|24
+1269|Alexander Bernard|USA|24
+1271|Henry Jefferson|GBR|24
+1272|Jamie Mackenzie|GER|24
+1273|Naoki Nakagawa|JPN|24
+1274|Michael Agwi|IRL|24
+1275|Ryan Colby|USA|24
+1276|Ian Luca Cervantes Tomas|MEX|24
+1277|Yazid Lahjomri|MAR|24
+1278|Gabriele Brancatelli|ITA|24
+1279|Jannik Maute|GER|24
+1280|Peter Sallay|HUN|24
+1280|Ruslan Tiukaev||24
+1282|William Kleege|USA|24
+1283|Michel Hopp|GER|24
+1284|Leonel Cesar Castro|ARG|24
+1285|Yuta Kikuchi|JPN|24
+1286|Aleksandre Bakshi|GEO|24
+1287|Toshihide Matsui|JPN|24
+1288|Duckhee Lee|KOR|24
+1289|Ioan Alexandru Teglas|ROU|24
+1290|Nicolas Tepmahc|FRA|24
+1291|Mohamed Ali Abibsi|ALG|24
+1292|Moritz Hoffmann|GER|23
+1292|Vincent Jakob Reisach|GER|23
+1294|Alexandr Cozbinov|MDA|23
+1295|Jesse Witten|USA|23
+1296|Kolos Kincses|HUN|23
+1297|Mihai Alexandru Coman|ROU|23
+1298|Radu Mihai Papoe|ROU|23
+1299|Mathys Erhard|FRA|23
+1300|Alexander Vasilev|BUL|23
+1301|Nikola Djukic Valera|ESP|23
+1302|Pijus Vaitiekunas|LTU|23
+1303|Daniel Jovanovski|AUS|23
+1304|Logan Zapp|USA|23
+1305|Adam Jones|GBR|23
+1306|Mwendwa Mbithi|USA|23
+1307|Ryo Tabata|JPN|23
+1307|Cyril Vandermeersch|FRA|23
+1309|Ferdinand Livet Novkirichka|FRA|23
+1310|Yash Chaurasia|IND|23
+1311|Matthew Thomson|USA|23
+1312|Andre Souza|BRA|23
+1313|Samuele Pieri|ITA|22
+1314|Nicolas Oliveira|BRA|22
+1315|Maxi Carrascosa Diaz|ESP|22
+1315|Enrique Carrascosa Diaz|ESP|22
+1317|Vishnu Vardhan|IND|22
+1318|Jan Chlodnicki|POL|22
+1318|Alexander Kotzen|USA|22
+1320|Matei Todoran|ROU|22
+1321|Alex Solonenko|GBR|22
+1322|Alessio Basile|BEL|22
+1323|Patrick Schoen|SUI|22
+1324|Nikolaos Chatziavraam|GRE|22
+1325|Joaquim de Almeida|BRA|22
+1326|Daniele Augenti|ITA|22
+1327|Nicolas Esteban Rico Arias|COL|22
+1328|Joe Cooper|GBR|22
+1329|Benjamin Hannestad|DEN|21
+1329|Petro Kuzmenok|USA|21
+1331|Botond Nagy|HUN|21
+1332|Zicong Wang|CHN|21
+1333|Pablo Perez Navarro|ESP|21
+1334|Leonardo Cattaneo|ITA|21
+1335|Pedro Rodenas|ESP|21
+1336|Aryan Shah|IND|21
+1337|Mikalai Haliak||21
+1338|Alejandro Hayen|MEX|21
+1338|Marat Sharipov||21
+1340|Aren Baybars|TUR|21
+1341|Yannik Kelm|GER|21
+1342|Gerard Campana Lee|KOR|21
+1343|Jacopo Denitto|ITA|21
+1344|Matthew William Donald|CZE|21
+1345|Tudor Batin|ROU|21
+1346|Joao Vitor Goncalves Ceolin|BRA|21
+1347|Juan Bautista Otegui|ARG|21
+1348|Michalis Sakellaridis|GRE|21
+1349|Noah Lopez|SUI|21
+1350|Salvador Monteiro|POR|21
+1351|Nicolas Garcia Longo|ARG|21
+1352|Sam Ryan Ziegann|AUS|21
+1353|Aleksander Blus|POL|20
+1353|Philipp Kohlschreiber|GER|20
+1353|Mae Malige|FRA|20
+1353|Noah Malige|FRA|20
+1353|Zachary Svajda|USA|20
+1353|Trevor Svajda|USA|20
+1353|Dominykas Stonkus|LTU|20
+1360|Giovanni Mpetshi Perricard|FRA|20
+1360|Henri Squire|GER|20
+1362|Gregor Hausberger|AUT|20
+1362|Stefan Palosi|ROU|20
+1362|Tommy Paul|USA|20
+1365|Leonardo Storck Franca|BRA|20
+1366|Benjamin Perez|CHI|20
+1367|Timeo Bretin|FRA|20
+1367|Matias Reyniak|USA|20
+1369|Jeremy Beale|AUS|20
+1370|Jonas Gundacker|AUT|20
+1370|Nick Kyrgios|AUS|20
+1370|Alejandro Moro Canas|ESP|20
+1373|Simone Massucco|ITA|20
+1374|Ethan Quinn|USA|20
+1375|Karlis Ozolins|LAT|20
+1376|Sergio Planella Hernandez|ESP|20
+1377|Raphael Collignon|BEL|20
+1378|Khumoyun Sultanov|UZB|20
+1379|Theo Papamalamis|FRA|20
+1380|Luca Pow|GBR|20
+1381|Milos Mikovic|SRB|20
+1382|Enmanuel Munoz|DOM|20
+1383|Agustin Libre|ARG|20
+1384|Josh Manuel|GBR|20
+1385|Tymur Bieldiugin|UKR|20
+1386|Alvaro Peiro Serrano|ESP|20
+1387|Giannicola Misasi|ITA|20
+1388|Alexander Wagner|AUT|20
+1389|Gabriel Gomez|FRA|20
+1390|Christopher Sousou|AUS|20
+1391|Saveliy Ivanov||20
+1392|Alan Bojarski|POL|19
+1392|Gabriele Vulpitta|ITA|19
+1394|Volodymyr Iakubenko|UKR|19
+1394|Luigi Valletta|ITA|19
+1396|Pierre Delage|FRA|19
+1396|Peter Fajta|HUN|19
+1398|Juan Bautista Torres|ARG|19
+1399|Daniele Minighini|ITA|19
+1399|Tomas Re|ARG|19
+1399|Benito Sanchez Martinez|GER|19
+1402|Kaua Lorenzo Santos Gava|BRA|19
+1402|Emon Van Loben Sels|USA|19
+1404|Jangjun Kim|KOR|19
+1405|Thomas Gerbaud|FRA|19
+1406|Mikhail Fufygin||19
+1407|Matt Kleiman|USA|19
+1408|Flynn Thomas|SUI|19
+1409|Dan Alexandru Tomescu|ROU|19
+1410|Alex Knaff|LUX|19
+1411|James Van Herzeele|THA|19
+1412|Robert Guna|ROU|19
+1413|Ymerali Ibraimi|AUS|19
+1414|Cezar Stefan Bentzel|ROU|19
+1415|Sebastian Dominguez|GUA|19
+1415|Tim Hammes|GER|19
+1417|Zachary Adam-Gedge|AUS|19
+1417|Jan Facek|CZE|19
+1417|Matej Panik|CZE|19
+1420|Mikail Alimli|FRA|19
+1421|Luca Parenti|ITA|19
+1422|Lorenzo Ferri|ITA|19
+1423|Alessandro Coccioli|ITA|19
+1424|Vesa Ahti|FIN|19
+1425|Lucca Liu|USA|19
+1426|Ethan Terblanche|RSA|19
+1427|Mateus Napoli Da Silveira|BRA|19
+1428|Mauricio Echazu|PER|19
+1429|Evangelos Kypriotis|GRE|19
+1430|Lennon Roark Jones|JPN|18
+1431|Sebastian Gorzny|USA|18
+1431|Filip Gustafsson|SWE|18
+1433|Anton Chekhov||18
+1434|Aleksi Lofman|FIN|18
+1435|Andrew Delgado|USA|18
+1436|Emiliano Aguilera|MEX|18
+1437|Kirill Filaretov||18
+1438|Ludovico Vaccari|ITA|18
+1439|Alejandro Lopez Escribano|ESP|18
+1440|Timofey Stepanov|SUI|18
+1441|Maxime Chazal|FRA|18
+1441|Leo Raquillet|FRA|18
+1443|Henry Searle|GBR|18
+1444|Jack Loutit|NZL|18
+1444|Nicolas Ulrich|SUI|18
+1446|Lorenzo Sverzut Corsini|BRA|18
+1446|Jumpei Yamasaki|JPN|18
+1448|Luc Fomba|FRA|18
+1449|Oskar Jansson|SWE|18
+1450|Aradhya Kshitij|IND|18
+1451|Arthur Bonnaud|FRA|18
+1452|Shu Muto|JPN|18
+1453|Jonathan Mridha|SWE|18
+1454|Markos Kalovelonis|GRE|18
+1455|Aljaz Jeran|SLO|18
+1456|Adam Duda|CZE|18
+1457|Dante Pagani|ARG|18
+1458|Yuttana Charoenphon|THA|18
+1459|Ramazan Kaan Oktay|TUR|18
+1460|Rayen Hermassi|TUN|18
+1461|Mikel Martinez|ESP|18
+1462|Kylian Collignon|BEL|18
+1463|Daniele Rapagnetta|ITA|18
+1464|Matic Dimic|SLO|18
+1465|Denis Vishenchuk Vishenko||18
+1466|Arjun Rathi|IND|18
+1467|Xirui Han|CHN|18
+1468|Omar Knani|TUN|18
+1469|Yeonsu Jeong|KOR|17
+1469|Roger Pascual Ferra|ESP|17
+1471|Sergio Luis Hernandez Ramirez|COL|17
+1472|Jerrid Gaines Jr|USA|17
+1472|Loan Lestir|FRA|17
+1474|Gian Gruenig|SUI|17
+1474|Dominick Mosejczuk|USA|17
+1476|Mees Rottgering|NED|17
+1477|Felix Gill|GBR|17
+1478|Oliver Ojakaar|EST|17
+1479|Zhan Zheng|CHN|17
+1480|Julien Dando|FRA|17
+1481|Romain Andres|FRA|17
+1482|Jan Kobierski|AUT|17
+1483|John Bothma|RSA|17
+1484|Joe Leather|GBR|17
+1485|Mario Gonzalez Fernandez|ESP|17
+1486|Jonas Eriksson Ziverts|SWE|17
+1487|Isac Stroemberg|SWE|17
+1488|Jim Hendrikx|NED|17
+1489|Attila Boros|HUN|17
+1490|Ethan David Zapp|INA|17
+1491|Jagmeet Singh|IND|17
+1492|Roberto Perez Socas|ESP|17
+1493|Omar Jasika|AUS|17
+1494|Andrew Fenty|USA|17
+1495|Jan Klimas|CZE|17
+1496|Leonardo Rossi|ITA|17
+1497|Alessandro Bellifemine|ITA|17
+1498|Dragos Cazacu|ROU|17
+1499|Alaa Trifi|TUN|17
+1500|Markus Malaszszak|THA|17
+1501|Oscar Lacides|GUD|16
+1501|Chris Rodesch|LUX|16
+1501|Ainius Sabaliauskas|LTU|16
+1501|Shogo Sanada|JPN|16
+1505|Daniel Evans|GBR|16
+1505|Henrique Pissetti Vialle|BRA|16
+1507|Abraham Asaba|GHA|16
+1507|David Simeonov|BUL|16
+1509|Dusan Milanovic|SRB|16
+1510|Sascha Gueymard Wayenburg|FRA|16
+1510|Boris Kozlov|USA|16
+1510|Gauthier Onclin|BEL|16
+1513|Millen Hurrion|GBR|16
+1513|Zack Viiala|AUS|16
+1515|Filip Djokic|SRB|16
+1516|Facundo Diaz Acosta|ARG|16
+1516|Moez Echargui|TUN|16
+1516|Maxim Mrva|CZE|16
+1516|Colton Smith|USA|16
+1516|Beibit Zhukayev|KAZ|16
+1521|Danial Rakhmatullayev|KAZ|16
+1521|Damir Zhalgasbay|KAZ|16
+1523|Sam Kydd Baumgartner|SUI|16
+1524|Sergi Perez Contri|ESP|16
+1525|Dmitrii Burtsev||16
+1526|Azuma Visaya|USA|16
+1527|Santiago Pesino|ARG|16
+1528|Genaro Alberto Olivieri|ARG|16
+1529|Tim Loosen|GER|16
+1530|Anas Mazdrashki|BUL|16
+1531|Nicola Ion|CAN|16
+1532|Daniel Uta|ROU|16
+1533|Dominik Kellovsky|CZE|16
+1534|Federico Bove|ITA|16
+1535|Tristan Berard|FRA|16
+1536|Gonzalo Bueno|PER|16
+1537|Patricio Betancourt Gonzalez|MEX|16
+1538|Kacper Zuk|POL|16
+1539|Nicolas Robert|FRA|16
+1540|George Lazarov|BUL|16
+1541|Anup Mahadev Bangargi|IND|16
+1542|Amaury Raynel|LUX|16
+1543|Minghui Zhang|CHN|16
+1544|Aaron Gil Garcia|LUX|16
+1545|Dillon Beckles|USA|16
+1546|Nicholas Alan Van Aken|RSA|16
+1547|Liam Krall|USA|16
+1548|Robin Catry|FRA|16
+1549|Ali Habib|GBR|16
+1550|Matthew Carroll|GBR|16
+1551|M. Abid Ali Khan Akbar|PAK|15
+1551|Attila Balazs|HUN|15
+1551|Sebastian Fanselow|GER|15
+1551|Justin Ilic|BIH|15
+1551|Samy Iraqi|MAR|15
+1551|Herman Knoop|NED|15
+1551|Vincent Selmeczi|HUN|15
+1558|Kayden Colombo|USA|15
+1558|Kjell De Hek|NED|15
+1558|Marc Antoine Gaillard|FRA|15
+1558|Aleksandr Lobanov||15
+1558|Michal Novansky|SVK|15
+1558|Thomas Miranda|BRA|15
+1558|Bjorn Swenson|USA|15
+1565|Erik Arutiunian||15
+1565|Hugo Coquelin|GBR|15
+1565|Max Frohlich|CZE|15
+1565|Olaf Pieczkowski|POL|15
+1569|Benjamin Koch|USA|15
+1570|Marko Miladinovic|SRB|15
+1570|Deney Wassermann|NED|15
+1572|Maxim Zhukov||15
+1573|Piotr Galus|POL|15
+1573|Ofek Shimanov|ISR|15
+1575|Javier Barranco Cosano|ESP|15
+1576|Andreas Timini|CYP|15
+1577|Hayden Jones|AUS|15
+1578|Cruz Hewitt|AUS|15
+1579|Matic Hribar|SLO|15
+1580|Jackson Pereira Xavier|BRA|15
+1581|Yannick Castelnuovo|SUI|15
+1581|Tiago Silva|POR|15
+1581|Augusto Virgili|ITA|15
+1584|Justin Roberts|BAH|15
+1585|Carles Cordoba|ESP|15
+1586|Sebastian Grundtvig Jorgensen|DEN|15
+1587|Arthur Laborde|SUI|15
+1588|Joshua Schaefer|GER|15
+1589|Antoine Voisin|POC|15
+1590|Jonathan Ivarsson|SWE|15
+1591|Linang Xiao|CHN|15
+1592|Timeo Trufelli|FRA|15
+1593|Samir Banerjee|USA|14
+1593|Valdemar Frederik Pape|DEN|14
+1593|Felix Raser|AUT|14
+1596|Vicente Alcaraz Galbis|ESP|14
+1596|Keegan Rice|CAN|14
+1596|Gustav Theilgaard|DEN|14
+1599|Martim Bernardo|POR|14
+1599|Leo Gutjahr|AUT|14
+1599|Joseph Puig Mccallan|ESP|14
+1599|Iker Urribarrens Ramirez|ESP|14
+1603|Romeo Elfving|DEN|14
+1604|Gianluca Carlini|ITA|14
+1604|Marko Maksimovic|SRB|14
+1606|Alibek Kachmazov||14
+1607|Julian Alonso Jr|ESP|14
+1608|Yannis Batsabaken|FRA|14
+1608|Christopher Li|PER|14
+1610|Paul Theate|FRA|14
+1611|Gabor Hornung|HUN|14
+1612|Alex Bulte|AUS|14
+1613|Bekkhan Atlangeriev||14
+1614|Thilo Behrmann|AUT|14
+1615|Manel Lazaro Juncadella|ESP|14
+1616|Alan Fernando Rubio Fierros|MEX|14
+1617|Gian Luca Tanner|SUI|14
+1617|Daniel Tazabekov|KAZ|14
+1619|Derek Pham|AUS|14
+1620|Noah Schlagenhauf|GER|14
+1621|Simone Macchione|ITA|14
+1622|Maxwell Benson|USA|14
+1623|Marcello Serafini|ITA|14
+1624|Mathys Picard|FRA|14
+1625|Michael Gloeckler|AUT|14
+1626|Suk Ann|KOR|14
+1627|Guillem Busquets Brau|ESP|14
+1628|Fantino Alberca De Las Casas|ARG|14
+1629|Vito Dell'Elba|ITA|14
+1630|Jason Taylor|AUS|14
+1631|Eugenio Almeida Junior|BRA|14
+1632|Kai-I Wang|TPE|14
+1633|Ammar Alhogbani|KSA|14
+1633|Artur Kukasian||14
+1635|Yannick Baluska|LUX|14
+1636|Radoslav Shandarov|BUL|14
+1637|Zachary Mintz|USA|14
+1638|Giovanni Ciocca|ITA|14
+1639|Daniel Salazar|COL|14
+1640|Paolo Schiavone|ITA|14
+1641|Raghav Jaisinghani|IND|14
+1642|Noah Thurner|GER|14
+1643|Tommaso Filippi|ITA|13
+1644|Aleksa Oparnica|SRB|13
+1645|Daniil Kakhniuk|USA|13
+1645|Stefan Menichella|USA|13
+1647|Lasse Poertner|GER|13
+1648|Antonio Caruso|ITA|13
+1649|Walid Ahouda|MAR|13
+1650|Shaheed Alam|SGP|13
+1651|Andrea M'Chich|FRA|13
+1652|Andrea Motta|ITA|13
+1653|Viacheslav Bielinskyi|UKR|13
+1653|Alp Horoz|TUR|13
+1655|Alejandro Turriziani Alvarez|ESP|13
+1656|Alessandro Dragoni|ITA|13
+1657|Axel Herberg Amoros|ESP|13
+1658|Oscar Brown|GBR|13
+1659|William Mirarchi|ITA|13
+1660|Dragos Nicolae Madaras|SWE|13
+1661|Rodrigo Fernandes|POR|13
+1662|Tobia Grandinetti|ARG|13
+1663|Tim Handel|GER|13
+1664|Samuel Alejandro Linde Palacios|COL|13
+1664|Ren Nakamura|JPN|13
+1666|Filippo Bordoni|ITA|13
+1667|Benjamin Torrealba|CHI|13
+1668|Goncalo Da Rosa Castro|POR|13
+1669|Andre Meinertz|DEN|13
+1670|Finn Reilly|GBR|13
+1671|Paul Jubb|GBR|12
+1671|Marko Topo|GER|12
+1673|Alvaro Frutos Alonso|PAR|12
+1673|Michael Savano|USA|12
+1673|Deni Zmak|CRO|12
+1676|Gianmarco Ferrari|ITA|12
+1677|Alec Deckers|NED|12
+1678|Patrik Meszaros|HUN|12
+1679|Michael Minasyan|SWE|12
+1680|Felix Alopaeus|FIN|12
+1680|Maxime St-Hilaire|CAN|12
+1682|Jonas Kucera|CZE|12
+1682|Vladan Tadic|BIH|12
+1684|Connor Doig|RSA|12
+1684|Damien Salvestre|FRA|12
+1686|Marcell Kovacs|HUN|12
+1686|Marko Nikolic|SRB|12
+1688|Jakub Januchowski|POL|12
+1689|Anas Bennour Dit Sahli|TUN|12
+1689|Juan Carlos Fuentes Vasquez|ESA|12
+1691|Pedro Albuquerque Dietrich|BRA|12
+1691|Yassine Dlimi|MAR|12
+1691|Miha Vetrih|SLO|12
+1694|Lohithaksha Bathrinath|IND|12
+1694|Sidharth Rawat|IND|12
+1696|Agustin Eduardo Cuellar Lorberg|BOL|12
+1697|Edward Etty|NED|12
+1698|Yannic Nittmann|GER|12
+1699|Daniil Stepanov||12
+1700|Silvio Mencaglia|ITA|12
+1701|Fernando Cavallo|ARG|12
+1702|Kyle Overmyer|USA|12
+1703|Patrick Kotan|AUS|12
+1703|Mikhail Khodorchenko||12
+1705|Kacper Knitter|POL|12
+1706|Daniel Lara Salmeron|ESP|12
+1707|Lenny Couturier|FRA|12
+1708|Zhengyu Sun|CHN|12
+1709|Pietro Mugelli|ITA|12
+1710|Mahmoud Chetouane|TUN|12
+1710|Drew Van Orderlain|USA|12
+1712|Shanker Heisnam|IND|12
+1713|Ignacio Parisca Romera|VEN|12
+1714|Mohamed Nazim Makhlouf|ALG|12
+1715|Mitsuki Wei Kang Leong|MAS|12
+1716|Joao Vitor Scramin Do Lago|BRA|12
+1717|Filippo Giovannini|ITA|12
+1718|Umberto Maria Giovannini|ITA|12
+1719|Seongchan Hong|KOR|11
+1720|Vid Mohar|SLO|11
+1720|Om Verma|IND|11
+1722|Daniel Wright|GBR|11
+1723|Giovanni Fonio|ITA|11
+1723|Asim Hashem|USA|11
+1725|Juan Miguel Bolivar Idarraga|COL|11
+1725|Maximus Dussault|USA|11
+1727|Ilyas Milad Fahim|USA|11
+1727|Idriss Haddouch|BEL|11
+1727|Nicola Rispoli|ITA|11
+1730|Abubakar Talha|PAK|11
+1731|Sena Okabe|JPN|11
+1732|Wilco Geenen|NED|11
+1732|Sander Jong|NED|11
+1732|Evgenii Tiurnev||11
+1735|Finn Hopfe|GER|11
+1735|Kazushi Idogaki|JPN|11
+1737|Jakub Filip|CZE|11
+1737|Sviatoslav Lutkovskii||11
+1739|Arthur Weber|FRA|11
+1740|Kuan-Yi Lee|TPE|11
+1741|Alvaro Bueno Gil|ESP|11
+1741|Alexey Dubinin||11
+1743|Pierre Antoine Tailleu|FRA|11
+1744|Rahul Lokesh|IND|11
+1745|Ryota Tanuma|JPN|11
+1746|Rodrigo Leal|POR|11
+1747|Luis Garcia Paez|ESP|11
+1748|Karol Malirz|POL|11
+1749|Nikola Djosic|SUI|11
+1749|Alex Kobelt|USA|11
+1751|Kaspar Mathes|GER|11
+1752|Vito Antonio Darderi|ITA|11
+1753|Jack Bruce-Smith|AUS|11
+1753|Andrea Paolini|ITA|11
+1755|Manas Dhamne|IND|11
+1756|Ashton Mcleod|AUS|11
+1756|Avi Shugar|USA|11
+1758|Michael Alejandro Beltran Rubio|COL|11
+1759|Dan Brand|ISR|10
+1759|Ilija Palavestra|USA|10
+1759|Piotr Siekanowicz|POL|10
+1759|Rajat Shirur|USA|10
+1763|Amar Huseinovic|MKD|10
+1763|Tanishk Konduri|USA|10
+1765|Henrik Bladelius|SWE|10
+1765|Bruno Nhavene|MOZ|10
+1767|Rishit Dakhane|IND|10
+1767|Barkat Ullah|PAK|10
+1767|Kaan Isik Kosaner|TUR|10
+1767|Stefano Papagno|ITA|10
+1771|Alex Fuchs|USA|10
+1771|Aidan Kim|USA|10
+1771|Zangar Nurlanuly|KAZ|10
+1774|Dax Donders|NED|10
+1775|Cornelius Alexander Shalmi|DEN|10
+1776|Abhinav Chunduru|USA|10
+1776|Prathinav Chunduru|USA|10
+1776|Salvador Price|COL|10
+1776|Charlie Robertson|GBR|10
+1776|Zach Stephens|GBR|10
+1781|Jesse De Jager|NED|10
+1781|Krittin Koaykul|THA|10
+1783|Eric Ahren Moonga|SWE|10
+1783|Giulio Stella|ITA|10
+1785|Alvaro Jimenez|ESP|10
+1786|Victor Alvares De Castro Rocha|BRA|10
+1786|Diego Ortiz Gamonsl|CHI|10
+1788|Marek Gengel|CZE|10
+1789|Leonardo Iemmi|ITA|10
+1790|Sergi Fita Juan|ESP|10
+1790|Diego Jarry Fillol|CHI|10
+1792|Filippo Alfano|ITA|10
+1793|Mert Aytekin|TUR|10
+1793|Rafael Augusto Garcia Finetto|BRA|10
+1793|Ko Suzuki|JPN|10
+1796|Lachlan James Mcfadzean|AUS|10
+1797|Daniil Golubev||10
+1797|Stephen Slocombe|BAR|10
+1799|Massimo Pizzigoni|ITA|10
+1800|Gawad El Feky|EGY|10
+1801|Xing Dao Chen|CHN|10
+1802|Taras Motsnyy|USA|10
+1803|Lucas Hammond|USA|10
+1803|Jack Karlsson Wistrand|SWE|10
+1805|Pavel Petrov||10
+1806|Andrea Bacaloni|ITA|10
+1806|Weiwen Pan|CHN|10
+1808|Leonardo Borrelli|ITA|10
+1809|Gilberto Ravasio|ITA|10
+1810|Parth Aggarwal|IND|10
+1811|Ahmed Mouhan|LBA|10
+1812|Henry Barrett|USA|10
+1813|Andres Santamarta Roig|ESP|9
+1814|Pavol Bily|SVK|9
+1814|Tomas Krajcovic|SVK|9
+1814|Seiya Mizuno|JPN|9
+1817|Nathan Fekadu|USA|9
+1817|Lilian Marmousez|FRA|9
+1817|Neil Saxer|SUI|9
+1820|Juan Carlos Aguilar|CAN|9
+1820|Siwanat Auytayakul|THA|9
+1820|Sasha Colleu|FRA|9
+1820|Shion Motoyama|JPN|9
+1820|Mika Petkovic|GER|9
+1825|Diego Duran|ESA|9
+1825|Facundo Grasso|ARG|9
+1825|Poonthong Komopisut|THA|9
+1825|Pannawat Suttisomboon|THA|9
+1829|Rafael Behr|CRO|9
+1829|Nadir Mirza|PAK|9
+1829|Facundo Yunis|SUI|9
+1832|Evan Burnett|USA|9
+1832|Andrew Johnson|USA|9
+1832|Noah Karma|SUI|9
+1835|Enrico Dalla Valle|ITA|9
+1836|Rodolfo Jauregui Sainz de Rozas|MEX|9
+1836|Victor Ryden|SWE|9
+1836|Taiki Takizawa|AUS|9
+1836|Alexander Watanabe Eriksson|SWE|9
+1840|Bor Artnak|SLO|9
+1840|Shintaro Imai|JPN|9
+1840|Mariano Tammaro|ITA|9
+1843|Arthur Bellegy|FRA|9
+1843|Youssef Kadiri Hassani|MAR|9
+1845|Sidney Emanuel Meneguetti|BRA|9
+1846|Kentaro Otsuka|JPN|9
+1847|Giacomo Crisostomo|ITA|9
+1848|Milosz Sroka|POL|9
+1849|Filip Peliwo|POL|9
+1850|Francisco Tomas Geschwind|ARG|9
+1850|Rares Andrei Golescu|ROU|9
+1850|Nik Mikovic|SLO|9
+1850|Oliwier Sterniczuk|POL|9
+1854|Gregorio Biondolillo|ITA|9
+1855|Borys Zgola|POL|9
+1856|Mak Mikovic|SLO|9
+1857|Nikolas Baker|AUS|9
+1857|Francisco Faria|POR|9
+1857|Toshiki Karigyo|JPN|9
+1860|Georgios Dimitriou|GRE|9
+1861|Filip Kosinski|POL|9
+1862|Tyler Haddorff|USA|9
+1862|Georgios Nouchakis|GRE|9
+1864|Cooper Mccarthy|RSA|9
+1865|Theofanis Kontopoulos|GRE|9
+1865|Antonio Voljavec|CRO|9
+1867|Aleksandrs Sotikovs|LAT|9
+1868|Arjun Mehrotra|AUS|9
+1869|Izyan Ahmad|USA|8
+1869|Mateo Berta|ARG|8
+1869|Mateo Bivol|FRA|8
+1869|Lorenzo Balducci|ITA|8
+1869|Teodor Cariov|USA|8
+1869|Sean Hess|ARG|8
+1869|Yuto Hisano|JPN|8
+1869|Alejo Lorenzo Lingua Lavallen|ARG|8
+1869|Tomas Laukys|USA|8
+1869|Filip Malis|CAN|8
+1869|Max Pade|GER|8
+1869|Enrico Rosellini|ITA|8
+1869|Karol Romer|POL|8
+1869|Lenn Stueckrath|GER|8
+1869|Hayden Shoemake|USA|8
+1884|Suk Hyun Choo|KOR|8
+1884|William Grant|USA|8
+1884|Egor Gerasimov||8
+1884|Henri Haupt|GER|8
+1884|Bryan Hernandez Cortes|ESP|8
+1884|Otso Martikainen|FIN|8
+1884|Nicaise Muamba|CAN|8
+1884|Woobin Shin|KOR|8
+1884|Milosz Szczypka|POL|8
+1893|Paul Barbier Gazeu|FRA|8
+1893|Sean Daryabeigi|USA|8
+1893|Kristian Vukovic|FRA|8
+1896|Ezekiel Clark|USA|8
+1896|Oskari Eerola|FIN|8
+1896|Maximilian Erhardt|GER|8
+1896|Andrei-Cristian Jinga|ROU|8
+1896|Aqeel Khan|PAK|8
+1901|Mateo Luis Alvarez Sarmiento|ESP|8
+1901|Photos Photiades|CYP|8
+1903|Benjamin Azar|CAN|8
+1904|Max Benaim|GBR|8
+1904|Dmitry Popko|KAZ|8
+1904|Pablo Roche Alcaya|ESP|8
+1904|Pavel Savelov||8
+1904|Roman Valetov||8
+1909|Blu Baker|GBR|8
+1909|Anuj Watane|USA|8
+1911|Filip Drab|SVK|8
+1911|Jirat Navasirisomboon|THA|8
+1911|Eneko Rios Perez|ESP|8
+1914|Daniel Jade|FRA|8
+1914|Marc Martin Roca|ESP|8
+1914|Lun Obrul|SLO|8
+1917|Gioele Cerelli|ITA|8
+1917|Congsup Congcar|THA|8
+1919|Adam Majchrzak|POL|8
+1919|Alejandro Melero Kretzer|ESP|8
+1919|Felipe Rivadeneira|ECU|8
+1922|Sho Katayama|JPN|8
+1922|Tim Vaisman|ISR|8
+1924|Eduard Gabriel Coreisa|ROU|8
+1924|Oleg Kolninov||8
+1926|thomas Menzel|CHI|8
+1927|Lautaro Correa Beguerie|ARG|8
+1927|Jordan Hasson|ISR|8
+1929|Lars Goran Verwerft|BEL|8
+1930|Mihail Ivanov|BUL|8
+1931|Dino Molokova Ferreira|POR|8
+1932|Carl Holder|GBR|8
+1933|Noel Larwig|GER|8
+1934|Piet Luis Pinter|AUT|8
+1935|Darwin Andres Macias Elizalde|ECU|8
+1936|Valentino Conte|ARG|8
+1937|Felipe Virgili|ITA|8
+1938|Loann Massard|FRA|8
+1939|Samuel Stolarik|SVK|8
+1940|Felix Corwin|USA|8
+1941|Nikola Basic|CRO|7
+1941|Faustino Boffelli|ARG|7
+1941|Juan Ignacio Bazan|ARG|7
+1941|Lachlan Brain|AUS|7
+1941|Lorenzo Consoli|ITA|7
+1941|Simone Garau|ITA|7
+1941|Nicolas Ian Kotzen|USA|7
+1941|Adam Lynch|USA|7
+1941|Ausias Martin Melo|ESP|7
+1941|Antonio Massara|ITA|7
+1941|Gabriel Mauricio Nolasco Pozo|BOL|7
+1941|Loic Namigandet Tenguere|FRA|7
+1941|Abhay Nagarajan|IND|7
+1941|Alberto Puello|DOM|7
+1941|Keoni Puig Mccallan|ESP|7
+1941|Sebastian Andres Rondon Gomez|COL|7
+1941|Filip Urbanos|SVK|7
+1958|Ben Chetewy Ungar|ISR|7
+1958|Lucas Gerch|GER|7
+1958|Kalin Ivanovski|MKD|7
+1958|Marcel Latak|USA|7
+1958|Matteo Mura|ITA|7
+1958|Bryce Nakashima|USA|7
+1958|Ricard Novell|ESP|7
+1958|Henrik Thomas Neuss|GER|7
+1958|Miguel Ortega Redondo|ESP|7
+1958|Anirudh Rao|USA|7
+1958|Maik Steiner|GER|7
+1958|Jelani Sarr|USA|7
+1958|Dominik Simunovic|CRO|7
+1958|Junior Tavarez Pichardo|DOM|7
+1972|Mohammad Alawadhi|KUW|7
+1972|Brendan Boland|USA|7
+1972|Guy Vorwerk|RSA|7
+1975|Isaac Guerrero Hernandez|DOM|7
+1975|William Jansen|GBR|7
+1975|Justin Schlageter|GER|7
+1978|Nicholas David Ionel|ROU|7
+1978|Uladzimir Ignatik||7
+1978|Justin Lenders|SUI|7
+1978|Abdulhamid Mubarak|KUW|7
+1978|Noa Vukadin|CRO|7
+1983|Pepijn Bastiaansen|NED|7
+1983|Tomas Dummer Macedo|BRA|7
+1983|Kenny De Schepper|FRA|7
+1983|Nirav D. Shetty|IND|7
+1987|Tito Chavez|ESP|7
+1987|Kevin Edengren|SWE|7
+1987|Thomas Edwards|USA|7
+1987|Bruno Malacarne|BRA|7
+1987|Noah Regas Luis|ESP|7
+1987|Pedro Rodrigues Longobardi|BRA|7
+1993|Victor Barreira Bonzom|FRA|7
+1993|Mikolaj Lis|POL|7
+1993|Laurence Teunissen|NED|7
+1993|Nikodije Trivunac|ITA|7
+1993|Alexander Zgirovsky||7
+1998|Riccardo Di Vita|ITA|7
+1998|Pietro Romeo Scomparin|ITA|7
+2000|Aurel Ciocanu|MDA|7
+2001|Chetanna Amadike|CAN|7
+2001|Aleksander Konstantin|GER|7
+2003|Adam Bajurko|POL|7
+2003|Luka Talan Lopatic|SLO|7
+2005|Peter Bertran|DOM|7
+2005|Renaud Lefevre|USA|7
+2005|Laelson Rodrigues|BRA|7
+2008|Hrvoje Jutresa|CRO|7
+2008|Javier Munoz Fuster|ESP|7
+2010|Aleksander Chayka||7
+2010|Cian Maguire|IRL|7
+2010|Fran Rakonic|CRO|7
+2010|Dmytro Shirokyi|UKR|7
+2010|Shao Zhang|CHN|7
+2015|Adriano Botta|ITA|7
+2016|Felix Einig|GER|7
+2017|Sean Hodkin|GBR|7
+2018|Robin Eldin|FRA|7
+2019|Marcel Hornung|GER|7
+2020|Valentin Garay|ARG|7
+2021|Man Ho Yap|GBR|7
+2022|Ids Waterbolk|NED|7
+2023|Antoni Fabre|FRA|7
+2023|Alberto Morolli|ITA|7
+2025|Safir Azam|USA|6
+2025|Alexander Gschiel|AUT|6
+2025|Yi Jui Lo|TPE|6
+2025|Demian Agustin Luna|ARG|6
+2025|Cyrus Mahjoob|USA|6
+2025|Dian Nedev|BUL|6
+2025|Carel Aubriel Ngounoue|USA|6
+2025|Luca Wiedenmann|GER|6
+2033|Timo De Visser|NED|6
+2033|Mathys Domenc|FRA|6
+2033|Sep De Visser|NED|6
+2033|Timo Legout|FRA|6
+2033|Jan Psota|CZE|6
+2033|Simon Smejkal|CZE|6
+2039|Julius Bult|NED|6
+2039|Lucas Bouquet|FRA|6
+2039|Eliot Nobel|SWE|6
+2039|Matias Ponce De Leon Gomila|ESP|6
+2039|Ntungamili Raguin|BOT|6
+2039|Benedikt Szerencsits|AUT|6
+2039|Robert Watzka|ESP|6
+2046|Robert Cowley|GBR|6
+2046|Tomas Jordi Leston|ARG|6
+2046|Miguel Semedo|POR|6
+2049|Daniel Phillips|BER|6
+2049|Dominique Rolland|USA|6
+2051|Marius Copil|ROU|6
+2051|Tarek Erlewein|GER|6
+2051|Balthazar Huss|ITA|6
+2051|Daan Meijer|NED|6
+2051|Vihaan Reddy|USA|6
+2051|Adam Gabor Szoke|HUN|6
+2051|Ibrahim Snoussi|TUN|6
+2051|Rodrigo Varillas|PER|6
+2059|Zachery Foster|USA|6
+2059|Pablo Martinez Gomez|ESP|6
+2059|Saba George Nanobashvili|SWE|6
+2059|Leonardo Penasa|ITA|6
+2059|Nathan Ponwith|USA|6
+2064|Mateo Barreiros Reyes|BRA|6
+2064|Kuan-Shou Chen|TPE|6
+2064|Joseph Hernandez|ARG|6
+2067|Santiago Lora|BOL|6
+2067|Felix Roussel|CAN|6
+2067|David Tixhon|BEL|6
+2067|Ha Minh Duc Vu|VIE|6
+2067|Jeremy Zhang|AUS|6
+2072|David Petrofsky|CZE|6
+2073|Bercel Sandor Takacs|HUN|6
+2074|Emirhan Bulut|TUR|6
+2074|Trisztan Gubi|HUN|6
+2074|Tanakorn Srirat|THA|6
+2077|Joaquin Guilleme|NCA|6
+2077|Gabriel Sardo|ITA|6
+2077|Harrison Satara|AUS|6
+2080|Achilles Belkovics|HUN|6
+2080|Jon Gamble|USA|6
+2080|Ruben Hartig|GER|6
+2080|Daniil Ovcharenko||6
+2080|David Qariaqus|AUS|6
+2080|Tom Sickenberger|GER|6
+2086|Alejandro Jacome Jaramillo|ECU|6
+2086|Amaan Siddiqui|IND|6
+2086|Zane Stevens|AUS|6
+2089|Matteo Mesaglio|ITA|6
+2090|Alberto Odiseo Alvarado Berrospi|PER|6
+2091|Dimitris Azoidis|GRE|6
+2091|Sebastian Heinrich|GER|6
+2093|Benjamin Gusic - Wan|GBR|6
+2093|Bora Sengul|TUR|6
+2095|Ivan Dreycopp|ARG|6
+2095|Alen Mujakic|GER|6
+2095|Martin Maldonado|ECU|6
+2095|Thiago Agustin Pernas|ARG|6
+2099|Tobia Costanzo Baragiola Mordini|ITA|6
+2100|Makar Krivoshchekov||6
+2100|Nikolas Stoot|USA|6
+2102|Aleksandre Shvangiradze|GEO|6
+2102|Maties Torres Ramis|ESP|6
+2104|Andrea Fiorentini|ITA|6
+2105|Aron Paul Samson|IND|6
+2106|Fanming Meng|CHN|6
+2107|Samuel Battistone|USA|6
+2108|Yiqing Jiang|CHN|6
+2108|Ivan Zaytsev||6
+2110|Rodion Chetverikov|UKR|5
+2110|Masaki Ishikawa|JPN|5
+2110|Ryuichiro Nakano|JPN|5
+2110|Darcy Nicholls|AUS|5
+2110|Martin Sabas|FRA|5
+2115|Bozo Barun|CRO|5
+2115|Constantinos Djakouris|CYP|5
+2115|Antreas Djakouris|CYP|5
+2115|Jakub Hrynkiewicz|POL|5
+2115|Louis-Lou Langenaken|BEL|5
+2115|Alex Martinez Sanz|ESP|5
+2115|Fabrizio Karol Pio Osti|ITA|5
+2115|Dmitry Kopilevich|SLO|5
+2115|Glib Sekachov|UKR|5
+2115|Jack Satterfield|USA|5
+2115|Nand Vandepoele|BEL|5
+2126|Florian Doleys|AUT|5
+2126|Alejandro Hernandez Ramada|ESP|5
+2126|Rene Gabriel Jung|GER|5
+2126|Ronit Karki|USA|5
+2126|Patrik Munkhammar|SWE|5
+2126|Joao Mendes|BRA|5
+2126|Simphiwe Ngwenya|RSA|5
+2126|Gian Marco Ortenzi|ITA|5
+2126|Guilherme Barbieri Renner|BRA|5
+2126|Sam Rijpert|NED|5
+2126|Jeffrey Strydom|RSA|5
+2126|Arthur Vildeuil|SUI|5
+2126|Ben Weintraub|ISR|5
+2126|Antonin Witz|FRA|5
+2140|Cristian Campese|ITA|5
+2140|Kenzo Koistila Larsson|SWE|5
+2140|Gabriele Leccisi|ITA|5
+2140|Dominik Matic|GER|5
+2140|Gabriele Pennaforti|ITA|5
+2140|Hugo Pierre|FRA|5
+2140|Lukas Rohseano|AUT|5
+2140|Rigele Te|CHN|5
+2140|Richard Zusman|USA|5
+2149|Bruno Kokot|POL|5
+2149|Alessandro Pecci|ITA|5
+2149|Edoardo Zanada|ITA|5
+2152|Felix Fischer|AUT|5
+2152|Bastian Malla|CHI|5
+2152|Ruslan Serazhetdinov||5
+2152|Maximus Zavier Wong|SGP|5
+2152|Yassin Ahmed Wageh|EGY|5
+2157|Enzo Crevelaro|BRA|5
+2157|Giammarco Gandolfi|ITA|5
+2157|Raghav Harsh|IND|5
+2157|Yuqiao Song|CHN|5
+2161|Alberto Garcia Garcia|ESP|5
+2162|Guillermo Tunas|MEX|5
+2162|Naoya Honda|JPN|5
+2162|Mattias Pisanu|ITA|5
+2165|Nicolas Rafael Goldberg Alviani|ESP|5
+2166|Paxton Au|USA|4
+2166|Freddy Blaydes|GBR|4
+2166|Ole Behrmann|AUT|4
+2166|Remi Boutillier|FRA|4
+2166|Alex Cairo|USA|4
+2166|Boas Ole Deden|NED|4
+2166|Reuben De Klerk|RSA|4
+2166|Sebastian Eie|NOR|4
+2166|David Fix|GER|4
+2166|Nour Fathalla|EGY|4
+2166|Isaac Forde|GBR|4
+2166|Nicolas Hurtado Novoa|COL|4
+2166|Hady Hammoud|PAR|4
+2166|Jakub Jedrzejczak|POL|4
+2166|Marcel Jelinek|AUT|4
+2166|Sander Juuhl Sivertsen|NOR|4
+2166|Yan Kodjoed|FRA|4
+2166|Hanyi Liu|CHN|4
+2166|Andreas Loizas|GRE|4
+2166|Maxwell Lindstedt|SWE|4
+2166|Norbert Marosik|SVK|4
+2166|Noah Martens|BEL|4
+2166|Alexander Petrov|USA|4
+2166|Max Stenzer|GER|4
+2166|Jakub Solarski|POL|4
+2166|Connor Smillie|USA|4
+2166|Julius Seitz|GER|4
+2166|Kamil Stolarczyk|USA|4
+2166|Heorhii Shylov|UKR|4
+2166|Yahor Slizevich||4
+2166|Win Steveker|GER|4
+2166|Yan Sabanin||4
+2166|Kyle Seelig|USA|4
+2166|Naoto Tomizawa|JPN|4
+2166|Enzo Wallart|USA|4
+2166|Daiki Yoshimura|JPN|4
+2166|Florian Zimmer|AUT|4
+2203|Akmal Abdullaev|UZB|4
+2203|Dominik Barton|CZE|4
+2203|Stiles Brockett|USA|4
+2203|Oliver Bonding|GBR|4
+2203|Alexander Baez|PAR|4
+2203|Zaccharie Cado|FRA|4
+2203|Dennis Andre Dutine|GER|4
+2203|Rouven Diekmann|GER|4
+2203|Attila Hueller-Varga|FRA|4
+2203|Orel Kimhi|ISR|4
+2203|Borislav Kirilov|BUL|4
+2203|Antoni Kasperski|POL|4
+2203|Michail Klinkov|GER|4
+2203|Danila Kvasov|UZB|4
+2203|Nikos Lehmann|ARG|4
+2203|Didrik Liljekvist|SWE|4
+2203|Hubert Jakub Plenkiewicz|POL|4
+2203|Filip Poklemba|SVK|4
+2203|Youcef Rihane|ALG|4
+2203|Matis Roche|FRA|4
+2203|Bruno Rodrigues|BRA|4
+2203|Saveli Razanau||4
+2203|Kosuke Shibano|JPN|4
+2203|Ziga Sesko|SLO|4
+2203|Stefan Vedovelli|ITA|4
+2203|Eric David Verdes|ROU|4
+2203|Ilias Zimmermann|SUI|4
+2203|Brian Zerwes Tremblay|BRA|4
+2231|Tamerlan Azizov|AZE|4
+2231|Damir Abdusamadov|UZB|4
+2231|Fu Wang Choi|HKG|4
+2231|Sten Hiiesalu|EST|4
+2231|Dante Ezequiel Lopez|ARG|4
+2231|Amir Milushev|UZB|4
+2231|Iliyas Maratuly|KAZ|4
+2231|Andrea Pavia|ITA|4
+2231|Kristian Sharma|USA|4
+2231|Valentin Vanta|ROU|4
+2231|Alexander Wriedt|USA|4
+2242|Ali Alshati|KUW|4
+2242|Blake Anderson|USA|4
+2242|Cesar Cruz|ESA|4
+2242|Agustin Ivan Damiano|ARG|4
+2242|Fryderyk Lechno-Wasiutynski|POL|4
+2242|Tyler Mercier|USA|4
+2242|Ali Missoum|MAR|4
+2242|Maj Premzl|SLO|4
+2242|Samuel Rovai|SWE|4
+2242|Hugo Ruiz Rodriguez|ESP|4
+2242|James Story|GBR|4
+2242|Ashwin Ryan Sharma|AUS|4
+2242|Egor Shcherbakov||4
+2255|Krish Arora|USA|4
+2255|Filippo Alberti|ITA|4
+2255|Jordan Chiu|USA|4
+2255|Credit Chaiyarin|THA|4
+2255|David Cristian Carteputreda|ROU|4
+2255|Priyanshu Choudhary|IND|4
+2255|Nav Dayal|USA|4
+2255|Mitchell Dobek|USA|4
+2255|Adam Knis|SUI|4
+2255|Espen Lagarde|FRA|4
+2255|Aron Janos Major|HUN|4
+2255|Denis Maijorov|EST|4
+2255|Niklas Maislinger|AUT|4
+2255|Jackson Ross|USA|4
+2255|Tristan Stringer|USA|4
+2255|Jure Siftar|SLO|4
+2255|Mihailo Trivunac|ITA|4
+2255|Matteo Trombini|ITA|4
+2255|Benjamin Willwerth|USA|4
+2255|Baltazar Wiger Nordas|NOR|4
+2275|Phil Dungs|GER|4
+2275|Georgi Georgiev|BUL|4
+2275|Gavin Goode|USA|4
+2275|Niels Lootsma|NED|4
+2275|Lukas Morand|FRA|4
+2275|Mauro Mavracic|CRO|4
+2275|Skander Nsairi|TUN|4
+2275|Noble Renfrow|USA|4
+2275|Vincent Jonah Strauch|GER|4
+2275|Ryan Zuberbuehler|CRO|4
+2285|Tamas Belafalvi-Balint|HUN|4
+2285|Utku Kerem Biberli|TUR|4
+2285|Alexis Gurmendi|ARG|4
+2285|Sammy Guinau|NED|4
+2285|Omar Kandil|EGY|4
+2285|Maurice-Noel Kaserer|AUT|4
+2285|Veerawit Kamput|THA|4
+2285|Nikola Lulic|SRB|4
+2285|Ivan Molgin||4
+2285|Lucca Soares Guerra Maio Ribeiro|BRA|4
+2285|Tri Srisen|THA|4
+2285|Gunawan Trismuwantara|INA|4
+2297|Alessandro Barbieri|ITA|4
+2297|Matisse Farzam|USA|4
+2297|Niklas Guttau|GER|4
+2297|Ivan Nedelko||4
+2297|Tomas Quesada Perez|ESP|4
+2297|Samuele Seghetti|ITA|4
+2303|Guelfo Borghini Baldovinetti|ITA|4
+2303|Henry Bilicic|USA|4
+2303|Noah Boutleux|FRA|4
+2303|Marwan Ehab|EGY|4
+2303|Rafael Giotis|GER|4
+2303|Hendrik Thada Grohbruegge|THA|4
+2303|Veljko Krstic|SRB|4
+2303|Reiya Komagata|JPN|4
+2303|Vittorio Lavazza|ITA|4
+2303|Filippo Mazzola|ITA|4
+2303|Vladimir Osminkin||4
+2303|Ahmad Nael Qureshi|PAK|4
+2303|Uladzislau Tarasevich||4
+2303|Matei Varbanciu|ROU|4
+2303|Davit Zogranian||4
+2318|Thomas Kostka|FRA|4
+2318|Noah Lopez Cherubino|ESP|4
+2320|Oriol Font|ESP|4
+2320|Matvey Greschner|USA|4
+2320|Evgeny Karlovskiy||4
+2320|Rihards Neimanis|LAT|4
+2320|Rethin Pranav Senthil Kumar|IND|4
+2320|Jefferson Wendler Filho|BRA|4
+2326|Evan Galea|MLT|4
+2326|Ivan Iutkin||4
+2328|Louis Allen|GBR|4
+2328|Erkut Aydin|TUR|4
+2328|Alexander Bravo|PUR|4
+2328|Boris Butulija|SRB|4
+2328|Ryan Fishback|USA|4
+2328|Yuki Ikeda|JPN|4
+2334|Ying Hou|GBR|4
+2334|Fatih Sisic|BIH|4
+2336|Ilya Ignatov|UZB|4
+2337|Yan Cheng Chen|TPE|4
+2337|Mohamed Amin Oueslati|TUN|4
+2339|Valentin Lapalu|FRA|4
+2340|Jonah Braswell|USA|3
+2340|Fadi Bidan|LBN|3
+2340|Christian Bacher|ITA|3
+2340|Kuzey Cekirge|TUR|3
+2340|Ibai Celada|ESP|3
+2340|Enrique Santiago Chora Bayon|MEX|3
+2340|Jose Pablo Coello|MEX|3
+2340|Allan Deschamps|FRA|3
+2340|Jaylon Docter|NED|3
+2340|Junxiong Dong|CHN|3
+2340|Niels Desein|BEL|3
+2340|Joris De Loore|BEL|3
+2340|Valentin Benedikt Ebner|GER|3
+2340|Theodor-Matei Ene|ROU|3
+2340|Zenon Esponda|ARG|3
+2340|William Elmers|SWE|3
+2340|Diego Fernandez Flores|CHI|3
+2340|Edoardo Formenti|ITA|3
+2340|Ivan Gakhov||3
+2340|Julius Hell|GER|3
+2340|Kuma Ito|JPN|3
+2340|Nicolas Iraira|CHI|3
+2340|Nicolas Joseph|FRA|3
+2340|Jamie Krattiger|SUI|3
+2340|Samuel Kyjaci|SVK|3
+2340|Stephane Pierre-Jo Kamendje|CAN|3
+2340|Loick Klipfel|SUI|3
+2340|Robert Kelly|USA|3
+2340|Luis Llorens Saracho|ESP|3
+2340|Justin Lyons|USA|3
+2340|Grant Lothringer|USA|3
+2340|Aleksandar Lavrnja|SUI|3
+2340|Dalbert Lee Barr|GBR|3
+2340|Griffin Lovern|USA|3
+2340|Renato Lombardi|SUI|3
+2340|Arnau Miralles Lopez|ESP|3
+2340|Choma Masuda|JPN|3
+2340|David Mas Masia Lopez|ESP|3
+2340|Kartik Mandla|USA|3
+2340|Krithik Madisetty|USA|3
+2340|Maximilian Oezcelik|GER|3
+2340|Nazar Oliynykov|CRO|3
+2340|Tomas Pinho|POR|3
+2340|Arsene Pougault|FRA|3
+2340|Heaton Pann|AUS|3
+2340|Hanu Patel|USA|3
+2340|Aadithya Pai|AUS|3
+2340|Brice Patoux|FRA|3
+2340|Samarth Patel|AUS|3
+2340|Goncalo Quintela|POR|3
+2340|Korto Rius|FRA|3
+2340|Joao Rasgado|POR|3
+2340|Jayden Summers|RSA|3
+2340|Aryan Saleh|GER|3
+2340|Saheb Sodhi|IND|3
+2340|Marek Semjan|SVK|3
+2340|Benjamin Torres|CHI|3
+2340|Joan Torres Espinosa|ESP|3
+2340|Hank Trondson|USA|3
+2340|Facundo Tumosa|ARG|3
+2340|Olivier Thomas|SUI|3
+2340|Bautista Vilicich|ARG|3
+2340|Twan Van Zijl|NED|3
+2340|Adria Velazquez Farre|ESP|3
+2340|Marc Vives Martinez|ESP|3
+2340|Lucas Vasilescu|USA|3
+2340|Jiri Vesely|CZE|3
+2340|Oscar Weightman|GBR|3
+2340|Kuang Qing Xu|CHN|3
+2340|Arman Zamani|USA|3
+2410|Imran Daniel Abd Hazli|MAS|3
+2410|Landon Ardila|USA|3
+2410|Thomas George Brun|SUI|3
+2410|Mehdi Benchakroun|MAR|3
+2410|Alexis Berquier|FRA|3
+2410|Thanaphat Boosarawongse|THA|3
+2410|Daniel Bien|CZE|3
+2410|Alexander Chepik||3
+2410|Benjamin Chelía|ARG|3
+2410|Tyler Cox|USA|3
+2410|Radek Chodora|CZE|3
+2410|Octave Caillat|FRA|3
+2410|Pablo Cabrero-Nava|ESP|3
+2410|Pawel Juszczak|POL|3
+2410|Ethan Domingo|AUS|3
+2410|Tomas Fidler|CZE|3
+2410|Christoph Gayk|GER|3
+2410|Francisco Guimaraes|POR|3
+2410|Javier Gonzalez|ESP|3
+2410|Axel Huysmans|BEL|3
+2410|Pablo Hermoso|ESP|3
+2410|Nahuel Hernando|ARG|3
+2410|Joaquin Leon Macchiavello|CHI|3
+2410|Leo Lagarrigue|FRA|3
+2410|Hanlin Liu|CHN|3
+2410|Leonardo Malgaroli|ITA|3
+2410|Vojtech Mares|CZE|3
+2410|Mihnea Maftei|ROU|3
+2410|Devon Moskowitz|USA|3
+2410|Dan Milburn|NZL|3
+2410|Gryffin Minor|CAN|3
+2410|Kieryn Minor|CAN|3
+2410|Riku Nakamoto|JPN|3
+2410|Arnav Vijay Paparkar|IND|3
+2410|Emerson Pedro|ANG|3
+2410|Daan Portier|NED|3
+2410|Filippos Papacristopoulos|SWE|3
+2410|Pablo Riva|ESP|3
+2410|Lorenzo Rocco|ITA|3
+2410|Manuel Sala Gimez|ESP|3
+2410|Mateja Stanisavljevic|SUI|3
+2410|Oliver Sanders|CZE|3
+2410|Zichen Shao|CHN|3
+2410|Christian Samuelsson|SWE|3
+2410|Yusuke Takahashi|JPN|3
+2410|Zian Vanderstappen|BEL|3
+2410|Jakub Vrtilka|CZE|3
+2410|Luca Vanni|ITA|3
+2410|Mate Valkusz|HUN|3
+2410|Muyou Zou|CHN|3
+2460|Timothee Andriveau|FRA|3
+2460|Stepan Boiko|UKR|3
+2460|Luca Bland|NZL|3
+2460|Filippo Callerio|ITA|3
+2460|Louis Dussin|FRA|3
+2460|Mateo Fluri|SUI|3
+2460|John Gabelic|SWE|3
+2460|Haruto Ishikawa|JPN|3
+2460|Maxim Khorozov|BUL|3
+2460|Alfie King|GBR|3
+2460|Shanghui Li|CHN|3
+2460|Christian Langmo|USA|3
+2460|Andreas Messis|GRE|3
+2460|Roman Postolka|CZE|3
+2460|Stan Put|NED|3
+2460|Joao Luis Silva|POR|3
+2460|Lev Seidman|USA|3
+2460|Melvin Vix|FRA|3
+2478|Adrian Andreev|BUL|3
+2478|Daniel Batista|POR|3
+2478|Charles Chen|CHN|3
+2478|Umberto Giuseppe Capitanio|ITA|3
+2478|Roman Glarner|SUI|3
+2478|Lucas Goncalves Franca|BRA|3
+2478|Daniel Kliebhan|USA|3
+2478|Carlos Lopez Montagud|ESP|3
+2478|Liangxuan Liu|CHN|3
+2478|Oscar Mesquida Berg|ESP|3
+2478|Lenny Petit|MON|3
+2478|Jacob Israel Ramos Vasquez|PER|3
+2478|Vaal Urankar|SLO|3
+2478|Niels Villard|FRA|3
+2492|Damien Clerc|FRA|3
+2492|Gabriel Augusto Carvalho|BRA|3
+2492|Jose Freitas|POR|3
+2492|Zac Hamill|AUS|3
+2492|Tymofii Milovanov|UKR|3
+2492|Vicente Monge|PER|3
+2492|Luis Jose Nakamine|PER|3
+2492|Joao Portugal|POR|3
+2492|Erwin Troebinger|ITA|3
+2501|Alexander Brown||3
+2501|Lucas Gustin|ROU|3
+2501|Strong Kirchheimer|USA|3
+2501|Cristian Magureanu|ROU|3
+2501|Patric Prinoth|ITA|3
+2501|Steffan Van Weldam|NED|3
+2501|Xiaofei Wang|CHN|3
+2501|Marcel Zielinski|POL|3
+2509|Brian Battistone|USA|3
+2509|Carlos Giraldi|ESP|3
+2509|Matthew Michibata|USA|3
+2512|Roberto Franchin|ITA|3
+2512|Vasil Shandarov|BUL|3
+2512|Alvin Nicholas Tudorica|CAN|3
+2515|Uros Zivkovic|SRB|3
+2516|Nicholas Adesalu|GBR|2
+2516|Amaury Abbas|FRA|2
+2516|Lucian Stefan Andrei|ROU|2
+2516|Semen Aginskiy|UKR|2
+2516|Sebastian Arevalo|MEX|2
+2516|Mark Becirovic Novak|SLO|2
+2516|Tighe Brunetti|USA|2
+2516|Juan Ignacio Barraza|ARG|2
+2516|Daniel Bernovskyi|UKR|2
+2516|Hugo Bucht|SWE|2
+2516|Fermin Barcala Lopez|ESP|2
+2516|Denis Bovhan|SLO|2
+2516|Luciano Carraro|ITA|2
+2516|Maxwell Castle|GBR|2
+2516|Andrei Caragea|CAN|2
+2516|Nacho Cepeda Martinez|ESP|2
+2516|Mariano David Cassan|ARG|2
+2516|Luka Curavic|CRO|2
+2516|Maxime Dubouch|FRA|2
+2516|Felipe Dreer|ARG|2
+2516|Gregoire Delattre|FRA|2
+2516|Ties De Regt|NED|2
+2516|Stefan Djokic|SLO|2
+2516|Gaston Erhardt|ARG|2
+2516|Phil Exner|GER|2
+2516|Oren Ezerzer|FRA|2
+2516|Jonathan Ekstrand|SWE|2
+2516|Julian Franzmann|GER|2
+2516|Giacomo Gobbi|ITA|2
+2516|Adrien Gobat|FRA|2
+2516|Iker Gaztambide Arrastia|ESP|2
+2516|Syl Gaxherri|AUT|2
+2516|Alpay Guler|TUR|2
+2516|Romeo Hadzimehmedovic|SRB|2
+2516|Nicholas Heng|USA|2
+2516|Kornel Halmos|HUN|2
+2516|Paul Inchauspe|FRA|2
+2516|Stephan Iserath|GER|2
+2516|Rok Jarc|SLO|2
+2516|Matic Kriznik|SLO|2
+2516|Viktor Kirov|BUL|2
+2516|Rannmaru Kozuma|JPN|2
+2516|Yuki Kani|JPN|2
+2516|Gil Kita|SLO|2
+2516|Vuk Krstajic|MNE|2
+2516|Vilmos Krisztian Kovacs|HUN|2
+2516|Stanislav Kosev|BUL|2
+2516|Jae Hwan Kim|KOR|2
+2516|Byeonghun Kim|KOR|2
+2516|Alvar Lange|SWE|2
+2516|Jip Langerhuizen|NED|2
+2516|Jun Hyuck Lee|KOR|2
+2516|Michele Longo|ITA|2
+2516|Oscar Moraing|GER|2
+2516|Sasa Markovic|SRB|2
+2516|Cian Mcdonnell|IRL|2
+2516|Angel Maffezzoli|ARG|2
+2516|Sakutaro Matsunaga|JPN|2
+2516|Adam Martin Espinar|ESP|2
+2516|Attila Montague|USA|2
+2516|Dingzheng Nima|CHN|2
+2516|Zac Naughton|IRL|2
+2516|Kazuki Nakajima|JPN|2
+2516|Sean O'Nuallain|IRL|2
+2516|Berke Muammer Okumus|TUR|2
+2516|Oscar Pinto Sansano|ESP|2
+2516|Seungmin Park|KOR|2
+2516|Cezar Gabriel Papoe|ROU|2
+2516|Ian Pedersen Lozano|ESP|2
+2516|Jasa Pecovnik|SLO|2
+2516|Dylan Paterson|USA|2
+2516|Andrej Radojicic|SRB|2
+2516|Antonio Ruocco|ITA|2
+2516|Roland Stuurman|NED|2
+2516|Ivan Savkin|USA|2
+2516|Lorenzo Sciahbasi|ITA|2
+2516|Olle Sonesson Lidholt|SWE|2
+2516|Jannik Sötebier|GER|2
+2516|Sulaiman Syed|USA|2
+2516|Marko Savija|SRB|2
+2516|Christof Schaertlin Coffey|SUI|2
+2516|Gautam S Venkatraman|IND|2
+2516|Dan Saric|CRO|2
+2516|Joaquin Sabina|ARG|2
+2516|Praneel Sharma|IND|2
+2516|Timothy Taylor|USA|2
+2516|Hugo Tomas Garcia|ESP|2
+2516|Francis Alexander Thoresen|NOR|2
+2516|Alessio Vasquez|GER|2
+2516|Freek Van Donselaar|NED|2
+2516|Fabio Varsalona|ITA|2
+2516|Itamar Verthaimer|FRA|2
+2516|Henry Wilson|USA|2
+2516|Ritsu Yamamoto|JPN|2
+2516|Yuan Cheng Yang|CHN|2
+2516|David Yalanuzyan|CYP|2
+2516|Xin Zhou|CHN|2
+2516|Ronald Ziganshin|ESP|2
+2516|Alan Zinatulin|UZB|2
+2615|Marcin Andrzejczak|POL|2
+2615|Emmanuel Alex|USA|2
+2615|Mikayel Avanesyan|ARM|2
+2615|Gai Ando|JPN|2
+2615|Gustavo Albieri|BRA|2
+2615|Issah Ali|KSA|2
+2615|Mikaeel Ali Baig|PAK|2
+2615|Diego Alcala|MEX|2
+2615|Illya Beloborodko|UKR|2
+2615|Joaquin Benoit|ARG|2
+2615|Nemanja Bojkovic|GER|2
+2615|Daniel Bakonyi|HUN|2
+2615|Makhmudbek Beknazarov|UZB|2
+2615|Papangkorn Bunyarit|THA|2
+2615|John Chin|JAM|2
+2615|Bill Chan|SGP|2
+2615|Emilio Camacho|ECU|2
+2615|Mateusz Cislo|POL|2
+2615|Filippo Crippa|ITA|2
+2615|Branko Djuric|SRB|2
+2615|Massimo Junior Del Carmine|ITA|2
+2615|Gerardo Delgado|MEX|2
+2615|Ahmed Darmoul|TUN|2
+2615|Jonathan Dazert|GER|2
+2615|August Dollenberg|USA|2
+2615|Patrick Daciek|USA|2
+2615|Samyar Elyasi|IRI|2
+2615|Valentin Faure|FRA|2
+2615|Luca Frunza|ROU|2
+2615|Odysseas Geladaris|GRE|2
+2615|Fabio Luis Guth|GER|2
+2615|Jou-George Gnjidic|CRO|2
+2615|Rodrigo Garza|MEX|2
+2615|Sacha Grandvincent|FRA|2
+2615|Chun-Chien Hou|TPE|2
+2615|Haolong He|CHN|2
+2615|Nick Ihlenfeld|AUT|2
+2615|Tatsuma Ito|JPN|2
+2615|Cooper Kose|AUS|2
+2615|Ruslan Kastsiukevich||2
+2615|Wonmin Kim|KOR|2
+2615|Muzaffer Karakaya|TUR|2
+2615|Ku Keon Kang|KOR|2
+2615|Hao Sheng Koay|MAS|2
+2615|Florin Cristian Lucaciu|ROU|2
+2615|Dylan Leeman|IRL|2
+2615|Martin Muller|AUT|2
+2615|Franco Marini|ARG|2
+2615|Kai Milburn|NZL|2
+2615|Richard Mallory|BER|2
+2615|Jose Murariu|USA|2
+2615|Freddy Murray|IRL|2
+2615|Kostiantyn Mantach|UKR|2
+2615|Xavier Massotte|CAN|2
+2615|Eyad Reda Ezzat Mohamed Sherif|EGY|2
+2615|Vlad Andrei Claudiu Moroi|ROU|2
+2615|Oliver Majdandzic|GER|2
+2615|Nicholas Mekhael|USA|2
+2615|Youssef Mourid|EGY|2
+2615|Mark Nawa|BOT|2
+2615|Alejandro Orihuela|ARG|2
+2615|Stevan Popovic|GER|2
+2615|David Petrovic|BIH|2
+2615|Joel Pierleoni|GBR|2
+2615|Leo Poupinel|FRA|2
+2615|Tommaso Pedretti|ITA|2
+2615|Ivan Ponomarev|KAZ|2
+2615|Emil Rast|GER|2
+2615|Henry Ren|CAN|2
+2615|Dany Robas|SUI|2
+2615|Nicolas Rebolledo|CHI|2
+2615|Lofo Ramiaramanana|MAD|2
+2615|Emilio Sanchez Bronzetti|ESP|2
+2615|Guntinun Sootinun-Opart|THA|2
+2615|Sergi Servera|ESP|2
+2615|Samarth Sahita|IND|2
+2615|Artem Svetlov||2
+2615|Roman Sancilio|USA|2
+2615|Kriish Tyagi|IND|2
+2615|Arseniy Trebukhin|KAZ|2
+2615|Gabriel Tumasonis|BRA|2
+2615|Moos Van Donk|NED|2
+2615|Zhaokai Zhu|CHN|2
+2615|Shixun Zhu|CHN|2
+2615|William Zhang|USA|2
+2700|Mousa Alkotop|JOR|2
+2700|Lefteri Apostolou|VEN|2
+2700|Oriol Alvarez Velis|ESP|2
+2700|Sam Bird|GBR|2
+2700|Jean Baptiste Badon|USA|2
+2700|Daniel Balascak|SVK|2
+2700|Bence Boros|HUN|2
+2700|Alejandro Bejarano|BOL|2
+2700|Marcos Castro Fabra|ESP|2
+2700|Penn Charusorn|THA|2
+2700|Roberto Cid Subervi|DOM|2
+2700|Matthew Dellavedova|AUS|2
+2700|Edoardo De Filippo|ITA|2
+2700|Lautaro Agustin Falabella|ARG|2
+2700|Barney Fitzpatrick|GBR|2
+2700|Luis Andres Flores Avila|MEX|2
+2700|Miguel Gamborino|MEX|2
+2700|Niklas Grunewald|GER|2
+2700|Thomas Gimenez|FRA|2
+2700|Diego Gomez|PER|2
+2700|Pietro Gava|BRA|2
+2700|Maximilian Heidlmair|AUT|2
+2700|Dorian Juszczak|POL|2
+2700|Yousaf Khalil|PAK|2
+2700|Filip Krolo|GER|2
+2700|Marcel Kamrowski|POL|2
+2700|Vit Kalina|CZE|2
+2700|Marko Knezevic|NED|2
+2700|Eito Komada|JPN|2
+2700|Youssef Labbene|TUN|2
+2700|Miko Lapalme|CAN|2
+2700|Woong Bi Lee|KOR|2
+2700|Liam Lugaric|SLO|2
+2700|Nick Lemke|GER|2
+2700|Alessandro Maina|ITA|2
+2700|Diego-Jose Manrique-Velazquez|ESP|2
+2700|Sidane Pontjodikromo|NED|2
+2700|Thomas Patton|AUS|2
+2700|Hugo Palacios Plaza|ESP|2
+2700|Sebastian Papp|USA|2
+2700|Paul Popoaca|ROU|2
+2700|David Popa|ROU|2
+2700|Parv Patel|IND|2
+2700|Hongjin Qi|CHN|2
+2700|Martins Rocens|LAT|2
+2700|Tristan Reiff|GER|2
+2700|Alessandro Rubini|PER|2
+2700|Jeremy Schifris|GER|2
+2700|Zalan Sandor Savay|HUN|2
+2700|Simeon Stankovic|SRB|2
+2700|Eric Tripathi|AUS|2
+2700|Kian Vakili|USA|2
+2700|Yorrick Veldkamp|NED|2
+2700|Pepijn Van Leeuwen|NED|2
+2700|Ty Wunderlich|USA|2
+2700|Jaden Weekes|CAN|2
+2756|Ahmet Atabay|TUR|2
+2756|Ozan Avanoglu|TUR|2
+2756|Motoharu Abe|JPN|2
+2756|Samvel Aghayan|ARM|2
+2756|Gianluca Brunkow|USA|2
+2756|Manuel Belda|ESP|2
+2756|Finnian Bult|GBR|2
+2756|Valerio Bracci|ITA|2
+2756|Nicolas Ciancaglini|BOL|2
+2756|Vitor Costa Gonçalves|BRA|2
+2756|Pablo De La Cierva Sanchez|ESP|2
+2756|Alexander Gammariello|ITA|2
+2756|Vraj Gohil|IND|2
+2756|Panagiotis-Gerasimos Grammatikakis|GRE|2
+2756|Nick Hardt|DOM|2
+2756|Vladimir Holban|GRE|2
+2756|Ilan Zheng-Xiong Hediger|SUI|2
+2756|Ori Hillel|ISR|2
+2756|Szymon Karpinski|POL|2
+2756|Dawid Lewandowski|POL|2
+2756|Daniel Lechner|ITA|2
+2756|Johan Oscar Lien|NOR|2
+2756|Jun Hao Luo|CHN|2
+2756|Diego Leon Laporta Osante|AUT|2
+2756|Ye Cong Mo|CHN|2
+2756|William Mclennaghan|GBR|2
+2756|Marco Migliorati|ITA|2
+2756|Angel Minguez Arenas|ESP|2
+2756|Pietro Pampanin|ITA|2
+2756|Drazen Petrovic|BIH|2
+2756|Daniil Piatrouski||2
+2756|David Prasievi|USA|2
+2756|Matias Rivero|BOL|2
+2756|Jorge Robinson|ARG|2
+2756|Max Stollecker|SLO|2
+2756|Rohan Sachdev|USA|2
+2756|Marat Salbiev||2
+2756|Taketo Takamisawa|JPN|2
+2756|Christian Wedel|GER|2
+2795|Filip Leon Antonijevic|GER|2
+2795|Joao Marcos Angelico|BRA|2
+2795|Enrique Bogo|ITA|2
+2795|Chinmaya Dev Chauhan|IND|2
+2795|Cagan Celik|TUR|2
+2795|Quoc Cuong Tran|VIE|2
+2795|Makar Elesin||2
+2795|Manfred Fellin|ITA|2
+2795|Adam Kaczmarek|POL|2
+2795|Luke Koh|SGP|2
+2795|Maciej Matuszczyk|POL|2
+2795|Hugo Maurice|FRA|2
+2795|Natthayut Nithithananont|THA|2
+2795|Minh Phat Nguyen|VIE|2
+2795|Lautaro Rocha|ARG|2
+2795|Boris Sarritzu|ITA|2
+2795|Joao Teixeira|POR|2
+2795|Yue Xia|CHN|2
+2813|Jaume Casas Blasi|ESP|2
+2813|Jake Dembo|AUS|2
+2813|Lucius Gutteridge|GBR|2
+2813|Mario Lozano|ESP|2
+2813|Przemyslaw Michocki|POL|2
+2813|Facundo Perlov|ARG|2
+2813|Luca Stefan Prunescu Nita|ROU|2
+2813|Kirils Sokolovs|LAT|2
+2813|Aldin Setkic|BIH|2
+2813|Wout Vermeer|NED|2
+2823|Nicholas Bybel|USA|2
+2823|Hugo Cardinaud|FRA|2
+2823|Lucca Helguera Casado|ESP|2
+2823|James Pikkaart|NED|2
+2823|Josh Roe Flannelly|IRL|2
+2823|Sathi Reddy Chirala|IND|2
+2823|Cagan Efe Tufekci|TUR|2
+2830|Kaya Arinc|TUR|2
+2830|Joaquin Bianchi|ARG|2
+2830|Ilham Bakhshaliev|AZE|2
+2830|Axel Cabrera|MEX|2
+2830|Lance Lage|MEX|2
+2830|Shu Matsuoka|JPN|2
+2830|Anthony Susanto|INA|2
+2837|Izan Corretja|ESP|2
+2837|Charles Dossetter|GBR|2
+2837|Ian Luca Vertberger|ARG|2
+2840|Koray Kirci|TUR|2
+2841|Jesus Martinez|MEX|2
+2842|George Gregoriou|GRE|2
+2843|Stefanos Schinas|GRE|2
+2844|Udit Kamboj|IND|2
