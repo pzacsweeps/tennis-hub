@@ -1,0 +1,101 @@
+"""Doubles of the ATP and WTA since 2012, after build.py: results from ESPN (state/dbl), statistics of the women's matches from the WTA (state/wta).
+Writes data/dp/<player>.json (his matches), data/dt/<event>.json (an event), data/dd/<day>.json (a day), and adds the doubles specialists to data/players.json and data/p/.
+python3 scripts/doubles.py <ManTennisData folder>"""
+import collections, csv, datetime as dt, glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from live import ROOT, D, ST, plain
+MT = sys.argv[1]; J = lambda p: json.load(open(os.path.join(D, p))); META = J("meta.json"); TODAY = dt.date.fromisoformat(META["today"])
+def W(p, x): json.dump(x, open(os.path.join(D, p), "w"), separators=(",", ":"), ensure_ascii=False)
+for q in ("dp", "dt", "dd"):
+    os.makedirs(os.path.join(D, q), exist_ok=True)
+    for f in glob.glob(os.path.join(D, q, "*.json")): os.remove(f)
+
+# ---------- who is who ----------
+PL = [p for p in J("players.json") if p[4] is not None]; full, short = collections.defaultdict(list), collections.defaultdict(list)
+def keys(t, n):
+    w = plain(n).split() or ["x"]; return (t, " ".join(sorted(w))), {(t, w[0][0] + w[-1]), (t, w[-1][0] + w[0])}
+for p in PL:
+    a, b = keys(p[0][0], p[1]); full[a].append(p)
+    for k in b: short[k].append(p)
+memo = {}; NEW = {}
+def pid(t, n, cc):
+    """our id; a doubles specialist gets one of his own"""
+    if (t, n) in memo: return memo[(t, n)]
+    a, b = keys(t, n); L = full.get(a) or []; w = set(plain(n).split())
+    if len(L) != 1: L = [p for p in {x[0]: x for k in b for x in short.get(k, [])}.values() if w <= set(plain(p[1]).split()) or set(plain(p[1]).split()) <= w or p[2] == cc and w & set(plain(p[1]).split())]
+    i = L[0][0] if len(L) == 1 else f"{t}d-" + re.sub(r"[^a-z]+", "-", plain(n)).strip("-")
+    if len(L) != 1: NEW.setdefault(i, [n, cc, 0, ""])
+    memo[(t, n)] = i; return i
+
+# ---------- events ----------
+EV = [e for e in json.load(open(os.path.join(ROOT, "evall.json")))]; byy = collections.defaultdict(list); pages = {e[0] for e in J("events.json")}
+for e in EV: byy[(e[2], e[3])].append(e)
+d_ = dt.date.fromisoformat; GEN = {"open", "international", "tennis", "the", "de", "championships", "championship", "by", "presented", "cup", "masters", "atp", "wta", "men", "women", "s", "ladies", "125", "of", "classic", "tournament"}
+tok = lambda s: set(plain(re.sub(r"['’.,/()-]", " ", s)).split()) - GEN
+def event(t, y, name, city, a, b):
+    """our event of the same tour with matches on these days, by city, then by name"""
+    C = [e for z in (y, y + 1) for e in byy[(t, z)] if d_(e[6]) - dt.timedelta(2) <= a and b <= d_(e[7]) + dt.timedelta(4) and (a - d_(e[6])).days <= 9 and e[4] not in ("CH", "Team")]; c, n = plain(city.split(",")[0]), tok(name)
+    for f in (lambda e: c and c == plain(e[8]), lambda e: c and (c in plain(e[8] + " " + e[1]) or plain(e[8]) and plain(e[8]) in c), lambda e: n & tok(e[1] + " " + e[8]), lambda e: len(C) == 1):
+        L = [e for e in C if f(e)]
+        if L: return min(L, key=lambda e: (abs((d_(e[6]) - a).days), e[4] == "125"))
+ESP = collections.defaultdict(list)
+for f in sorted(glob.glob(os.path.join(ST, "dbl", "*.json"))):
+    y = int(f[-9:-5])
+    for r in json.load(open(f)).values(): h = r[5]; ESP[(r[3], y, r[0])].append((dt.datetime(y, int(h[:2]), int(h[2:4]), int(h[4:])), r))
+RD = {"Final": "F", "Semifinal": "SF", "Quarterfinal": "QF", "Group Stage": "RR", "Round Robin": "RR"}; ST0 = ["R16", "R32", "R64", "R128"]
+M, lost, seen = [], [], {}
+def day(L):
+    """UTC -> the day at the tournament (as in build.py)"""
+    h = [x.hour for x in L]; n = lambda *r: sum(x in r for x in h); west = n(19, 20, 21, 22, 23) > n(5, 6, 7, 8, 9, 10); east = not west and n(0, 1, 2, 3, 4) > .2 * len(h)
+    return lambda x: x.date() + dt.timedelta(-1 if west and x.hour <= 7 else 1 if east and x.hour >= 21 else 0)
+four = lambda n: frozenset(plain(x).split()[-1] for x in n)
+for (t, y, _), L in ESP.items():
+    g = day([x for x, _ in L]); a, b = min(g(x) for x, _ in L), max(g(x) for x, _ in L); r0 = L[0][1]; e = event(t, y, r0[1], r0[2], a, b); top = max([int(re.search(r"\d", r[4])[0]) for _, r in L if re.match(r"Round \d", r[4])], default=0)
+    if not e: lost.append((t, y, r0[1], r0[2], len(L)))
+    for x, r in L:
+        q = re.match(r"Round (\d)", r[4]); rd = ST0[min(3, top - int(q[1]))] if q else RD.get(r[4], "Q" if r[4].startswith("Qual") else r[4][:3]); w, l = [[pid(t, n, c), n, c] for n, c in zip(r[6], r[7])], [[pid(t, n, c), n, c] for n, c in zip(r[8], r[9])]
+        m = dict(t=t, d=g(x), h=x, e=e, n=e[1] if e else re.sub(r" presented by.*| \(.*", "", r[1]), r=rd, w=w, l=l, sc=r[10], note=r[11], b=0); M.append(m); seen.setdefault((t, four(r[6] + r[8])), []).append(m)
+# women: statistics, and the matches ESPN does not have
+add = got = 0; WR = {"F": "F", "S": "SF", "Q": "QF"}
+for f in sorted(glob.glob(os.path.join(ST, "wta", "*.json"))):
+    y = int(f[-9:-5]); X = json.load(open(f)); G = collections.defaultdict(list)
+    for k, m in X["m"].items():
+        if m[0] == "D" and m[3] and all(m[i] in X["pl"] for i in (5, 6, 7, 8)): G[k.split("-")[0]].append(m)
+    for i, L in G.items():
+        T = [dt.datetime.fromisoformat(m[3]) for m in L]; g = day(T); ev = X["ev"].get(i) or ["", "", "", "", "", "", ""]; e = event("w", y, ev[0], (ev[5] or "").title(), min(map(g, T)), max(map(g, T)))
+        for m, x in zip(L, T):
+            A, B = [X["pl"][m[5]], X["pl"][m[6]]], [X["pl"][m[7]], X["pl"][m[8]]]; won = m[10]; s = m[12]; c = [z for z in seen.get(("w", four([n for n, _ in A + B])), []) if abs((z["d"] - g(x)).days) <= 2]
+            if c:
+                z = c[0]; first = four([n for n, _ in A]) == four([n for _, n, _ in z["w"]])
+                if s: z["b"] = s if first else s[9:] + s[:9]; got += 1
+                if m[4]: z["mn"] = m[4]
+                continue
+            if m[1] == "Q" or not re.match(r"\d", m[9] or ""): continue
+            sc = [q.split("-") for q in re.findall(r"\d+-\d+", m[9])]; sc = [(p, q) if won else (q, p) for p, q in sc]; sc = " ".join(f"[{p}-{q}]" if k == 2 and max(int(p), int(q)) >= 10 else f"{p}-{q}" for k, (p, q) in enumerate(sc))
+            w, l = ([[pid("w", n, c), n, c] for n, c in q] for q in ((A, B) if won else (B, A))); rr = str(m[2]); n = {4: "R32", 3: "R16"}; z = dict(t="w", d=g(x), h=x, e=e, n=e[1] if e else ev[0].split(" - ")[0], r=WR.get(rr, "R16" if rr == "2" else "R32" if rr == "1" else rr), w=w, l=l, sc=sc, note=m[11] if m[11] in ("ret", "w/o") else 0, b=(s if won else s[9:] + s[:9]) if s else 0, mn=m[4]); M.append(z); add += 1
+print("doubles", len(M), "without an event of ours", len(lost), lost[:12], "| WTA statistics", got, "matches only there", add)
+
+# ---------- files ----------
+M.sort(key=lambda m: (m["d"], m["h"])); cnt = collections.Counter(p[0] for m in M for p in m["w"] + m["l"]); last = {}
+for m in M:
+    for p in m["w"] + m["l"]: last[p[0]] = m["d"].year
+MEN = collections.defaultdict(list)
+for r in csv.DictReader(open(f"{MT}/atp/players.csv", encoding="utf-8-sig", errors="replace")): MEN[" ".join(sorted(plain(r["first_name"] + " " + r["last_name"]).split()))].append(r)
+OUT = [i for i in NEW if cnt[i] >= 8 and last[i] >= TODAY.year - 2 or cnt[i] >= 60]; have = {p[0] for p in PL} | set(OUT); PP = collections.defaultdict(list); T, DD = collections.defaultdict(list), collections.defaultdict(list)
+lk = lambda p: p[0] if p[0] in have else "~" + p[0]
+for m in M:
+    e = m["e"]; k = e[0] if e and e[0] in pages else None; sc = m["sc"] + (" ret." if m["note"] == "ret" else "") if m["note"] != "w/o" else "W/O"; dd = m["d"].isoformat()
+    for s, o, won in ((m["w"], m["l"], 1), (m["l"], m["w"], 0)):
+        for x, y in ((s[0], s[1]), (s[1], s[0])):
+            if x[0] in have: PP[x[0]].append((m, [dd, k, m["n"], e[4] if e else None, e[5] if e else None, m["r"], lk(y), lk(o[0]), lk(o[1]), won, sc if won else re.sub(r"(\d+)-(\d+)", r"\2-\1", sc), 0 if not m["b"] else m["b"] if won else m["b"][9:] + m["b"][:9], e[9] if e else None, m.get("mn")]))
+    if k: T[k].append(m)
+    if (TODAY - m["d"]).days <= 370 and k: DD[dd].append([k, m["h"].strftime("%H:%M"), m["r"], *[[lk(p), p[1], p[2]] for p in m["w"] + m["l"]], sc])
+for i, L in PP.items():
+    pl = {lk(p): [p[1], p[2]] for m, _ in L for p in m["w"] + m["l"]}; W(f"dp/{i}.json", dict(id=i, pl=pl, m=[r for _, r in reversed(L)]))
+for k, L in T.items():
+    pl = {lk(p): [p[1], p[2]] for m in L for p in m["w"] + m["l"]}; W(f"dt/{k}.json", dict(pl=pl, m=[[*[lk(p) for p in m["w"] + m["l"]], m["r"], m["sc"] + (" ret." if m["note"] == "ret" else "") if m["note"] != "w/o" else "W/O", m["d"].isoformat(), m["b"]] for m in L]))
+for d, L in DD.items(): W(f"dd/{d}.json", L)
+rows = []; n = lambda v, lo, hi: int(float(v)) if re.match(r"[\d.]+$", v or "") and lo <= float(v) <= hi else None
+for i in OUT:
+    nm, cc = NEW[i][:2]; r = MEN.get(" ".join(sorted(plain(nm).split())), []) if i[0] == "a" else []; r = r[0] if len(r) == 1 else {}; dob = r.get("birth_date") or None; age = TODAY.year - int(dob[:4]) - (TODAY.strftime("%m%d") < dob[4:]) if dob and len(dob) == 8 else None; hd = {"R": "R", "L": "L"}.get((r.get("handedness") or "")[:1])
+    W(f"p/{i}.json", dict(id=i, n=nm, cc=cc, age=age, dob=dob, hand=hd, bh=None, ht=None, wt=None, pro=n(r.get("turned_pro"), 1980, 2030), birth=r.get("birthplace") or None, res=None, elo=None, titles=0, wo=[], m=[])); rows.append([i, nm, cc, None, None, hd, age, 0, 0])
+W("players.json", PL + sorted(rows, key=lambda r: r[1])); print("players with doubles", len(PP), "doubles specialists", len(OUT), "events", len(T), "days", len(DD), "MB", round(sum(os.path.getsize(f) for q in ("dp", "dt", "dd") for f in glob.glob(os.path.join(D, q, "*.json"))) / 1e6, 1))

@@ -295,6 +295,34 @@ for L in _ev.values():
         if not m["d"]: m["d"] = dt.datetime.combine(x, dt.time()); _n[0] += 1
         elif m["d"].date() != x: m["d"] = dt.datetime.combine(x, m["d"].time()); _n[1] += 1
 print("match days: filled", _n[0], "corrected", _n[1], "still without", sum(1 for m in M if not m["d"] and m["e"] in E and E[m["e"]]["y"] >= 2021))
+# closing odds (average of the bookmakers, opening price beside it) and statistics of tour matches since 2025: minmaxxxer/atp-wta-matches-with-odds (CC BY 4.0), new every Monday
+HF = os.environ.get("HF", "/tmp/hf"); _p = {}
+if os.path.exists(HF + "/players.csv"): _p = {r["player_id"]: r["full_name"] for r in rd(HF + "/players.csv")}
+_q = collections.defaultdict(list); _c = collections.Counter()
+for f in glob.glob(HF + "/*_matches_*.csv"):
+    t = os.path.basename(f)[0]
+    for r in rd(f):
+        z = [_k(_pl(_p.get(r[x + "_id"]) or "")) | {_pl(r[x + "_name"])[-1][0] + _pl(r[x + "_name"])[0], _pl(r[x + "_name"])[-1][0] + _pl(r[x + "_name"])[-2]} if len(_pl(r[x + "_name"])) > 1 else {"?"} for x in ("winner", "loser")]; r["_d"] = dt.datetime.fromisoformat(r["start_time_utc"][:16]) if r["start_time_utc"] else D(r["tourney_date"]); r["_d"] = r["_d"] if isinstance(r["_d"], dt.datetime) else dt.datetime.combine(r["_d"], dt.time())
+        for i in z[0]:
+            for j in z[1]: _q[(t, i, j)].append(r)
+OLOG = json.load(open(os.path.join(ROOT, "state", "odds_log.json"))) if os.path.exists(os.path.join(ROOT, "state", "odds_log.json")) else {}
+LOGK = collections.defaultdict(list)
+for k, v in OLOG.items(): LOGK[tuple(k.split("|")[:2])].append((k[-10:], v))
+for m in M:
+    e = E.get(m["e"])
+    if not e or not e["a"] or e["y"] < 2025: continue
+    u = m["d"].date() if m["d"] else None; lo, hi = (u - dt.timedelta(2), u + dt.timedelta(2)) if u else (e["a"] - dt.timedelta(2), (e["b"] or e["a"] + dt.timedelta(15)) + dt.timedelta(2)); a, b = (_k(_pl(P[i]["n"])) for i in (m["w"], m["l"])); big = e["lv"] not in ("CH", "125") and not re.match(r"Q\d", m["r"]); _c["tour"] += big
+    c = {r["match_id"]: r for i in a for j in b for r in _q.get((e["t"], i, j), []) if lo <= r["_d"].date() <= hi}
+    if len(c) == 1:
+        r = next(iter(c.values())); f = lambda x: float(r[x]) if r[x] else None; p0, p1, g = f("winner_open_prob"), f("winner_close_prob"), 1 + (f("margin_pct") or 5) / 100; _c["found"] += big
+        if p1 and 0 < p1 < 1: z = lambda q: round(max(1.01, 1 / (q * g)), 2); m["o"] = [z(p0) if p0 and 0 < p0 < 1 else None, z(1 - p0) if p0 and 0 < p0 < 1 else None, z(p1), z(1 - p1)]; m["oa"] = 1; _c["odds"] += big
+        if not m["b"] and I(r["w_svpt"]) and I(r["l_svpt"]): m["b"] = [[I(r[x + k]) or 0 for k in ("ace", "df", "svpt", "1stIn", "1stWon", "2ndWon", "SvGms", "bpSaved", "bpFaced")] for x in ("w_", "l_")]; _c["stats"] += 1
+        if not m["mn"]: m["mn"] = I(r["minutes"]) or None
+        if not m["d"]: m["d"] = dt.datetime.combine(r["_d"].date(), dt.time())
+    elif not m["o"]:                                               # our own price log (Unibet), kept since 29 Dec 2026
+        x = [v for d, v in LOGK.get(tuple(sorted((m["w"], m["l"]))), []) if lo <= dt.date.fromisoformat(d) <= hi]
+        if x: o, n = x[0]; m["o"] = [o.get(m["w"]), o.get(m["l"]), n.get(m["w"]), n.get(m["l"])]; m["oa"] = 1; _c["own log"] += 1
+print("odds and statistics since 2025", dict(_c))
 # event country, indoor flag, end date from what we know
 byev = collections.defaultdict(list)
 for m in M: byev[m["e"]].append(m)
