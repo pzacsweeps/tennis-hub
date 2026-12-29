@@ -1,6 +1,6 @@
 """Statistics of the men's doubles at the Grand Slams (nobody gives them for other tournaments since Feb 2020) -> state/dslam.json:
 {"540-2026-3101": [[player, partner], [player, partner], [18 numbers as in wta.py: team 1, then team 2], minutes]}
-Wimbledon: its own match feed since 2021. The others: Jeff Sackmann's point by point files (CC BY-NC-SA), as far as they go: Roland Garros 2020-21, US Open 2020-24, Australian Open 2021.
+Wimbledon: its own match feed since 2023 (2025 is closed). The others: Jeff Sackmann's point by point files (CC BY-NC-SA), as far as they go: Roland Garros 2020-21, US Open 2020-24 (half of the matches), Australian Open 2021, Wimbledon 2021-22.
 python3 scripts/dslam.py          Wimbledon of this year, only while it is on
 python3 scripts/dslam.py all      everything, by hand"""
 import collections, csv, datetime as dt, io, json, os, re, sys, time, urllib.request
@@ -9,14 +9,17 @@ F = os.path.join(ST, "dslam.json"); OUT = json.load(open(F)) if os.path.exists(F
 
 
 def wimbledon(y):
-    n = 0
+    n = bad = 0
     for r, k in ((1, 32), (2, 16), (3, 8), (4, 4), (5, 2), (6, 1)):
         for i in range(1, k + 1):
             key = f"540-{y}-3{r}{i:02d}"
             if key in OUT: continue
             time.sleep(.5)
             try: m = get(f"https://www.wimbledon.com/en_GB/scores/feeds/{y}/matches/complete/3{r}{i:02d}.json")["matches"][0]
-            except Exception as e: print("  no", key, type(e).__name__, str(e)[:60]); continue
+            except Exception as e:
+                bad += 1; print("  no", key, type(e).__name__, str(e)[:60])
+                if bad >= 4: print("Wimbledon", y, "not open to read"); return n        # 2025 is not
+                continue
             if m["eventCode"] not in ("C",) and "entlemen's Doubles" not in m["eventName"] and "Men's Doubles" not in m["eventName"]: print("  other event", key, m["eventName"]); return n
             b = (m.get("base_stats") or {}).get("match")
             if m.get("statusCode") != "D" or not b or not b["team_1"].get("t_f_srv"): continue
@@ -55,8 +58,8 @@ def points(slam, eid, y):
 
 
 if ALL:
-    for y in range(2021, today.year + 1): safe(wimbledon, y)
-    for s, e, Y in (("usopen", 560, (2019, 2020, 2021, 2022, 2023, 2024)), ("frenchopen", 520, (2019, 2020, 2021)), ("ausopen", 580, (2020, 2021)), ("wimbledon", 540, (2019,))):
+    for y in range(2023, today.year + 1): safe(wimbledon, y)
+    for s, e, Y in (("usopen", 560, (2019, 2020, 2021, 2022, 2023, 2024)), ("frenchopen", 520, (2019, 2020, 2021)), ("ausopen", 580, (2020, 2021)), ("wimbledon", 540, (2019, 2021, 2022))):
         for y in Y: safe(points, s, e, y)
 elif dt.date(today.year, 6, 24) <= today <= dt.date(today.year, 7, 20): safe(wimbledon, today.year)
 json.dump(OUT, open(F, "w"), separators=(",", ":"), ensure_ascii=False); print("doubles statistics", len(OUT))
