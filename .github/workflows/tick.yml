@@ -27,6 +27,7 @@ jobs:
           git clone -q --depth 1 https://github.com/$(sed -n 4p sources.txt) /tmp/cs || mkdir -p /tmp/cs
           git clone -q --depth 1 https://github.com/$(sed -n 5p sources.txt) /tmp/pr || mkdir -p /tmp/pr
           python3 scripts/rankings.py /tmp/thd /tmp/cs /tmp/pr
+          python3 scripts/bio.py 110
           cp scripts/flags.json data/flags.json
           python3 scripts/live.py
           python3 scripts/fixtures.py $T

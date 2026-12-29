@@ -1,7 +1,7 @@
 """Height, weight, hand and backhand of the players, from the best source for each. Runs after build.py; seconds to spend is the only argument.
 Men: the ATP's own numbers as Wimbledon shows them (same player codes), then Wikipedia. Women: the WTA's player pages, Wimbledon, Wikipedia.
 Backhand: Wikipedia (the ATP roster where it has none). What was found is kept in state/bio.json and written into data/."""
-import datetime as dt, glob, html, json, os, re, sys, time, urllib.parse, urllib.request
+import datetime as dt, glob, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from live import ROOT, D, ST, plain, safe, get
 END = time.time() + float(sys.argv[1] if len(sys.argv) > 1 else 150); TODAY = dt.date.today().isoformat(); F = os.path.join(ST, "bio.json")
 B = json.load(open(F)) if os.path.exists(F) else {"wim": {}, "wta": {}, "wiki": {}, "ids": {}, "at": {}}
@@ -53,9 +53,13 @@ def wta():
         B["at"]["ids"] = TODAY
     n = 0
     for i in [i for i in order if i in B["ids"] and B["wta"].get(i, {}).get("at", "") < (dt.date.today() - dt.timedelta(120)).isoformat()]:
-        if time.time() > END: break
-        x = safe(text, f"https://www.wtatennis.com/players/{B['ids'][i]}/{plain(P[i]['n']).replace(' ', '-')}"); time.sleep(.6)
-        if not x: continue
+        if time.time() > END or n >= 40: break                       # the WTA limits how fast its site may be read: a few each run, and stop when told to
+        try: x = text(f"https://www.wtatennis.com/players/{B['ids'][i]}/{plain(P[i]['n']).replace(' ', '-')}")
+        except urllib.error.HTTPError as e:
+            if e.code == 429: print("  WTA: enough for now"); break
+            continue
+        except OSError: continue
+        time.sleep(2)
         f = lambda k: html.unescape((re.search(rf'info-title">{k}</h2>\s*<span[^>]*>([^<]*)<', x) or [0, ""])[1]).strip(); h = re.search(r"\((\d\.\d+)\s*m\)", f("Height"))
         B["wta"][i] = dict(ht=round(float(h[1]) * 100) if h else None, hand={"r": "R", "l": "L"}.get(f("Plays")[:1].lower()), at=TODAY); n += 1
     print("WTA pages", n, "of", len(B["ids"]))
@@ -97,9 +101,9 @@ HA, was, cmp = {}, {}, {}
 for i, d in P.items():
     a, b, c = B["wim"].get(i, {}), B["wta"].get(i, {}), B["wiki"].get(i, {}); first = lambda k, *L: next((x[k] for x in L if x.get(k)), None)
     for k in ("ht", "wt", "hand", "bh"):
-        o, n = d.get(k), first(k, b, a, c)
+        o, n = d.get(k), first(k, *((a, c) if i[0] == "a" else (b, c, a)))
         if n and o: cmp.setdefault((i[0], k), [0, 0]); cmp[(i[0], k)][0] += 1; cmp[(i[0], k)][1] += o != n
-        d[k] = n or o
+        d[k] = n or (o if k in ("hand", "bh") else None)          # the older height and weight lists are wrong too often (1 in 5 and 1 in 3)
     if i[0] == "w": d["wt"] = None                                  # the WTA gives no weights
     HA[i] = d["hand"]
 for i, d in P.items():

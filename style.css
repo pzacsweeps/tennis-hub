@@ -225,7 +225,6 @@ footer{border-color:#1c3046;color:#8ea4ba}
 .cnet{position:relative;z-index:1;width:7px;margin:-32px 0;background:#fff;box-shadow:0 0 0 3px #071019}
 .hero.vs .face{width:66px;height:66px;margin:0 auto 10px;background:#071019;color:#fff;font:600 23px/66px var(--hl)}.hero.vs h1{margin:0;font:600 25px/1.18 var(--hl);justify-content:center;text-wrap:balance}.hero.vs h1 a{color:#fff}
 .hero.vs .fm i{border:0;width:21px;font:600 12px/21px var(--mono)}.hero.vs .fm .w{color:#0b1624;background:#7be086}.hero.vs .fm .x{color:#fff;background:#b3271f}.px{margin-top:10px;padding:3px 12px;background:#071019;color:#fff;font:500 17px var(--hl)}
-.tape{display:grid;grid-template-columns:auto repeat(6,1fr);background:#0a1a2b}.tp{display:grid;grid-template-rows:auto 1fr 1fr}.tp>*{padding:9px 14px;font-style:normal}.tp i{background:#132a41;color:#b5c6d7;font-size:13.5px;min-height:38px}.tp b{font:500 16.5px var(--hl);color:#fff}.tp b+b{border-top:1px solid #1f3750}.tp b a{color:var(--link)}.tp.who b{padding-left:20px;color:#fff;font-weight:600}
 /* matches under their tournament */
 .rmh{display:flex;align-items:baseline;gap:16px;margin:22px 0 10px}.rmh h2,.rmh h3{margin:0;font:600 20px/1.2 var(--hl);color:#fff}.rmh a{margin-left:auto;font-size:14.5px}.rm .rmh{margin-top:4px}
 .tgs{display:grid;gap:14px}.tg{background:#0f2134;border:1px solid #1f3750}.tg header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;padding:10px 14px;background:#17324d}.tg h3{margin:0;font:600 18.5px/1.25 var(--hl)}.tg h3 a{color:#fff}.tg h3 a:hover{color:var(--acc)}.tg header>span:last-child{margin-left:auto;font:500 16px var(--hl);color:#d5e0ea}
@@ -238,7 +237,6 @@ main>.tgs .tr{grid-template-columns:80px 24px 56px minmax(0,1fr) minmax(240px,au
   .vh{padding:11px 14px;gap:4px 10px}.vh h2{font-size:20px}.vh p{font-size:14px;flex-basis:100%}.vh>b,.vh p+.btn{margin-left:0;font-size:18px}
   .ct{padding:14px 18px}.ct-f{flex-direction:column;padding:0 16px}.hf{flex-direction:column;border-width:0 3px}.bk{padding:13px 8px}.sv{flex-direction:row}.hf.a .sv{border-width:3px 0 0}.hf.b .sv{border-width:0 0 3px}.sv>div{padding:7px 4px}.sv>div+div{border-top:0;border-left:3px solid #fff}.sv b{font-size:27px}.sv span{font-size:13px}.cnet{width:auto;height:6px;margin:0 -26px}
   .hero.vs .face{display:none}.hero.vs h1{font-size:23px}
-  .tape{display:block}.tp{grid-template:auto/1fr 116px 1fr;align-items:center}.tp i{order:2;background:none;text-align:center;min-height:0;font-size:13px;padding:8px 4px}.tp b{order:1;text-align:right;font-size:15px;padding:8px 6px}.tp b+b{order:3;text-align:left;border:0}.tp+.tp{border-top:1px solid #17293d}.tp.who{background:#132a41}.tp.who b{padding-left:6px}
   .tr,main>.tgs .tr{grid-template-columns:44px 21px minmax(0,1fr) auto;gap:2px 9px;padding:8px 10px;font-size:14.5px}.tr .d{font-size:13px;white-space:normal}.tr .op{grid-column:3}.tr .rd0{grid-column:3;grid-row:2;font-size:13px}.tr .d,.tr i{grid-row:1/3}.tr .sc{grid-column:4;grid-row:1;text-align:right;font-size:13.5px}.tr .o1{grid-column:4;grid-row:2;font-size:13px}.tg header{padding:9px 10px;gap:5px 9px}.tg h3{font-size:17px}.wlx{flex-basis:100%}
 }
 /* menu: lighter and easier to read */
@@ -247,3 +245,15 @@ main>.tgs .tr{grid-template-columns:80px 24px 56px minmax(0,1fr) minmax(240px,au
 .hero.vs h1 .fg{margin-right:9px}.pick+.hero.vs{margin-top:18px}
 @media (max-width:760px){.tr,main>.tgs .tr{grid-template-columns:49px 21px minmax(0,1fr) auto}.tr .d{white-space:nowrap}}
 @media (max-width:760px){.tr:not(.nb) .op a{pointer-events:none}}
+/* head to head: the details of each player under his side of the court */
+.hero.vs{display:grid;grid-template-columns:1fr 1fr}.hero.vs>.vh,.hero.vs>.ct{grid-column:1/-1;min-width:0}
+.bio{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1f3750;border-top:1px solid #1f3750;min-width:0}.bio.a{border-right:4px solid #071019}.bio.b{border-left:4px solid #071019}.bio>div{background:#0c1f33;padding:11px 18px 12px}.bio dt{font-size:13.5px;color:#a9bdd1}.bio dd{margin:2px 0 0;font:500 18px/1.25 var(--hl);color:#fff}.bio dd a{color:var(--link)}.bio>div:last-child:nth-child(3n+2){grid-column:span 2}
+.sv b .od{font:inherit;color:inherit;border:0}.sv b .od>b{font-size:15px;margin-left:5px;vertical-align:middle}.sv b .up{color:#a5f0ae}.sv b .dn{color:#ffb3ab}
+.sv.one>div{background:linear-gradient(#fff,#fff) 0 50%/16% 3px no-repeat,linear-gradient(#fff,#fff) 100% 50%/16% 3px no-repeat}
+main .tgs .tr{grid-template-columns:62px 24px 44px minmax(0,1fr) auto}main>.tgs .tr{grid-template-columns:80px 24px 56px minmax(0,1fr) auto}.tr .sc{text-align:right}
+@media (max-width:760px){.hero.vs{display:flex;flex-direction:column}.bio.a{order:1;border-right:0;border-bottom:0}.ct{order:2}.bio.b{order:3;border-left:0}.vh{order:0}.bio>div{padding:8px 12px 9px}.bio dd{font-size:15.5px}.bio dt{font-size:12.5px}
+  .sv.one>div{background:linear-gradient(#fff,#fff) 50% 0/3px 14% no-repeat,linear-gradient(#fff,#fff) 50% 100%/3px 14% no-repeat}.sv b .od>b{font-size:12px}
+  main .tgs .tr,main>.tgs .tr{grid-template-columns:49px 21px minmax(0,1fr) auto}.tr .sc{grid-row:1/3}}
+/* scroll bars */
+:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#33506e transparent}
+@media (max-width:760px){.sv.one>div{background:none}}
