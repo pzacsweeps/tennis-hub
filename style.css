@@ -276,3 +276,7 @@ main .tgs .tr{grid-template-columns:62px 24px 44px minmax(0,1fr) auto}main>.tgs 
 .tg header small{color:#c2d0de;font-size:13.5px}
 @media (max-width:640px){.h2t a{flex:1;text-align:center;padding:10px 8px}.pc-h{gap:4px 14px;padding:14px 10px}.pc-h h1{font-size:19px}.pc-m{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 12px;padding:0 14px;scrollbar-width:none}.pc-t .bars,.pc-t th:last-child{display:none}.pc-t td b{font-size:16px}.pc-l .ev1,.pc-l .rdc,.pc-h>i{display:none}.pc-h{flex-direction:column}.pc-t .cc{display:block;margin:0 0 0 24px}.pc-t th,.pc-t td{padding-left:5px!important;padding-right:5px!important}.pnl>header .pc-o{font-size:14.5px}}
 select{-webkit-appearance:none;appearance:none;padding-right:38px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c2d0de' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important}
+/* doubles */
+em.sl{font-style:normal;color:#7f95ab;margin:0 7px}.op.dbl small{display:block;margin-top:2px;color:var(--mut);font-size:13px}.op.dbl small .fg{margin-left:4px}.tr .op.dbl{line-height:1.35}
+.pc-h.dh{gap:14px 46px}.dt h1{margin:3px 0!important}.dt p{margin:8px 0 0;font-size:16px;color:#e6eff8}.dt+i{align-self:center}.pick .find+.find{margin-top:8px}.pn .nfu,.pn .nsh{align-items:center}
+@media (max-width:640px){.pc-h.dh{align-items:center;text-align:center}em.sl{margin:0 4px}}

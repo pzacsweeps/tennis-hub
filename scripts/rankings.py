@@ -42,7 +42,7 @@ for t, g in (("a", "atp"), ("w", "wta")):
     for f in glob.glob(f"{X}/data/rankings/{g}/2*.json"):          # complete lists of the last weeks
         d = os.path.basename(f)[:-5]
         L[g][d] = {str(i): [r["rank"], pid(t, r["name"], r["country_code"]), r["name"], r["country_code"], r["points"]] for i, r in enumerate(json.load(open(f))["players"])}
-for f in glob.glob("scripts/doubles/*.txt"):                       # doubles lists kept by hand or by live.py: rank|name|country|points
+for f in glob.glob("scripts/doubles/*.txt") + glob.glob("state/doubles/*.txt"):                       # doubles lists kept by hand or by live.py: rank|name|country|points
     g, d = os.path.basename(f)[:-4].split("_"); t = g[0]
     L[g][d] = {i: [int(a[0]), pid(t, a[1], a[2]), a[1], a[2], int(a[3])] for i, a in enumerate(x.split("|") for x in open(f, encoding="utf-8").read().split("\n") if x)}
 # the country every player represents: the newest official list that has him. The lists leave Russians and Belarusians blank, their own country comes from the rosters
@@ -85,3 +85,4 @@ for g, D in L.items():
                 if r[1]: rk[r[1]] = [r[0], r[4], d]
         un = [r[2] for r in D[full[-1]].values() if not r[1]][:8]; print(g, "weeks", len(D), "latest full", full[-1], len(D[full[-1]]), "linked", sum(1 for r in D[full[-1]].values() if r[1]), "first without a page", un)
 W(OUT + "/index.json", ix); W("data/rk.json", rk)
+W("data/rkd.json", {r[1]: [r[0], r[4], max(L[g])] for g in ("atpd", "wtad") for r in L[g][max(L[g])].values() if r[1]})

@@ -3,7 +3,7 @@ Writes data/dp/<player>.json (his matches), data/dt/<event>.json (an event), dat
 python3 scripts/doubles.py <ManTennisData folder>"""
 import collections, csv, datetime as dt, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from live import ROOT, D, ST, plain
-MT = sys.argv[1]; J = lambda p: json.load(open(os.path.join(D, p))); META = J("meta.json"); TODAY = dt.date.fromisoformat(META["today"])
+MT = sys.argv[1]; TH = sys.argv[2]; J = lambda p: json.load(open(os.path.join(D, p))); META = J("meta.json"); TODAY = dt.date.fromisoformat(META["today"])
 def W(p, x): json.dump(x, open(os.path.join(D, p), "w"), separators=(",", ":"), ensure_ascii=False)
 for q in ("dp", "dt", "dd"):
     os.makedirs(os.path.join(D, q), exist_ok=True)
@@ -33,27 +33,70 @@ d_ = dt.date.fromisoformat; GEN = {"open", "international", "tennis", "the", "de
 tok = lambda s: set(plain(re.sub(r"['’.,/()-]", " ", s)).split()) - GEN
 def event(t, y, name, city, a, b):
     """our event of the same tour with matches on these days, by city, then by name"""
-    C = [e for z in (y, y + 1) for e in byy[(t, z)] if d_(e[6]) - dt.timedelta(2) <= a and b <= d_(e[7]) + dt.timedelta(4) and (a - d_(e[6])).days <= 9 and e[4] not in ("CH", "Team")]; c, n = plain(city.split(",")[0]), tok(name)
-    for f in (lambda e: c and c == plain(e[8]), lambda e: c and (c in plain(e[8] + " " + e[1]) or plain(e[8]) and plain(e[8]) in c), lambda e: n & tok(e[1] + " " + e[8]), lambda e: len(C) == 1):
+    C = [e for z in (y, y + 1) for e in byy[(t, z)] if d_(e[6]) - dt.timedelta(2) <= a and b <= d_(e[7]) + dt.timedelta(4) and (a - d_(e[6])).days <= (16 if e[4] in ("GS", "1000") else 9) and e[4] not in ("CH", "Team")]; c, n = plain(city.split(",")[0]), tok(name)
+    for f in (lambda e: c and c == plain(e[8]), lambda e: c and (c in plain(e[8] + " " + e[1]) or plain(e[8]) and plain(e[8]) in c), lambda e: n & tok(e[1] + " " + e[8]), lambda e: len(C) == 1 and (a - d_(e[6])).days <= 9):
         L = [e for e in C if f(e)]
         if L: return min(L, key=lambda e: (abs((d_(e[6]) - a).days), e[4] == "125"))
 ESP = collections.defaultdict(list)
 for f in sorted(glob.glob(os.path.join(ST, "dbl", "*.json"))):
     y = int(f[-9:-5])
     for r in json.load(open(f)).values(): h = r[5]; ESP[(r[3], y, r[0])].append((dt.datetime(y, int(h[:2]), int(h[2:4]), int(h[4:])), r))
-RD = {"Final": "F", "Semifinal": "SF", "Quarterfinal": "QF", "Group Stage": "RR", "Round Robin": "RR"}; ST0 = ["R16", "R32", "R64", "R128"]
+def rounds(L):
+    """events where ESPN names no rounds: from the last match backwards"""
+    L.sort(key=lambda z: z[0]); nx = {}; dep = {}; n = collections.Counter()
+    for i in range(len(L) - 1, -1, -1):
+        w, l = frozenset(L[i][1][6]), frozenset(L[i][1][8]); dep[i] = dep[nx[w]] + 1 if w in nx else 0; nx[w] = nx[l] = i; n[dep[i]] += 1
+    good = n[0] == 1
+    for i, z in enumerate(L): k = dep[i]; z[1][4] = ("Q" if n[k] < 2 ** (k - 1) else ["Final", "Semifinal", "Quarterfinal", "R16", "R32", "R64", "R128"][min(k, 6)]) if good else "R"
+RD = {"Gold Medal Match": "F", "Bronze Medal Match": "BR", "Final": "F", "Semifinal": "SF", "Quarterfinal": "QF", "Group Stage": "RR", "Round Robin": "RR"}; ST0 = ["R16", "R32", "R64", "R128"]
 M, lost, seen = [], [], {}
 def day(L):
     """UTC -> the day at the tournament (as in build.py)"""
     h = [x.hour for x in L]; n = lambda *r: sum(x in r for x in h); west = n(19, 20, 21, 22, 23) > n(5, 6, 7, 8, 9, 10); east = not west and n(0, 1, 2, 3, 4) > .2 * len(h)
     return lambda x: x.date() + dt.timedelta(-1 if west and x.hour <= 7 else 1 if east and x.hour >= 21 else 0)
-four = lambda n: frozenset(plain(x).split()[-1] for x in n)
+four = lambda n: frozenset((plain(x).split() or ["?"])[-1] for x in n)
 for (t, y, _), L in ESP.items():
+    if t == "a" and y <= 2019: continue                             # Jeff Sackmann's archive has these seasons complete
+    KNOWN = any(r[4] for _, r in L); L = [z for z in L if z[1][4] or not KNOWN]                       # qualifying comes without a round
+    if not KNOWN: rounds(L)
+    L = [z for z in L if z[1][4] != "Q"]
     g = day([x for x, _ in L]); a, b = min(g(x) for x, _ in L), max(g(x) for x, _ in L); r0 = L[0][1]; e = event(t, y, r0[1], r0[2], a, b); top = max([int(re.search(r"\d", r[4])[0]) for _, r in L if re.match(r"Round \d", r[4])], default=0)
     if not e: lost.append((t, y, r0[1], r0[2], len(L)))
     for x, r in L:
-        q = re.match(r"Round (\d)", r[4]); rd = ST0[min(3, top - int(q[1]))] if q else RD.get(r[4], "Q" if r[4].startswith("Qual") else r[4][:3]); w, l = [[pid(t, n, c), n, c] for n, c in zip(r[6], r[7])], [[pid(t, n, c), n, c] for n, c in zip(r[8], r[9])]
+        q = re.match(r"Round (\d)", r[4]); rd = ST0[min(3, top - int(q[1]))] if q else RD.get(r[4], "Q" if r[4].startswith("Qual") else r[4] if r[4][:1] == "R" else r[4][:3]); w, l = [[pid(t, n, c), n, c] for n, c in zip(r[6], r[7])], [[pid(t, n, c), n, c] for n, c in zip(r[8], r[9])]
         m = dict(t=t, d=g(x), h=x, e=e, n=e[1] if e else re.sub(r" presented by.*| \(.*", "", r[1]), r=rd, w=w, l=l, sc=r[10], note=r[11], b=0); M.append(m); seen.setdefault((t, four(r[6] + r[8])), []).append(m)
+# men: Jeff Sackmann's archive to 2019 (complete, with statistics), then the draws on Wikipedia (state/dbl_wiki.json, read by dwiki.py) where ESPN has gaps
+BACK = {"F": 0, "SF": 1, "QF": 2, "R16": 3, "R32": 4, "R64": 5, "R128": 6}; EDAY = collections.defaultdict(list); num = lambda v: int(float(v)) if v else 0
+def guess(e, r, a=None):
+    a, b = (d_(e[6]), d_(e[7])) if e else (a, a + dt.timedelta(7)); return max(a, b - dt.timedelta(BACK.get(r, 3) * (2 if (b - a).days > 9 else 1)))
+for (t, y, _), L in ESP.items():
+    if t == "a" and y <= 2019: g = day([x for x, _ in L]); [EDAY[four(r[6] + r[8])].append((g(x), x)) for x, r in L]
+arch = wk = 0
+for y in range(2012, 2020):
+    f = f"{TH}/data/raw/sackmann-archive/atp/atp_matches_doubles_{y}.csv"; G = collections.defaultdict(list)
+    if not os.path.exists(f): continue
+    for r in csv.DictReader(open(f, encoding="utf8", errors="replace")):
+        if r["tourney_level"] in "GMAFO": G[r["tourney_id"]].append(r)
+    for L in G.values():
+        h = L[0]["tourney_date"]; a = dt.date(int(h[:4]), int(h[4:6]), int(h[6:8])); e = event("a", y, L[0]["tourney_name"], L[0]["tourney_name"], a, a) or event("a", y, L[0]["tourney_name"], L[0]["tourney_name"], a + dt.timedelta(1), a + dt.timedelta(1))
+        if not e: lost.append(("a", y, L[0]["tourney_name"], "archive", len(L)))
+        for r in L:
+            if not all(plain(r[f"{z}{i}_name"]) for z in ("winner", "loser") for i in (1, 2)): continue
+            w, l = ([[pid("a", r[f"{z}{i}_name"], r[f"{z}{i}_ioc"]), r[f"{z}{i}_name"], r[f"{z}{i}_ioc"]] for i in (1, 2)] for z in ("winner", "loser")); d0 = guess(e, r["round"], a); c = [z for z in EDAY.get(four([p[1] for p in w + l]), []) if abs((z[0] - d0).days) <= 9]; d0, h = c[0] if c else (d0, dt.datetime.combine(d0, dt.time()))
+            sc = r["score"].strip(); note = "w/o" if re.search("w/?o", sc, re.I) else "ret" if re.search("ret|def", sc, re.I) else 0; sc = re.sub(r"\s*(RET|DEF|W/O).*", "", sc, flags=re.I); q = sc.split()
+            if len(q) == 3 and re.match(r"1\d+-\d+$", q[2]): q[2] = f"[{q[2]}]"
+            b = [num(r[z + k]) for z in ("w_", "l_") for k in ("ace", "df", "svpt", "1stIn", "1stWon", "2ndWon", "SvGms", "bpSaved", "bpFaced")]
+            M.append(dict(t="a", d=d0, h=h, e=e, n=e[1] if e else L[0]["tourney_name"], r=r["round"], w=w, l=l, sc=" ".join(q), note=note, b=b if b[2] and b[11] else 0, mn=num(r["minutes"]) or None)); arch += 1
+f = os.path.join(ST, "dbl_wiki.json"); WK = json.load(open(f)) if os.path.exists(f) else {}; EK = {e[0]: e for e in EV}
+for k, L in WK.items():
+    e = EK.get(k); old = [m for m in M if m["e"] and m["e"][0] == k]
+    if not e or len(old) >= len(L): continue
+    when = {four([p[1] for p in m["w"] + m["l"]]): m for m in old}; M = [m for m in M if not (m["e"] and m["e"][0] == k)]
+    for rd, w, l, sc, note in L:
+        w, l = ([[pid("a", n, c), n, c] for n, c in q] for q in (w, l)); o = when.get(four([p[1] for p in w + l])); d0 = o["d"] if o else guess(e, rd); M.append(dict(t="a", d=d0, h=o["h"] if o else dt.datetime.combine(d0, dt.time()), e=e, n=e[1], r=rd, w=w, l=l, sc=sc, note=note, b=0)); wk += 1
+have_ = collections.Counter(m["e"][0] for m in M if m["e"] and m["t"] == "a"); fin = {m["e"][0] for m in M if m["e"] and m["r"] == "F"}
+MISS = [[e[0], e[1], e[8], e[6]] for e in EV if e[2] == "a" and e[3] >= 2020 and e[4] not in ("CH", "Team") and e[6] < (TODAY - dt.timedelta(14)).isoformat() and (have_[e[0]] < 12 or e[0] not in fin)]
+print("archive", arch, "Wikipedia", wk, "men's events still without a full draw", len(MISS), [(m[1], m[0][1:5], have_[m[0]]) for m in MISS][:60]); json.dump(MISS, open(os.path.join(ROOT, "dmiss.json"), "w"), ensure_ascii=False)
 # women: statistics, and the matches ESPN does not have
 add = got = 0; WR = {"F": "F", "S": "SF", "Q": "QF"}
 for f in sorted(glob.glob(os.path.join(ST, "wta", "*.json"))):
@@ -69,7 +112,7 @@ for f in sorted(glob.glob(os.path.join(ST, "wta", "*.json"))):
                 if s: z["b"] = s if first else s[9:] + s[:9]; got += 1
                 if m[4]: z["mn"] = m[4]
                 continue
-            if m[1] == "Q" or not re.match(r"\d", m[9] or ""): continue
+            if m[1] == "Q" or m[11] == "ret" or not re.match(r"\d", m[9] or ""): continue
             sc = [q.split("-") for q in re.findall(r"\d+-\d+", m[9])]; sc = [(p, q) if won else (q, p) for p, q in sc]; sc = " ".join(f"[{p}-{q}]" if k == 2 and max(int(p), int(q)) >= 10 else f"{p}-{q}" for k, (p, q) in enumerate(sc))
             w, l = ([[pid("w", n, c), n, c] for n, c in q] for q in ((A, B) if won else (B, A))); rr = str(m[2]); n = {4: "R32", 3: "R16"}; z = dict(t="w", d=g(x), h=x, e=e, n=e[1] if e else ev[0].split(" - ")[0], r=WR.get(rr, "R16" if rr == "2" else "R32" if rr == "1" else rr), w=w, l=l, sc=sc, note=m[11] if m[11] in ("ret", "w/o") else 0, b=(s if won else s[9:] + s[:9]) if s else 0, mn=m[4]); M.append(z); add += 1
 print("doubles", len(M), "without an event of ours", len(lost), lost[:12], "| WTA statistics", got, "matches only there", add)

@@ -23,8 +23,12 @@ jobs:
           git clone -q --depth 1 https://github.com/$(sed -n 3p sources.txt) /tmp/cal
           T=$(date -u +%F)
           python3 scripts/days.py
+          python3 scripts/wta.py || true
+          python3 scripts/dblrank.py || true
+          mkdir -p /tmp/hf; for f in players $(for y in $(seq 2025 $(date +%Y)); do echo atp_matches_$y wta_matches_$y; done); do curl -fsSL --retry 2 -o /tmp/hf/$f.csv "https://huggingface.co/datasets/minmaxxxer/atp-wta-matches-with-odds/resolve/main/$f.csv" || rm -f /tmp/hf/$f.csv; done; ls -la /tmp/hf
           python3 scripts/build.py /tmp/mtd /tmp/thd $T
           python3 scripts/next_events.py /tmp/cal/data/fixtures.json $T
+          python3 scripts/doubles.py /tmp/mtd /tmp/thd
           git clone -q --depth 1 https://github.com/$(sed -n 4p sources.txt) /tmp/cs || mkdir -p /tmp/cs
           git clone -q --depth 1 https://github.com/$(sed -n 5p sources.txt) /tmp/pr || mkdir -p /tmp/pr
           python3 scripts/rankings.py /tmp/thd /tmp/cs /tmp/pr
@@ -32,6 +36,7 @@ jobs:
           cp scripts/flags.json data/flags.json
           python3 scripts/live.py
           python3 scripts/fixtures.py $T
+          python3 scripts/dlive.py || true
           python3 scripts/auto.py --mark "${{ steps.c.outputs.due || 'manual' }}"
           sed -i "s/?v=[0-9]*/?v=$(date +%s)/g" index.html
           mkdir -p _site && cp -r index.html app.js style.css propkit.js propkit.css flags.png icon.svg icon.png logo.svg data _site/

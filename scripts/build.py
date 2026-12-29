@@ -323,6 +323,31 @@ for m in M:
         x = [v for d, v in LOGK.get(tuple(sorted((m["w"], m["l"]))), []) if lo <= dt.date.fromisoformat(d) <= hi]
         if x: o, n = x[0]; m["o"] = [o.get(m["w"]), o.get(m["l"]), n.get(m["w"]), n.get(m["l"])]; m["oa"] = 1; _c["own log"] += 1
 print("odds and statistics since 2025", dict(_c))
+# the WTA's own statistics (state/wta, read by wta.py): every tour match of the women since 2021
+_q = collections.defaultdict(list); _c = collections.Counter(); _chk = []
+for f in glob.glob(os.path.join(ROOT, "state", "wta", "*.json")):
+    x = json.load(open(f))
+    for k, r in x["m"].items():
+        if r[0] != "S" or r[5] not in x["pl"] or r[7] not in x["pl"] or not r[3]: continue
+        d = dt.datetime.fromisoformat(r[3]); c = x["ev"][k.split("-")[0]]; _c["feed"] += 1
+        if d.hour <= 7 and re.search(r"USA|UNITED STATES|CANADA|MEXICO|COLOMBIA|CHILE|ARGENTINA|BRAZIL", (c[6] or "").upper()): d -= dt.timedelta(1)
+        A, B = (_pl(x["pl"][i][0]) for i in (r[5], r[7])); q = (k, d, r, A)
+        for i in _k(A):
+            for j in _k(B): _q[(i, j)].append((*q, 0)); _q[(j, i)].append((*q, 1))
+for m in M:
+    e = E.get(m["e"])
+    if not e or not e["a"] or e["t"] != "w" or e["y"] < 2020 or not _q: continue
+    u = m["d"].date() if m["d"] else None; lo, hi = (u - dt.timedelta(2), u + dt.timedelta(2)) if u else (e["a"] - dt.timedelta(3), (e["b"] or e["a"] + dt.timedelta(15)) + dt.timedelta(2))
+    c = {r[0]: r for i in _k(_pl(P[m["w"]]["n"])) for j in _k(_pl(P[m["l"]]["n"])) for r in _q.get((i, j), []) if lo <= r[1].date() <= hi}
+    if len(c) != 1: _c["no single match" if c else "not in the feed"] += 1; continue
+    _, d, r, _, turned = next(iter(c.values())); _c["found"] += 1; b = r[12]
+    if b:
+        b = [b[9:], b[:9]] if turned else [b[:9], b[9:]]
+        if m["b"] and m["b"][0] and m["b"][1]: _chk.append(m["b"][0][:9] == b[0] and m["b"][1][:9] == b[1]); _c["same service points"] += m["b"][0][2] == b[0][2]; _ex = (m["b"], b)
+        else: m["b"] = b; _c["stats added"] += 1
+    if not m["mn"] and r[4]: m["mn"] = r[4]
+    if not m["d"]: m["d"] = dt.datetime.combine(d.date(), dt.time()); _c["day added"] += 1
+print("WTA feed", dict(_c), "statistics equal to the other source", sum(_chk), "of", len(_chk), _ex if _chk else "")
 # event country, indoor flag, end date from what we know
 byev = collections.defaultdict(list)
 for m in M: byev[m["e"]].append(m)
