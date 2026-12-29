@@ -1,7 +1,7 @@
 1|Katerina Siniakova|CZE|11960
 2|Taylor Townsend|USA|9920
-3|Gabriela Dabrowski|CAN|8845
 3|Luisa Stefani|BRA|8845
+3|Gabriela Dabrowski|CAN|8845
 5|Shuai Zhang|CHN|6575
 6|Aleksandra Krunic|SRB|6030
 7|Anna Danilina|KAZ|5930
@@ -97,8 +97,8 @@
 97|Nadiia Kichenok|UKR|902
 98|Lara Salden|BEL|887
 99|Dalayna Hewitt|USA|881
-100|Aneta Laboutkova|CZE|862
 100|Aneta Kucmova|CZE|862
+100|Aneta Laboutkova|CZE|862
 102|Estelle Cascino|FRA|858
 103|Valeriya Strakhova|UKR|853
 104|Clara Tauson|DEN|846
@@ -509,9 +509,9 @@
 509|Eva Bennemann|GER|131
 510|Anastasiya Zaparyniuk|UKR|131
 511|Kate Sharabura|USA|131
-512|Olga Danilovic|SRB|130
 512|Anastasia Pavlyuchenkova|RUS|130
 512|Arina Rodionova|AUS|130
+512|Olga Danilovic|SRB|130
 515|Anna Kalinskaya|RUS|130
 516|Ekaterina Kazionova|RUS|130
 517|Ekaterina Maklakova|RUS|130
