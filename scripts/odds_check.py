@@ -1,22 +1,20 @@
-import urllib.request, json, time
-def g(u, h={}, n=1500):
+import urllib.request, json, time, re, base64, zlib
+def g(u, n=1500, q=0):
     try:
-        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "tennis-hub/1.0 (https://github.com/pzacsweeps/tennis-hub)", "Accept": "*/*", **h}), timeout=30); b = r.read(); print("OK", u, r.status, len(b), r.headers.get("content-type"), "|", b[:n].decode("utf8", "replace").replace("\n", " ")); return b
-    except Exception as e: print("NO", u, e, getattr(e, "read", lambda: b"")()[:200]); return b""
-W = "https://api.wtatennis.com/tennis/"
-b = g(W + "tournaments/806/2026/matches?states=C", n=1800)
+        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "soccer-hub/1.0 (https://github.com/pzacsweeps)", "Accept": "*/*"}), timeout=60); b = r.read(); print("OK", u, r.status, len(b), "|", b[:n].decode("utf8", "replace").replace("\n", " ")); return b
+    except Exception as e: print("NO", u, e); return b""
+g("https://www.soccernews.com/robots.txt", 1500)
+def dump(name, b):
+    s = base64.b64encode(zlib.compress(b, 9)).decode()
+    for i in range(0, len(s), 4000): print("B64", name, s[i:i + 4000])
+for l in ("english-premier-league", "spanish-primera-division", "italian-serie-a", "german-bundesliga", "french-ligue-1"):
+    b = g(f"https://www.soccernews.com/soccer-stats/{l}/injuries-suspensions/", 100); time.sleep(3); dump(l, b)
+g("https://www.buli-tipphilfe.de/robots.txt", 600); b = g("https://www.buli-tipphilfe.de/1-bundesliga-verletzte", 100); dump("buli", b)
+b = g("https://huggingface.co/api/datasets/minmaxxxer/atp-wta-matches-with-odds", 3000)
 try:
-    L = json.loads(b)["matches"]; print(len(L), {m.get("DrawMatchType") for m in L}, json.dumps(L[0])[:1500]); i = next(m for m in L if m.get("DrawMatchType") == "S")["MatchID"]; time.sleep(1); g(W + f"tournaments/806/2026/matches/{i}/stats", n=2500); d = next(m for m in L if m.get("DrawMatchType") == "D"); print(json.dumps(d)[:1500]); time.sleep(1); g(W + f"tournaments/806/2026/matches/{d['MatchID']}/stats", n=700)
-except Exception as e: print("parse", e)
-time.sleep(1); g(W + "tournaments/?page=0&pageSize=5&excludeLevels=ITF&from=2026-06-01&to=2026-12-31", n=1200)
-for p in ("players/324166", "players/324166/", "players/ranked?page=0&pageSize=3&type=rankSingles&sort=asc&metric=SINGLES&at=2026-12-21"): time.sleep(1); g(W + p, n=1200)
-g("https://www.wtatennis.com/robots.txt", n=1500); g("https://api.wtatennis.com/robots.txt", n=500)
-for l in ("eng.1", "esp.1", "ita.1", "ger.1", "fra.1"): g(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{l}/injuries", n=900)
-g("https://cf.biwenger.com/robots.txt", n=300)
-for l in ("la-liga", "premier-league", "serie-a", "bundesliga", "ligue-1"):
-    b = g(f"https://cf.biwenger.com/api/v2/competitions/{l}/data?lang=en&score=1", n=200)
-    try:
-        P = json.loads(b)["data"]["players"].values(); T = json.loads(b)["data"]["teams"]; import collections; print(l, collections.Counter(p["status"] for p in P), len(T), [(p["name"], p["teamID"], p["status"], p.get("statusInfo")) for p in P if p["status"] != "ok"][:12])
-    except Exception as e: print("parse", e)
-g("http://www.tennis-data.co.uk/robots.txt", n=300); g("http://www.tennis-data.co.uk/alldata.php", n=200); g("http://www.tennis-data.co.uk/2026/2026.xlsx", n=4); g("http://www.tennis-data.co.uk/2026w/2026.xlsx", n=4); g("http://www.tennis-data.co.uk/notes.txt", n=3500)
-g("https://stats.tennismylife.org/robots.txt", n=400); g("https://stats.tennismylife.org/tennis-match-database", n=300)
+    d = json.loads(b); F = [s["rfilename"] for s in d["siblings"]]; print(F)
+    dump("hfreadme", g("https://huggingface.co/datasets/minmaxxxer/atp-wta-matches-with-odds/resolve/main/README.md", 100))
+    for f in F:
+        if f.endswith(".csv") and "sample" not in f: dump(f.replace("/", "__"), g("https://huggingface.co/datasets/minmaxxxer/atp-wta-matches-with-odds/resolve/main/" + f, 300))
+except Exception as e: print("hf", e)
+b = g("https://stats.tennismylife.org/tennis-match-database", 10); print(sorted(set(re.findall(r'(?:href|url)[=":\\]+([^"\\]*\.csv)', b.decode("utf8", "replace"))))[:80])
