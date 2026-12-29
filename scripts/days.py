@@ -1,10 +1,28 @@
-"""The day (UTC, with the hour) of every singles match on ESPN -> state/days/<year>.json: {"name|name": ["MMDDHH", ...]}.
+"""The day (UTC, with the hour) of every singles match on ESPN -> state/days/<year>.json: {"name|name": ["MMDDHH", ...]},
+and every men's and women's doubles match -> state/dbl/<year>.json: {id: [event id, event, place, a|w, round, "MMDDHH", [winner, winner], [country, country], [loser, loser], [country, country], score, 0|"ret"|"w/o"]}.
 python3 scripts/days.py            the last ten days (every update)
 python3 scripts/days.py 2008 2026  whole seasons, by hand (workflow "Match days")"""
 import datetime as dt, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from live import get, safe, plain, ST
-D = os.path.join(ST, "days"); os.makedirs(D, exist_ok=True); today = dt.datetime.now(dt.timezone.utc).date(); Y = {}
+D = os.path.join(ST, "days"); DD = os.path.join(ST, "dbl"); os.makedirs(D, exist_ok=True); os.makedirs(DD, exist_ok=True); Z = {}; today = dt.datetime.now(dt.timezone.utc).date(); Y = {}
 path = lambda y: os.path.join(D, f"{y}.json"); year = lambda y: Y.setdefault(y, json.load(open(path(y))) if os.path.exists(path(y)) else {})
+
+
+
+def score(w, l):
+    """sets from the winners' side; a match tie-break as [10-7]"""
+    out = []
+    for a, b in zip(w.get("linescores", []), l.get("linescores", [])):
+        x, y, p, q = int(a["value"]), int(b["value"]), a.get("tiebreak"), b.get("tiebreak")
+        out.append(f"[{p}-{q}]" if x + y == 1 and p is not None and q is not None else f"{x}-{y}" + (f"({min(p, q)})" if p is not None and q is not None else ""))
+    return " ".join(out)
+
+
+def pair(e, g, c):
+    X = sorted(c["competitors"], key=lambda x: not x.get("winner")); T = [[(a["displayName"], (a.get("flag") or {}).get("href", "").split("/")[-1][:-4].upper()) for a in (x.get("roster") or {}).get("athletes", [])] for x in X]
+    if len(X) != 2 or any(len(t) != 2 for t in T) or not X[0].get("winner"): return
+    d = c["date"]; y = d[:4]; k = c["status"]["type"]["name"]; r = Z.setdefault(y, json.load(open(f"{DD}/{y}.json")) if os.path.exists(f"{DD}/{y}.json") else {})
+    r[c["id"]] = [e["id"], e["name"], (e.get("venue") or {}).get("displayName", ""), g["grouping"]["slug"][0].replace("m", "a"), (c.get("round") or {}).get("displayName", ""), d[5:7] + d[8:10] + d[11:13], [n for n, _ in T[0]], [f for _, f in T[0]], [n for n, _ in T[1]], [f for _, f in T[1]], score(*X), "w/o" if "WALKOVER" in k else "ret" if "RETIRED" in k else 0]
 
 
 def read(day):
@@ -12,6 +30,9 @@ def read(day):
     for t in ("atp", "wta"):
         for e in (safe(get, f"https://site.api.espn.com/apis/site/v2/sports/tennis/{t}/scoreboard", dates=day.strftime("%Y%m%d"), limit=300) or {}).get("events", []):
             for g in e.get("groupings", []):
+                if g["grouping"]["slug"] in ("mens-doubles", "womens-doubles"):
+                    for c in g["competitions"]:
+                        if c["status"]["type"].get("completed"): safe(pair, e, g, c)
                 if g["grouping"]["slug"] not in ("mens-singles", "womens-singles"): continue
                 for c in g["competitions"]:
                     P = sorted(plain((x.get("athlete") or {}).get("displayName")) for x in c["competitors"])
@@ -30,3 +51,5 @@ if len(sys.argv) > 2:
     print(y, n)
 else: print("match days", sum(read(today - dt.timedelta(i)) for i in (0, 5, 10)))
 for y, x in Y.items(): json.dump(x, open(path(y), "w"), separators=(",", ":"), sort_keys=True)
+for y, x in Z.items(): json.dump(x, open(f"{DD}/{y}.json", "w"), separators=(",", ":"), sort_keys=True, ensure_ascii=False)
+print("doubles", {y: len(x) for y, x in sorted(Z.items())})
