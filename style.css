@@ -259,8 +259,9 @@ main .tgs .tr{grid-template-columns:62px 24px 44px minmax(0,1fr) auto}main>.tgs 
 @media (max-width:760px){.sv.one>div{background:none}}
 .sv b .od>b:empty{display:none}
 /* odds of a match: one bookmaker, all markets in one box */
-.od1{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:#1f3750;border:1px solid #1f3750}.od1>div{background:#0f2134;padding:10px 14px 11px;min-width:0}
+.od1{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#1f3750;border:1px solid #1f3750}.od1>div{background:#0f2134;padding:10px 14px 11px;min-width:0}
 .od1 h3{margin:0 0 6px;font:500 13.5px var(--sans);color:#a9bdd1;white-space:nowrap}.od1 h3 b{color:#fff;font-weight:600;margin-left:3px}
 .od1 p{margin:0;display:flex;align-items:baseline;gap:8px;font-size:14.5px;line-height:1.7;color:#c2d0de}.od1 p span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.od1 p>:last-child{margin-left:auto;font:500 16.5px var(--hl);color:#fff;white-space:nowrap}.od1 .od>b{margin-left:3px;font-size:10px}.od1 .od>b:empty{display:none}
 .od1 .cs{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.pnl>header .r .bm{color:#c2d0de}
 @media (max-width:1150px){.od1{grid-template-columns:repeat(3,1fr)}}@media (max-width:640px){.od1{grid-template-columns:1fr 1fr}.od1>div{padding:8px 10px}.od1 p{font-size:13.5px}.od1 p>:last-child{font-size:15px}.od1 .cs{gap:0 10px}}
+@media (max-width:1150px){.od1{grid-template-columns:repeat(6,1fr)}.od1>div{grid-column:span 2}.od1>div:nth-child(4):nth-last-child(2),.od1>div:nth-child(5):last-child{grid-column:span 3}}@media (max-width:640px){.od1{grid-template-columns:1fr 1fr}.od1>div,.od1>div:nth-child(4):nth-last-child(2){grid-column:auto}.od1>div:last-child:nth-child(odd){grid-column:1/-1}}
