@@ -35,7 +35,7 @@ def points(slam, eid, y):
     H = f"https://huggingface.co/datasets/Aneeshers/tennis-sackmann-archive/resolve/main/slam_pointbypoint/{y}-{slam}-"
     rd = lambda k: list(csv.DictReader(io.StringIO(urllib.request.urlopen(urllib.request.Request(f"{H}{k}-doubles.csv", headers=UA), timeout=90).read().decode("utf8", "replace")))); P = collections.defaultdict(list)
     for r in rd("points"):
-        if r["PointWinner"] in ("1", "2") and r["PointServer"] in ("1", "2"): P[r["match_id"]].append(r)
+        if r["PointWinner"] in ("1", "2") and r["PointServer"] in ("1", "2", "3", "4"): r["PointServer"] = "21"[int(r["PointServer"]) % 2]; P[r["match_id"]].append(r)
     n = 0
     for m in rd("matches"):
         L = P.get(m["match_id"]) or []
@@ -44,10 +44,10 @@ def points(slam, eid, y):
         for r in L: G.setdefault((r["SetNo"], r["GameNo"]), []).append(r)
         if sum(r["ServeNumber"] in ("1", "2") for r in L) < .97 * len(L): continue
         for (_, gn), q in G.items():
-            tb = len({r["PointServer"] for r in q}) > 1; s = int(q[0]["PointServer"]); a = b = 0
+            one = sum(r["PointServer"] == "1" for r in q); tb = min(one, len(q) - one) > 1; s = 1 if one * 2 > len(q) else 2; a = b = 0
             if not tb: T[s][6] += 1
             for r in q:
-                k = int(r["PointServer"]); won = int(r["PointWinner"]) == k; t = T[k]; t[2] += 1; t[0] += r[f"P{k}Ace"] == "1"; t[1] += r[f"P{k}DoubleFault"] == "1"
+                k = int(r["PointServer"]) if tb else s; won = int(r["PointWinner"]) == k; t = T[k]; t[2] += 1; t[0] += r[f"P{k}Ace"] == "1"; t[1] += r[f"P{k}DoubleFault"] == "1"
                 if r["ServeNumber"] == "1": t[3] += 1; t[4] += won
                 else: t[5] += won
                 if not tb:
