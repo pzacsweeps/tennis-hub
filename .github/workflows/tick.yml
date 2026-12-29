@@ -17,7 +17,7 @@ jobs:
       - if: steps.c.outputs.due != '' || inputs.force
         env: {ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}"}
         run: |
-          pip install -q allcities pycountry
+          pip install -q allcities pycountry pypdf
           git clone -q --depth 1 https://github.com/$(sed -n 1p sources.txt) /tmp/mtd
           git clone -q --depth 1 https://github.com/$(sed -n 2p sources.txt) /tmp/thd
           git clone -q --depth 1 https://github.com/$(sed -n 3p sources.txt) /tmp/cal
@@ -25,6 +25,7 @@ jobs:
           python3 scripts/days.py
           python3 scripts/wta.py || true
           python3 scripts/dblrank.py || true
+          python3 scripts/dslam.py || true
           mkdir -p /tmp/hf; for f in players $(for y in $(seq 2025 $(date +%Y)); do echo atp_matches_$y wta_matches_$y; done); do curl -fsSL --retry 2 -o /tmp/hf/$f.csv "https://huggingface.co/datasets/minmaxxxer/atp-wta-matches-with-odds/resolve/main/$f.csv" || rm -f /tmp/hf/$f.csv; done; ls -la /tmp/hf
           python3 scripts/build.py /tmp/mtd /tmp/thd $T
           python3 scripts/next_events.py /tmp/cal/data/fixtures.json $T

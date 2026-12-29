@@ -127,6 +127,19 @@ for f in sorted(glob.glob(os.path.join(ST, "wta", "*.json"))):
             w, l = ([[pid("w", n, c), n, c] for n, c in q] for q in ((A, B) if won else (B, A))); rr = str(m[2]); n = {4: "R32", 3: "R16"}; z = dict(t="w", d=g(x), h=x, e=e, n=e[1] if e else ev[0].split(" - ")[0], r=WR.get(rr, "R16" if rr == "2" else "R32" if rr == "1" else rr), w=w, l=l, sc=sc, note=m[11] if m[11] in ("ret", "w/o") else 0, b=(s if won else s[9:] + s[:9]) if s else 0, mn=m[4]); M.append(z); add += 1
 print("doubles", len(M), "without an event of ours", len(lost), lost[:12], "| WTA statistics", got, "matches only there", add)
 
+# men: statistics of the Grand Slams (state/dslam.json, read by dslam.py)
+f = os.path.join(ST, "dslam.json"); SL = json.load(open(f)) if os.path.exists(f) else {}; at = {}; sg = same = 0
+for m in M:
+    if m["t"] == "a" and m["e"] and m["e"][4] == "GS": at[(m["e"][0], four([p[1] for p in m["w"] + m["l"]]))] = m
+for k, (A, B, st, mn) in SL.items():
+    e, y, _ = k.split("-", 2); m = at.get((f"a{y}-{e}", four(A + B)))
+    if not m: continue
+    v = st if four(A) == four([p[1] for p in m["w"]]) else st[9:] + st[:9]
+    if m["b"]: same += sum(abs(p - q) <= 1 for p, q in zip(m["b"], v)) / 18
+    else: m["b"] = v; sg += 1
+    if mn and not m.get("mn"): m["mn"] = mn
+print("Grand Slam statistics of the men", sg, "of", len(SL), "| already known", round(same), "alike")
+
 # ---------- files ----------
 M.sort(key=lambda m: (m["d"], m["h"])); cnt = collections.Counter(p[0] for m in M for p in m["w"] + m["l"]); last = {}
 for m in M:

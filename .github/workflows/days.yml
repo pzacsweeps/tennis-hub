@@ -5,7 +5,7 @@ on:
     inputs:
       from: {description: "First season", default: "2021"}
       to: {description: "Last season", default: "2026"}
-      what: {description: "days, wta or dwiki", default: "days"}
+      what: {description: "days, wta, dwiki, dblrank or dslam (from = all)", default: "days"}
 permissions: {contents: write}
 jobs:
   days:
@@ -15,6 +15,6 @@ jobs:
       - uses: actions/checkout@v4
       - env: {WHAT: "${{ inputs.what }}", FROM: "${{ inputs.from }}", TO: "${{ inputs.to }}"}
         run: |
-          case "$WHAT" in wta|dwiki) f=$WHAT;; *) f=days;; esac; python3 "scripts/$f.py" "$FROM" "$TO"
+          case "$WHAT" in wta|dwiki|dslam|dblrank) f=$WHAT;; *) f=days;; esac; python3 -m pip install -q pypdf || true; python3 "scripts/$f.py" "$FROM" "$TO"
           git config user.name tennis-hub-bot; git config user.email actions@users.noreply.github.com
           git add state && git commit -qm "Match days" && for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done
