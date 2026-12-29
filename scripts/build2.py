@@ -204,7 +204,7 @@ for i in use:
     for m, won in reversed(PM[i]):
         e = E[m["e"]]; op = m["l"] if won else m["w"]; o = m["o"] or [None] * 4
         ms.append([m["day"].isoformat() if m["d"] else m["day"].isoformat()[:7], m["e"] if m["e"] in evs else None, mid.get(id(m)), e["n"], e["s"], e["lv"], m["r"], op if op in use else None, P[op]["n"], P[op]["cc"], P[op]["hand"], won, SC(m["sc"] if won else [(b, a, t) for a, b, t in m["sc"]]) + (" ret." if m["ret"] else "…" if m.get("inc") else ""),
-            R3(o[0] if won else o[1]), R3(o[1] if won else o[0]), R3(o[2] if won else o[3]), R3(o[3] if won else o[2]), [*(m["b"][0 if won else 1][:9]), *(m["b"][1 if won else 0][:9])] if m["b"] else 0, e["ser"], m["mn"], 1 if m["r"][0] == "Q" and m["r"] != "QF" else 0, e["c2"]])
+            R3(o[0] if won else o[1]), R3(o[1] if won else o[0]), R3(o[2] if won else o[3]), R3(o[3] if won else o[2]), [*(m["b"][0 if won else 1][:9]), *(m["b"][1 if won else 0][:9])] if m["b"] else 0, e["ser"], m["mn"], 1 if m["r"][0] == "Q" and m["r"] != "QF" else 0, e["c2"], *([] if m["d"] else [e["a"].isoformat() + "|" + e["b"].isoformat()])])
     t = i[0]
     W(f"p/{i}.json", dict(id=i, n=p["n"], cc=p["cc"], age=age, dob=p["dob"], hand=p["hand"], bh=p["bh"], ht=p["ht"], wt=p["wt"], pro=p["pro"], birth=p["birth"], res=p["res"],
         elo=[round(elo[i]), rankE[t].get(i), *itertools.chain(*[(SEL(i, g), rankE[t + g].get(i)) for g in "HCG"])], titles=sum(1 for m, w in PM[i] if w and m["r"] == "F" and E[m["e"]]["lv"] != "Team"), wo=WOP.get(i, []), m=ms))

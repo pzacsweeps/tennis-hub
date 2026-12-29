@@ -22,12 +22,13 @@ jobs:
           git clone -q --depth 1 https://github.com/$(sed -n 2p sources.txt) /tmp/thd
           git clone -q --depth 1 https://github.com/$(sed -n 3p sources.txt) /tmp/cal
           T=$(date -u +%F)
+          python3 scripts/days.py
           python3 scripts/build.py /tmp/mtd /tmp/thd $T
           python3 scripts/next_events.py /tmp/cal/data/fixtures.json $T
           git clone -q --depth 1 https://github.com/$(sed -n 4p sources.txt) /tmp/cs || mkdir -p /tmp/cs
           git clone -q --depth 1 https://github.com/$(sed -n 5p sources.txt) /tmp/pr || mkdir -p /tmp/pr
           python3 scripts/rankings.py /tmp/thd /tmp/cs /tmp/pr
-          python3 scripts/bio.py 110
+          python3 scripts/bio.py $(( 10#$(date -u +%H) < 4 ? 110 : 10 ))
           cp scripts/flags.json data/flags.json
           python3 scripts/live.py
           python3 scripts/fixtures.py $T

@@ -1,14 +1,14 @@
-"""What is due? Three updates a day while a tournament is on today or tomorrow, and one in the hour before a tournament's first match.
+"""What is due? Eight updates a day while a tournament is on or starts within six days (prices are out by then), and one in the hour before a tournament's first match.
 state/done.json remembers what has run, state/first.json the first match times found by live.py."""
 import datetime as dt, json, os, sys
 from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = lambda p, d: json.load(open(os.path.join(ROOT, p))) if os.path.exists(os.path.join(ROOT, p)) else d
-SLOTS = (5, 12, 19)                                              # UTC hours
+SLOTS = (1, 4, 7, 10, 13, 16, 19, 22)                                              # UTC hours
 
 
 def due(now, cal, done, first):
-    today, tom = now.date().isoformat(), (now.date() + dt.timedelta(1)).isoformat()
-    if any(s <= tom and e >= today for _, s, e, _ in cal):
+    today, soon = now.date().isoformat(), (now.date() + dt.timedelta(6)).isoformat()
+    if any(s <= soon and e >= today for _, s, e, _ in cal):
         h = [x for x in SLOTS if x <= now.hour]
         if h and f"{today}T{h[-1]:02d}" not in done: return f"{today}T{h[-1]:02d}"
     for k, s, e, tz in cal:

@@ -270,6 +270,31 @@ for m in M:
         done = [x for x in m["sc"] if ended(x[0], x[1])]; won = sum(a > b for a, b, _ in done)
         if won < 2: m["inc"] = 1; inc += 1
 print("winners corrected from the next round", swaps, "unfinished scores", inc, "of", sum(1 for m in M if m.get("feed")))
+# the real day of tour matches (state/days, read from ESPN by days.py); the odds list was often a day early and has gaps
+import unicodedata as _u
+_pl = lambda x: re.sub(r"[^a-z ]", "", _u.normalize("NFD", (x or "").replace("ł", "l").replace("ø", "o").replace("đ", "d").replace("-", " ")).encode("ascii", "ignore").decode().lower()).split()
+_k = lambda n: {n[0][0] + n[-1], n[-1][0] + n[0], "".join(sorted(n))} if n else {"?"}      # Zheng Qinwen = Qinwen Zheng
+DAY = collections.defaultdict(list)
+for f in glob.glob(os.path.join(ROOT, "state", "days", "*.json")):
+    y = int(f[-9:-5])
+    for k, L in json.load(open(f)).items():
+        a, b = (_k(x.split()) for x in k.split("|")); L = [dt.datetime(y, int(z[:2]), int(z[2:4]), int(z[4:])) for z in L]
+        for q in {frozenset((i, j)) for i in a for j in b}: DAY[q] += L
+_ev = collections.defaultdict(list)
+for m in M:
+    e = E.get(m["e"])
+    if not e or not e["a"] or not DAY: continue
+    lo, hi = e["a"] - dt.timedelta(3), (e["b"] or e["a"] + dt.timedelta(15)) + dt.timedelta(2); _a, _b = (_k(_pl(P[i]["n"])) for i in (m["w"], m["l"])); c = [d for d in {d for i in _a for j in _b for d in DAY.get(frozenset((i, j)), [])} if lo <= d.date() <= hi]
+    if m["d"]: c = [d for d in c if abs((d.date() - m["d"].date()).days) <= 3]; c = sorted(c, key=lambda d: abs(d - m["d"]))[:1]
+    if len({d.date() for d in c}) == 1: _ev[m["e"]].append((m, c[0]))
+_n = [0, 0]
+for L in _ev.values():
+    h = [d.hour for _, d in L]; n = lambda *r: sum(x in r for x in h); west = n(19, 20, 21, 22, 23) > n(5, 6, 7, 8, 9, 10); east = not west and n(0, 1, 2, 3, 4) > .2 * len(h)
+    for m, d in L:                                                 # UTC -> the day at the tournament
+        x = d.date() + dt.timedelta(-1 if west and d.hour <= 7 else 1 if east and d.hour >= 21 else 0)
+        if not m["d"]: m["d"] = dt.datetime.combine(x, dt.time()); _n[0] += 1
+        elif m["d"].date() != x: m["d"] = dt.datetime.combine(x, m["d"].time()); _n[1] += 1
+print("match days: filled", _n[0], "corrected", _n[1], "still without", sum(1 for m in M if not m["d"] and m["e"] in E and E[m["e"]]["y"] >= 2021))
 # event country, indoor flag, end date from what we know
 byev = collections.defaultdict(list)
 for m in M: byev[m["e"]].append(m)

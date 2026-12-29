@@ -349,7 +349,7 @@ def main():
         if w and any(m and m[0] and m[0][3] or m and m[1] and m[1][3] for m in w[0].get("F", [])): json.dump(w, open(f, "w"), separators=(",", ":"), ensure_ascii=False)
     W("events.json", sorted(ev, key=lambda e: (e[6], e[0])))
     days = [now.date() + dt.timedelta(i) for i in (0, 1)]; boards = [b for d in days for b in (safe(espn, d) or [])]
-    sched = schedule(boards, {d.isoformat() for d in days}, N); key = os.environ.get("ODDS_API_KEY"); prices = prices_of(key, N)
+    sched = schedule(boards, {d.isoformat() for d in days}, N); key = os.environ.get("ODDS_API_KEY") if now.hour in (1, 2, 10, 11, 19, 20) else None; prices = prices_of(key, N)
     os.makedirs(ST, exist_ok=True); sp = os.path.join(ST, "odds.json"); state = json.load(open(sp)) if os.path.exists(sp) else {}
     rows = merge(sched, prices, state, N, now, act); json.dump(state, open(sp, "w"), separators=(",", ":"), sort_keys=True, ensure_ascii=False)
     first = {}
