@@ -29,7 +29,11 @@ def rows(txt):
     out = []
     for r, L in R.items():
         for x, y in L:
-            if not x or not y or x[1] == y[1]: continue
+            if not x or not y: continue
+            if x[1] == y[1]:                                       # no winner in bold: count the sets
+                z = [(int(re.match(r"\[?(\d+)", a)[1]), int(re.match(r"\[?(\d+)", b)[1])) for a, b in zip(x[2], y[2]) if re.match(r"\[?\d", a) and re.match(r"\[?\d", b)]; n = sum((p > q) - (p < q) for p, q in z)
+                if not n: continue
+                x = (x[0], n > 0, x[2])
             w, l = (x, y) if x[1] else (y, x); S, note = [], 0
             for a, b in zip(w[2], l[2]):
                 if "w/o" in (a + b).lower(): note = "w/o"; break
@@ -47,7 +51,7 @@ for y in range(int(sys.argv[1]), int(sys.argv[2]) + 1):
         d = re.search(r"\|\s*(\d{1,2}) (" + "|".join(MON) + r")\b", part[:160])
         if d: wk = "%02d-%02d" % (MON.index(d[2]) + 1, int(d[1]))
         for t in re.findall(rf"\[\[({y}[^\]|]*? – (?:Men's doubles|Doubles))\|", part):
-            if t in OUT: continue
+            if t in OUT and any(m[0] == "F" for m in OUT[t][3]): continue
             i = part.index(t); place = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", part[max(0, i - 700):i]); place = re.sub(r"<[^>]*>|\{\{.*?\}\}|style=\S+|\s+", " ", place)[:200]; x = safe(page, t); q = rows(x) if x else []
             if q: OUT[t] = [y, wk, place, q]; n += 1
             print(y, wk, t, len(q), sum(m[0] == "F" for m in q), flush=True)
