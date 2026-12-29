@@ -1,0 +1,17 @@
+name: Match days
+# By hand: the exact day of the matches of whole seasons.
+on:
+  workflow_dispatch:
+    inputs:
+      from: {description: "First season", default: "2021"}
+      to: {description: "Last season", default: "2026"}
+permissions: {contents: write}
+jobs:
+  days:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 scripts/days.py "${{ inputs.from }}" "${{ inputs.to }}"
+          git config user.name tennis-hub-bot; git config user.email actions@users.noreply.github.com
+          git add state && git commit -qm "Match days" && git pull -q --rebase --autostash && git push -q
