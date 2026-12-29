@@ -37,12 +37,13 @@ def points(slam, eid, y):
     for r in rd("points"):
         if r["PointWinner"] in ("1", "2") and r["PointServer"] in ("1", "2", "3", "4"): r["PointServer"] = "21"[int(r["PointServer"]) % 2]; P[r["match_id"]].append(r)
     n = 0
+    for k in [k for k in OUT if k.startswith(f"{eid}-{y}-")]: del OUT[k]
     for m in rd("matches"):
         L = P.get(m["match_id"]) or []
         if len(L) < 40 or not m.get("partner1") or not m.get("partner2"): continue
         T = {1: [0] * 9, 2: [0] * 9}; G = collections.OrderedDict()
         for r in L: G.setdefault((r["SetNo"], r["GameNo"]), []).append(r)
-        if sum(r["ServeNumber"] in ("1", "2") for r in L) < .97 * len(L): continue
+        if sum(r["ServeNumber"] in ("1", "2") or "1" in (r["P1DoubleFault"], r["P2DoubleFault"]) for r in L) < .97 * len(L): continue
         for (_, gn), q in G.items():
             one = sum(r["PointServer"] == "1" for r in q); tb = min(one, len(q) - one) > 1; s = 1 if one * 2 > len(q) else 2; a = b = 0
             if not tb: T[s][6] += 1
