@@ -1,7 +1,7 @@
 """Height, weight, hand and backhand of the players, from the best source for each. Runs after build.py; seconds to spend is the only argument.
 Men: the ATP list kept by TennisMyLife (ATP player codes), Wimbledon, Wikipedia; for the height two that agree beat the third. Women: the WTA's player pages, Wimbledon, Wikipedia.
-Backhand: Wikipedia (the ATP roster where it has none). What was found is kept in state/bio.json and written into data/."""
-import datetime as dt, glob, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+Backhand: Wikipedia, Tennis Abstract (the ATP roster where they have none). Heights still missing: ESPN. What was found is kept in state/bio.json and written into data/."""
+import datetime as dt, glob, html, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from live import ROOT, D, ST, plain, safe, get
 END = time.time() + float(sys.argv[1] if len(sys.argv) > 1 else 150); TODAY = dt.date.today().isoformat(); F = os.path.join(ST, "bio.json")
 B = json.load(open(F)) if os.path.exists(F) else {"wim": {}, "wta": {}, "wiki": {}, "ids": {}, "at": {}}
@@ -110,14 +110,46 @@ def wiki():
     print("Wikipedia", sum("no" not in x for x in B["wiki"].values()), "of", len(B["wiki"]))
 
 
+def known(i, k): return any(B.get(q, {}).get(i, {}).get(k) for q in ("atp", "wim", "wta", "wiki"))
+
+
+def espn():
+    """height for the ranked players nobody above has"""
+    E = B.setdefault("espn", {}); n = 0
+    for i in [i for i in order if i in RK and not known(i, "ht") and E.get(i, {}).get("at", "") < (dt.date.today() - dt.timedelta(60)).isoformat()][:250]:
+        if time.time() > END + 60: break
+        q = safe(get, "https://site.web.api.espn.com/apis/common/v3/search", query=P[i]["n"], type="player", sport="tennis", limit=5) or {}; E[i] = {"at": TODAY}; time.sleep(.4)
+        for x in q.get("items", []):
+            if not set(plain(x.get("displayName", "")).split()) & set(plain(P[i]["n"]).split()[-1:]): continue
+            a = safe(get, f"https://sports.core.api.espn.com/v2/sports/tennis/leagues/{'atp' if i[0] == 'a' else 'wta'}/athletes/{x['id']}") or {}; time.sleep(.3)
+            if P[i].get("dob") and a.get("dateOfBirth", "")[:4] != P[i]["dob"][:4]: continue
+            if a.get("height"): E[i]["ht"] = round(a["height"] * 2.54); n += 1
+            if a.get("weight") and i[0] == "a": E[i]["wt"] = round(a["weight"] * .4536)
+            break
+    print("ESPN", n, "of", len(E))
+
+
+def abstract():
+    """backhand of the ranked players nobody above has, a few each run"""
+    A = B.setdefault("ta", {}); n = 0
+    for i in [i for i in order if (RK.get(i) or [9999])[0] <= 350 and not known(i, "bh") and A.get(i, {}).get("at", "") < (dt.date.today() - dt.timedelta(60)).isoformat()][:120 if len(sys.argv) > 2 else 20]:
+        if time.time() > END + 60 and len(sys.argv) < 3: break
+        nm = "".join(re.findall(r"[A-Za-z]+", unicodedata.normalize("NFD", P[i]["n"]).encode("ascii", "ignore").decode()))
+        x = safe(text, f"https://www.tennisabstract.com/cgi-bin/{'w' if i[0] == 'w' else ''}player-classic.cgi?p={nm}"); time.sleep(3)
+        if x is None: continue
+        v = lambda k: (re.search(rf"var {k} ?= ?'?\"?([^;'\"]*)", x) or [0, ""])[1].strip(); ok = v("dob")[:4] == (P[i].get("dob") or "----")[:4]
+        A[i] = {"at": TODAY, **({"bh": int(v("backhand"))} if ok and v("backhand") in ("1", "2") else {})}; n += "bh" in A[i]
+    print("Tennis Abstract", n, "of", len(A))
+
+
 if old("wim", 20): safe(wimbledon)
 if old("atp", 6): safe(atp)
-safe(wiki); safe(wta); json.dump(B, open(F, "w"), separators=(",", ":"), sort_keys=True)
+safe(wiki); safe(wta); safe(espn); safe(abstract); json.dump(B, open(F, "w"), separators=(",", ":"), sort_keys=True)
 HA, was, cmp = {}, {}, {}
 for i, d in P.items():
-    z = B.get("atp", {}).get(i, {}); a, b, c = B["wim"].get(i, {}), B["wta"].get(i, {}), B["wiki"].get(i, {}); first = lambda k, *L: next((x[k] for x in L if x.get(k)), None)
+    z = B.get("atp", {}).get(i, {}); y, u = B.get("espn", {}).get(i, {}), B.get("ta", {}).get(i, {}); a, b, c = B["wim"].get(i, {}), B["wta"].get(i, {}), B["wiki"].get(i, {}); first = lambda k, *L: next((x[k] for x in L if x.get(k)), None)
     for k in ("ht", "wt", "hand", "bh"):
-        o, n = d.get(k), first(k, *((z, a, c) if i[0] == "a" else (b, c, a)))
+        o, n = d.get(k), first(k, *((z, a, c) if i[0] == "a" else (b, c, a)), y, u)
         if k == "ht" and a.get(k) and a.get(k) == c.get(k) and i[0] == "a": n = a[k]
         if n and o: cmp.setdefault((i[0], k), [0, 0]); cmp[(i[0], k)][0] += 1; cmp[(i[0], k)][1] += o != n
         d[k] = n or (o if k in ("hand", "bh") else None)          # the older height and weight lists are wrong too often (1 in 5 and 1 in 3)
