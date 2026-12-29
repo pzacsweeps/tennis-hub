@@ -276,7 +276,7 @@ def _add(e, r, t, w, l, sc, ret, wo, src):
     if e in _full: return                                           # the archive has the whole tournament
     i, j = _who(t, *w), _who(t, *l); k = frozenset((i, j))
     if i == j or k in _h[e] or not (sc or wo): return
-    m = dict(e=e, r=r, w=i, l=j, sc=sc, ret=ret, wo=not sc, mn=None, b=None, sw="", sl="", d=None, o=None, feed=1); M.append(m); _h[e][k] = m; _c[src] += 1
+    m = dict(e=e, r=r, w=i, l=j, sc=sc, ret=ret, wo=int(not sc), mn=None, b=None, sw="", sl="", d=None, o=None, feed=1); (M if sc else WO).append(m); _h[e][k] = m; _c[src] += 1
 for e, r in GO.items():
     for part in r.get("draw") or []:
         for rd_, ms in part.items():
