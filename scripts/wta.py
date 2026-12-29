@@ -1,5 +1,6 @@
 """Match statistics of the WTA (its own match feed), singles and doubles -> state/wta/<year>.json:
 {"ev": {id: [title, start, end, level, surface, city, country]}, "pl": {id: [name, country]}, "m": {"event-match": [S|D, M|Q, round, start "YYYY-MM-DDTHH:MM", minutes, A, A2, B, B2, score, A won 1|0, note, stats|0]}}
+A won: the feed writes 2 (3 = B), 4 (5) after a retirement, 7 (8) after a walkover.
 stats = [aces, double faults, service points, 1st in, 1st won, 2nd won, service games, break points saved, break points faced] of A, then of B.
 python3 scripts/wta.py              events of the last two weeks (every update)
 python3 scripts/wta.py 2021 2026    whole seasons, by hand (workflow "Match days"); goes on where it stopped"""
@@ -33,7 +34,7 @@ def season(a, b):
                 q = m["PlayerID" + z]
                 if q: v = z[1:]; c = z[0]; D["pl"][q] = [f"{m['PlayerNameFirst' + c + v]} {m['PlayerNameLast' + c + v]}".strip(), m["PlayerCountry" + c + v]]
             R = m["ResultString"] or ""; note = "w/o" if re.search(r"w/?o\b|walkover", R, re.I) else "ret" if re.search(r"\bret|def\b", R, re.I) else 0
-            D["m"][k] = [m["DrawMatchType"], m["DrawLevelType"], m["RoundID"], (m["MatchTimeStamp"] or "")[:16], sec(m["MatchTimeTotal"]), m["PlayerIDA"], m["PlayerIDA2"], m["PlayerIDB"], m["PlayerIDB2"], m["ScoreString"], int(m["Winner"] in ("2", 2)), note or m["Winner"], 0 if note == "w/o" else stats(i, b.year, m["MatchID"])]; n += 1
+            D["m"][k] = [m["DrawMatchType"], m["DrawLevelType"], m["RoundID"], (m["MatchTimeStamp"] or "")[:16], sec(m["MatchTimeTotal"]), m["PlayerIDA"], m["PlayerIDA2"], m["PlayerIDB"], m["PlayerIDB2"], m["ScoreString"], int(str(m["Winner"]) in ("2", "4", "7")), note or m["Winner"], 0 if note == "w/o" else stats(i, b.year, m["MatchID"])]; n += 1
         print(b.year, i, t["title"][:40], len(M), "new", n, flush=True)
     json.dump(D, open(f, "w"), separators=(",", ":"), ensure_ascii=False); print("WTA", b.year, "new", n, "all", len(D["m"]), "with stats", sum(bool(x[12]) for x in D["m"].values())); return True
 
