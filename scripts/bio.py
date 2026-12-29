@@ -130,13 +130,17 @@ def espn():
 
 
 def abstract():
-    """backhand of the ranked players nobody above has, a few each run"""
+    """backhand of the ranked men nobody above has (it has none for women), a few each run"""
     A = B.setdefault("ta", {}); n = 0
-    for i in [i for i in order if (RK.get(i) or [9999])[0] <= 350 and not known(i, "bh") and A.get(i, {}).get("at", "") < (dt.date.today() - dt.timedelta(60)).isoformat()][:120 if len(sys.argv) > 2 else 20]:
+    for i in [i for i in order if i[0] == "a" and (RK.get(i) or [9999])[0] <= 500 and not known(i, "bh") and A.get(i, {}).get("at", "") < (dt.date.today() - dt.timedelta(60)).isoformat()][:15]:
         if time.time() > END + 60 and len(sys.argv) < 3: break
         nm = "".join(re.findall(r"[A-Za-z]+", unicodedata.normalize("NFD", P[i]["n"]).encode("ascii", "ignore").decode()))
-        x = safe(text, f"https://www.tennisabstract.com/cgi-bin/{'w' if i[0] == 'w' else ''}player-classic.cgi?p={nm}"); time.sleep(3)
-        if x is None: continue
+        try: x = text(f"https://www.tennisabstract.com/cgi-bin/player-classic.cgi?p={nm}")
+        except urllib.error.HTTPError as e:
+            if e.code == 429: print("  Tennis Abstract: enough for now"); break
+            continue
+        except OSError: continue
+        time.sleep(4)
         v = lambda k: (re.search(rf"var {k} ?= ?'?\"?([^;'\"]*)", x) or [0, ""])[1].strip(); ok = v("dob")[:4] == (P[i].get("dob") or "----")[:4]
         A[i] = {"at": TODAY, **({"bh": int(v("backhand"))} if ok and v("backhand") in ("1", "2") else {})}; n += "bh" in A[i]
     print("Tennis Abstract", n, "of", len(A))
