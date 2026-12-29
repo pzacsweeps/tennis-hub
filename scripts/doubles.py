@@ -128,17 +128,17 @@ for f in sorted(glob.glob(os.path.join(ST, "wta", "*.json"))):
 print("doubles", len(M), "without an event of ours", len(lost), lost[:12], "| WTA statistics", got, "matches only there", add)
 
 # men: statistics of the Grand Slams (state/dslam.json, read by dslam.py)
-f = os.path.join(ST, "dslam.json"); SL = json.load(open(f)) if os.path.exists(f) else {}; at = {}; sg = same = 0
+f = os.path.join(ST, "dslam.json"); SL = json.load(open(f)) if os.path.exists(f) else {}; at = {}; sg = same = cmpd = 0
 for m in M:
     if m["t"] == "a" and m["e"] and m["e"][4] == "GS": at[(m["e"][0], four([p[1] for p in m["w"] + m["l"]]))] = m
 for k, (A, B, st, mn) in SL.items():
     e, y, _ = k.split("-", 2); m = at.get((f"a{y}-{e}", four(A + B)))
     if not m: continue
     v = st if four(A) == four([p[1] for p in m["w"]]) else st[9:] + st[:9]
-    if m["b"]: same += sum(abs(p - q) <= 1 for p, q in zip(m["b"], v)) / 18
+    if m["b"]: cmpd += 1; same += sum(abs(p - q) <= 1 for p, q in zip(m["b"], v)) / 18
     else: m["b"] = v; sg += 1
     if mn and not m.get("mn"): m["mn"] = mn
-print("Grand Slam statistics of the men", sg, "of", len(SL), "| already known", round(same), "alike")
+print("Grand Slam statistics of the men", sg, "of", len(SL), "| already known", cmpd, "alike", round(same))
 
 # ---------- files ----------
 M.sort(key=lambda m: (m["d"], m["h"])); cnt = collections.Counter(p[0] for m in M for p in m["w"] + m["l"]); last = {}
