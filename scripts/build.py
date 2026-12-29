@@ -251,6 +251,48 @@ for e, L in bye.items():
         elif not m: M.append(dict(e=e, r=r, w=i, l=j, sc=sc, ret=ret, wo=not sc, mn=None, b=None, sw="", sl="", d=None, o=None, feed=1)); added_w += 1
 print("from draw pages: scores corrected", fixed, "matches added", added_w)
 
+# tournaments of the last weeks: finished matches from the draw pages (state/run, saved by live.py) and from ESPN (state/res.json, days.py) that the archives do not have yet
+_f = os.path.join(ROOT, "state", "run"); RUN = {f[:-5]: json.load(open(os.path.join(_f, f))) for f in (os.listdir(_f) if os.path.isdir(_f) else [])}; _f = os.path.join(ROOT, "state", "res.json"); RES = json.load(open(_f)) if os.path.exists(_f) else {}
+_w = lambda s: " ".join(norm(s or "")); _id = lambda s: dt.date.fromisoformat(s); GO = {}; now_e = 0
+for k, r in RUN.items():
+    a, b = _id(r["a"]), _id(r["b"]); x = k if k in E else next((i for i, e in E.items() if e["t"] == r["t"] and e["y"] == r["y"] and e["a"] and abs((e["a"] - a).days) <= 4 and _w(e["city"]) == _w(r["city"]) and (e["lv"] in ("CH", "125")) == (r["lv"] in ("CH", "125"))), None)
+    if not x:
+        x = k; now_e += 1; old = max((e for e in E.values() if e["ser"] == k[0] + k.split("-", 1)[1]), key=lambda e: e["y"], default={})
+        E[k] = dict(t=r["t"], n=r["n"], y=r["y"], ser=k[0] + k.split("-", 1)[1], city=r["city"], cc=old.get("cc"), s=r["s"], io=old.get("io"), lv=r["lv"], a=a, b=b, dr=r["dr"] or old.get("dr") or 0, pm=0, cur="")
+    GO[x] = r
+_h = collections.defaultdict(dict); _full = set()
+for m in M + WO:
+    if m["e"] in E and E[m["e"]]["y"] >= TODAY.year - 1:
+        _h[m["e"]][frozenset((m["w"], m["l"]))] = m
+        if m["r"] == "F": _full.add(m["e"])
+_nm = lambda n: [i for i in _nx.get(" ".join(sorted(norm(n))), [])]; _nx = collections.defaultdict(list)
+for i, p in P.items(): _nx[" ".join(sorted(norm(p["n"])))].append(i)
+def _who(t, n, cc):
+    i = next((i for i in _nm(n) if i[0] == t), None)
+    if not i: i = t + "x" + "".join(norm(n)); P.setdefault(i, dict(n=n, cc=cc or None, dob="", hand=None, bh=None, ht=None, wt=None, pro=None, birth=None, res=None, t=t))
+    return i
+_c = collections.Counter()
+def _add(e, r, t, w, l, sc, ret, wo, src):
+    if e in _full: return                                           # the archive has the whole tournament
+    i, j = _who(t, *w), _who(t, *l); k = frozenset((i, j))
+    if i == j or k in _h[e] or not (sc or wo): return
+    m = dict(e=e, r=r, w=i, l=j, sc=sc, ret=ret, wo=not sc, mn=None, b=None, sw="", sl="", d=None, o=None, feed=1); M.append(m); _h[e][k] = m; _c[src] += 1
+for e, r in GO.items():
+    for part in r.get("draw") or []:
+        for rd_, ms in part.items():
+            for x, y in ms:
+                if not x or not y: continue
+                won, sc, ret = wscore(x, y)
+                if won is not None: w, l = (x, y) if won == 0 else (y, x); _add(e, rd_, r["t"], w[:2], l[:2], sc, ret, not sc, "draws")
+_g = {"open", "international", "tennis", "championships", "championship", "masters", "the", "cup", "atp", "wta", "presented", "by", "classic"}; _lost = collections.Counter()
+for ev, place, t, r, d, w, l, sc, note in RES.values():
+    d = _id(d[:10]); C = [k for k, e in E.items() if e["t"] == t and e["y"] in (d.year, d.year + 1) and e["a"] and e["lv"] != "CH" and e["a"] - dt.timedelta(8) <= d <= (e["b"] or e["a"] + dt.timedelta(9)) + dt.timedelta(1)]; c = _w(place.split(",")[0]); n = set(norm(ev)) - _g
+    e = next((k for k in C if c and (_w(E[k]["city"]) == c or c in _w(E[k]["n"]))), None) or next((k for k in C if n & (set(norm(E[k]["n"] + " " + E[k]["city"])) - _g)), None)
+    if not e: _lost[ev] += 1; continue
+    if r[:5] == "Round": z = math.ceil(math.log2(max(E[e]["dr"] or 32, 8))) - int(r[-1]) + 1; r = f"R{2 ** z}" if z >= 4 else "R16"
+    q, ret = parse(re.sub(r"[\[\]]", "", sc)) if sc else ([], False); _add(e, r, t, w, l, [] if note == "w/o" else q, note == "ret", note == "w/o", "ESPN")
+print("tournaments on now or just over", len(RUN), "new", now_e, "matches not in the archives yet", dict(_c), "ESPN events not ours", dict(_lost))
+
 # the feed can stop before the end of a match and then name the wrong winner. Whoever plays the next round won this one.
 NEXT = {"Q1": "Q2", "Q2": "Q3", "R128": "R64", "R64": "R32", "R32": "R16", "R16": "QF", "QF": "SF", "SF": "F"}
 where = collections.defaultdict(set); swaps = inc = 0
@@ -375,7 +417,7 @@ BACK = {"F": 0, "BR": 0, "SF": 1, "QF": 2, "R16": 3, "R32": 4, "R64": 5, "R128":
 
 def when(m):                                                       # no date in the source: count back from the final
     if m["d"]: return m["d"].date()
-    e = E[m["e"]]; k = BACK.get(m["r"], 3); return max(e["a"], e["b"] - dt.timedelta(k * (2 if (e["b"] - e["a"]).days > 9 else 1)))
+    e = E[m["e"]]; k = BACK.get(m["r"], 3); return min(max(e["a"], e["b"] - dt.timedelta(k * (2 if (e["b"] - e["a"]).days > 9 else 1))), max(TODAY, e["a"]))
 
 
 M.sort(key=lambda m: (when(m), E[m["e"]]["a"], RO.get(m["r"], 5)))

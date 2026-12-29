@@ -332,9 +332,14 @@ def running(now):
 def main():
     now = dt.datetime.now(dt.timezone.utc); N = Names(R("players.json")); act = running(now); ev = R("events.json"); have = {e[0] for e in ev}
     print("running or next", [e["id"] for e in act])
+    # what is on now, with its draw: build.py takes the finished matches from here (and from state/res.json) until the archives have them
+    rd_ = os.path.join(ST, "run"); os.makedirs(rd_, exist_ok=True)
+    for f in os.listdir(rd_):
+        if json.load(open(os.path.join(rd_, f)))["b"] < (now.date() - dt.timedelta(40)).isoformat(): os.remove(os.path.join(rd_, f))
     for e in act:
-        if e["lv"] in ("Team",): continue
-        w = safe(wiki, e, N)
+        w = None if e["lv"] == "Team" else safe(wiki, e, N); f = os.path.join(rd_, e["id"] + ".json"); old = json.load(open(f)) if os.path.exists(f) else {}
+        json.dump({**{k: e.get(k) for k in ("n", "t", "y", "lv", "s", "a", "b", "city", "dr")}, "draw": w[:2] if w else old.get("draw")}, open(f, "w"), separators=(",", ":"), ensure_ascii=False)
+        if e["lv"] == "Team": continue
         if w: overlay(e, w[0], w[1], N); print("  draw", e["id"], w[2], {r: len(x) for r, x in w[0].items()})
         W(f"e/{e['id']}.json", e)
         if e["id"] not in have: ev.append([e["id"], e["n"], e["t"], e["y"], e["lv"], e["s"], e["a"], e["b"], e["city"], e["c2"], e["alt"], None, None, e["dr"], None, None])
