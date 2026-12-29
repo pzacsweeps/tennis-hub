@@ -257,3 +257,4 @@ main .tgs .tr{grid-template-columns:62px 24px 44px minmax(0,1fr) auto}main>.tgs 
 /* scroll bars */
 :root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#33506e transparent}
 @media (max-width:760px){.sv.one>div{background:none}}
+.sv b .od>b:empty{display:none}
