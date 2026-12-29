@@ -10,7 +10,8 @@ def who(t, n, cc):
     return [L[0][0], L[0][1], L[0][2] or cc] if len(L) == 1 else ["~" + f"{t}d-" + re.sub(r"[^a-z]+", "-", plain(n)).strip("-"), n, cc]
 
 
-EV = [e for e in R("events.json") if e[6] <= (now.date() + dt.timedelta(3)).isoformat() and e[7] >= (now.date() - dt.timedelta(2)).isoformat()]; GEN = {"open", "international", "tennis", "the", "championships", "presented", "by", "cup"}
+NX = safe(R, "next.json") or []; NX = [[f"{z[1][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}", z[0], z[1][0], int(z[4][:4]), z[2], z[3], z[4], z[5], z[6]] for z in NX if z[7]]
+EV = [e for e in R("events.json") + NX if e[6] <= (now.date() + dt.timedelta(3)).isoformat() and e[7] >= (now.date() - dt.timedelta(2)).isoformat()]; GEN = {"open", "international", "tennis", "the", "championships", "presented", "by", "cup"}
 def event(t, name, city):
     c, n = plain(city.split(",")[0]), set(plain(name).split()) - GEN; L = [e for e in EV if e[2] == t and e[4] not in ("CH", "125")]
     for f in (lambda e: c and c in plain(f"{e[8]} {e[1]}"), lambda e: n & (set(plain(f"{e[1]} {e[8]}").split()) - GEN)):

@@ -33,8 +33,11 @@ d_ = dt.date.fromisoformat; GEN = {"open", "international", "tennis", "the", "de
 tok = lambda s: set(plain(re.sub(r"['’.,/()-]", " ", s)).split()) - GEN
 def event(t, y, name, city, a, b):
     """our event of the same tour with matches on these days, by city, then by name"""
-    C = [e for z in (y, y + 1) for e in byy[(t, z)] if d_(e[6]) - dt.timedelta(2) <= a and b <= d_(e[7]) + dt.timedelta(4) and (a - d_(e[6])).days <= (16 if e[4] in ("GS", "1000") else 9) and e[4] not in ("CH", "Team")]; c, n = plain(city.split(",")[0]), tok(name)
-    for f in (lambda e: c and c == plain(e[8]), lambda e: c and (c in plain(e[8] + " " + e[1]) or plain(e[8]) and plain(e[8]) in c), lambda e: n & tok(e[1] + " " + e[8]), lambda e: len(C) == 1 and (a - d_(e[6])).days <= 9):
+    city = re.sub(r"\s*-\s*", "-", city); C = [e for z in (y, y + 1) for e in byy[(t, z)] if d_(e[6]) - dt.timedelta(2) <= a and b <= d_(e[7]) + dt.timedelta(4) and (a - d_(e[6])).days <= (16 if e[4] in ("GS", "1000") else 9) and e[4] not in ("CH", "Team")]; c, n = plain(city.split(",")[0]), tok(name)
+    if re.search("banque nationale|national bank|rogers cup", plain(name)):
+        L = [e for e in C if e[8] in ("Montreal", "Toronto")]
+        if L: return L[0]
+    for f in (lambda e: c and c == plain(e[8]), lambda e: c and (c in plain(e[8] + " " + e[1]) or plain(e[8]) and plain(e[8]) in c), lambda e: plain(e[8]) and plain(e[8]) in plain(city), lambda e: n & tok(e[1] + " " + e[8]), lambda e: len(C) == 1 and (a - d_(e[6])).days <= 9):
         L = [e for e in C if f(e)]
         if L: return min(L, key=lambda e: (abs((d_(e[6]) - a).days), e[4] == "125"))
 ESP = collections.defaultdict(list)
@@ -56,7 +59,7 @@ def day(L):
     return lambda x: x.date() + dt.timedelta(-1 if west and x.hour <= 7 else 1 if east and x.hour >= 21 else 0)
 four = lambda n: frozenset((plain(x).split() or ["?"])[-1] for x in n)
 for (t, y, _), L in ESP.items():
-    if t == "a" and y <= 2019: continue                             # Jeff Sackmann's archive has these seasons complete
+    if t == "a" and y <= 2019 or t == "w" and y < 2017: continue                             # Jeff Sackmann's archive has these seasons complete
     KNOWN = any(r[4] for _, r in L); L = [z for z in L if z[1][4] or not KNOWN]                       # qualifying comes without a round
     if not KNOWN: rounds(L)
     L = [z for z in L if z[1][4] != "Q"]
@@ -64,7 +67,7 @@ for (t, y, _), L in ESP.items():
     if not e: lost.append((t, y, r0[1], r0[2], len(L)))
     for x, r in L:
         q = re.match(r"Round (\d)", r[4]); rd = ST0[min(3, top - int(q[1]))] if q else RD.get(r[4], "Q" if r[4].startswith("Qual") else r[4] if r[4][:1] == "R" else r[4][:3]); w, l = [[pid(t, n, c), n, c] for n, c in zip(r[6], r[7])], [[pid(t, n, c), n, c] for n, c in zip(r[8], r[9])]
-        m = dict(t=t, d=g(x), h=x, e=e, n=e[1] if e else re.sub(r" presented by.*| \(.*", "", r[1]), r=rd, w=w, l=l, sc=r[10], note=r[11], b=0); M.append(m); seen.setdefault((t, four(r[6] + r[8])), []).append(m)
+        m = dict(t=t, d=g(x), h=x, e=e, n=e[1] if e else re.sub(r" presented by.*| \(.*", "", r[1]), r=rd, w=w, l=l, sc=r[10], note=r[11], b=0, esp=1); M.append(m); seen.setdefault((t, four(r[6] + r[8])), []).append(m)
 # men: Jeff Sackmann's archive to 2019 (complete, with statistics), then the draws on Wikipedia (state/dbl_wiki.json, read by dwiki.py) where ESPN has gaps
 BACK = {"F": 0, "SF": 1, "QF": 2, "R16": 3, "R32": 4, "R64": 5, "R128": 6}; EDAY = collections.defaultdict(list); num = lambda v: int(float(v)) if v else 0
 def guess(e, r, a=None):
@@ -72,7 +75,7 @@ def guess(e, r, a=None):
 for (t, y, _), L in ESP.items():
     if t == "a" and y <= 2019: g = day([x for x, _ in L]); [EDAY[four(r[6] + r[8])].append((g(x), x)) for x, r in L]
 arch = wk = 0
-for y in range(2012, 2020):
+for y in range(2012, 2021):
     f = f"{TH}/data/raw/sackmann-archive/atp/atp_matches_doubles_{y}.csv"; G = collections.defaultdict(list)
     if not os.path.exists(f): continue
     for r in csv.DictReader(open(f, encoding="utf8", errors="replace")):
@@ -87,10 +90,15 @@ for y in range(2012, 2020):
             if len(q) == 3 and re.match(r"1\d+-\d+$", q[2]): q[2] = f"[{q[2]}]"
             b = [num(r[z + k]) for z in ("w_", "l_") for k in ("ace", "df", "svpt", "1stIn", "1stWon", "2ndWon", "SvGms", "bpSaved", "bpFaced")]
             M.append(dict(t="a", d=d0, h=h, e=e, n=e[1] if e else L[0]["tourney_name"], r=r["round"], w=w, l=l, sc=" ".join(q), note=note, b=b if b[2] and b[11] else 0, mn=num(r["minutes"]) or None)); arch += 1
-f = os.path.join(ST, "dbl_wiki.json"); WK = json.load(open(f)) if os.path.exists(f) else {}; EK = {e[0]: e for e in EV}
-for k, L in WK.items():
-    e = EK.get(k); old = [m for m in M if m["e"] and m["e"][0] == k]
-    if not e or len(old) >= len(L): continue
+A20 = {id(m["e"]): 1 for m in M if m["t"] == "a" and m["d"].year == 2020 and not m.get("esp")}; M = [m for m in M if not (m.get("esp") and id(m["e"]) in A20)]
+f = os.path.join(ST, "dbl_wiki.json"); WK = json.load(open(f)) if os.path.exists(f) else {}; 
+for ti, (y, mon, place, L) in WK.items():
+    a = dt.date(y, int(mon[:2]), int(mon[3:])); c = plain(re.sub(r"[,()–|]", " ", place)); C = [e for e in byy[("a", y)] if e[4] not in ("CH", "Team") and abs((d_(e[6]) - a).days) <= 8]; e = next(iter(sorted((e for e in C if plain(e[8]) and plain(e[8]) in c), key=lambda e: abs((d_(e[6]) - a).days))), None) or next((e for e in C if tok(ti) & tok(e[1])), None)
+    al = next((v for k, v in {"MercedesCup": "Stuttgart", "Gstaad": "Gstaad", "Atlanta Open": "Atlanta", "Citi Open": "Washington", "Rosmalen": "'s-Hertogenbosch", "Murray River": "Melbourne 2", "Astana Open": "Nur-Sultan", "Sardegna Open": "Sardinia"}.items() if k in ti), None)
+    if al: e = next((z for z in byy[("a", y)] if z[1] == al and z[4] not in ("CH", "Team")), e)
+    if not e: lost.append(("wiki", y, ti, mon, len(L))); continue
+    k = e[0]; old = [m for m in M if m["e"] and m["e"][0] == k]
+    if len(old) >= len(L) and any(m["r"] == "F" for m in old): continue
     when = {four([p[1] for p in m["w"] + m["l"]]): m for m in old}; M = [m for m in M if not (m["e"] and m["e"][0] == k)]
     for rd, w, l, sc, note in L:
         w, l = ([[pid("a", n, c), n, c] for n, c in q] for q in (w, l)); o = when.get(four([p[1] for p in w + l])); d0 = o["d"] if o else guess(e, rd); M.append(dict(t="a", d=d0, h=o["h"] if o else dt.datetime.combine(d0, dt.time()), e=e, n=e[1], r=rd, w=w, l=l, sc=sc, note=note, b=0)); wk += 1

@@ -1,8 +1,5 @@
-import sys, re
-sys.path.insert(0, "scripts"); from live import get, templates
-A = "https://en.wikipedia.org/w/api.php"
-def page(t): return get(A, action="parse", page=t, prop="wikitext", format="json", formatversion=2, redirects=1)["parse"]["wikitext"]
-w = page("2021 ATP Tour")
-i = w.find("oubles|Doubles]]"); print(w[max(0,i-1500):i+1200]); print("N", len(re.findall(r"\[\[(2021[^\]|]*oubles)", w)))
-for t in re.findall(r"\[\[(2021[^\]|]*oubles)", w)[4:6]:
-    x = page(t); b = [z for z in templates(x)]; print(t, [(z[0], z[2]) for z in b]); print(b[-1][1][:1800])
+"""By hand: the next matches with prices, as the site would read them."""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from live import get, safe; from books import unibet, bovada
+for f in (unibet, bovada):
+    for r in f(get, safe): print(json.dumps(r))
