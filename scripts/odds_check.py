@@ -1,5 +1,5 @@
 import urllib.request, subprocess, json, csv, io, collections
-subprocess.run("pip install -q pypdf --break-system-packages",shell=True); import pypdf
+import sys; subprocess.run([sys.executable,"-m","pip","install","-q","--break-system-packages","--target","/tmp/pp","pypdf"]); sys.path.insert(0,"/tmp/pp"); import pypdf
 def g(u):
     try:
         with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"tennis-hub/1.0 (https://github.com/pzacsweeps/tennis-hub)"}),timeout=60) as r: return r.status,r.headers.get("Last-Modified"),r.read()
