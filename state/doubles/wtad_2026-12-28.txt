@@ -1,0 +1,600 @@
+1|Katerina Siniakova|CZE|11960
+2|Taylor Townsend|USA|9920
+3|Gabriela Dabrowski|CAN|8845
+3|Luisa Stefani|BRA|8845
+5|Shuai Zhang|CHN|6575
+6|Aleksandra Krunic|SRB|6030
+7|Anna Danilina|KAZ|5930
+8|Kristina Mladenovic|FRA|4960
+9|Sara Errani|ITA|4900
+10|Nicole Melichar-Martinez|USA|4855
+11|Cristina Bucsa|ESP|4405
+12|Elise Mertens|BEL|4403
+13|Hanyu Guo|CHN|4375
+14|Su-Wei Hsieh|TPE|4070
+15|Jelena Ostapenko|LAT|4005
+16|Jasmine Paolini|ITA|3916
+17|Vera Zvonareva|RUS|3707
+18|Diana Shnaider|RUS|3423
+19|Aldila Sutjiadi|INA|3413
+20|Storm Hunter|AUS|3335
+21|Ellen Perez|AUS|3260
+22|Demi Schuurs|NED|3130
+23|En-Shuo Liang|TPE|3069
+24|Erin Routliffe|NZL|3064
+25|Yifan Xu|CHN|2927
+26|Maya Joint|AUS|2843
+27|Desirae Krawczyk|USA|2776
+28|Shuko Aoyama|JPN|2759
+29|Laura Siegemund|GER|2754
+30|Xinyu Jiang|CHN|2645
+31|Tereza Mihalikova|SVK|2631
+31|Olivia Nicholls|GBR|2631
+33|Maia Lumsden|GBR|2349
+34|Marie Bouzkova|CZE|2348
+35|Magali Kempen|BEL|2340
+36|Hao-Ching Chan|TPE|2326
+37|Quinn Gleason|USA|2320
+38|Ulrikke Eikeri|NOR|2245
+39|Giuliana Olmos|MEX|2152
+40|Linda Noskova|CZE|2145
+41|Mirra Andreeva|RUS|2103
+42|Miyu Kato|JPN|2059
+43|Janice Tjen|INA|2033
+44|Fanny Stollar|HUN|2033
+45|Alexandra Panova|RUS|1985
+46|Caty Mcnally|USA|1985
+47|Asia Muhammad|USA|1897
+48|Fang-Hsien Wu|TPE|1878
+49|Mariia Kozyreva|RUS|1834
+50|Qianhui Tang|CHN|1833
+51|Irina Khromacheva|RUS|1750
+52|Ingrid Neel|EST|1743
+53|Jesika Maleckova|CZE|1725
+53|Miriam Skoch|CZE|1725
+55|Ekaterina Alexandrova|RUS|1723
+56|Andreja Klepac|SLO|1704
+57|Katarzyna Piter|POL|1666
+58|Lyudmyla Kichenok|UKR|1596
+59|Anastasia Detiuc|CZE|1581
+60|Eri Hozumi|JPN|1491
+61|Eudice Chong|HKG|1482
+62|Robin Montgomery|USA|1476
+63|Liudmila Samsonova|RUS|1455
+64|Isabelle Haverlag|NED|1417
+65|Anna Siskova|CZE|1380
+66|Makoto Ninomiya|JPN|1343
+67|Sofia Kenin|USA|1329
+68|Nika Radisic|SLO|1326
+69|Ashlyn Krueger|USA|1321
+70|Ena Shibahara|JPN|1215
+71|Dalila Jakupovic|SLO|1183
+72|Zhibek Kulambayeva|KAZ|1162
+73|Nicole Fossa Huergo|ARG|1133
+74|Talia Gibson|AUS|1128
+75|Leylah Fernandez|CAN|1113
+76|Zhaoxuan Yang|CHN|1099
+77|Anastasia Tikhonova|RUS|1097
+78|Iva Jovic|USA|1094
+79|Elena Pridankina|RUS|1076
+80|Allura Zamarripa|USA|1062
+81|Xinyu Wang|CHN|1055
+82|Naima Karamoko|SUI|1050
+83|Anna Rogers|USA|1037
+84|I-Hsuan Cho|TPE|1036
+84|Yi-Tsen Cho|TPE|1036
+86|Lucija Ciric Bagaric|CRO|1026
+87|Angelica Moratelli|ITA|1025
+88|Alana Smith|USA|1017
+89|Harriet Dart|GBR|990
+90|Jessica Pegula|USA|979
+91|Yvonne Cavalle-Reimers|ESP|931
+92|Madeleine Brooks|GBR|925
+93|Iryna Shymanovich|BLR|923
+94|Elena-Gabriela Ruse|ROU|922
+95|Momoko Kobori|JPN|905
+96|Laura Pigossi|BRA|903
+97|Nadiia Kichenok|UKR|902
+98|Lara Salden|BEL|887
+99|Dalayna Hewitt|USA|881
+100|Aneta Laboutkova|CZE|862
+100|Aneta Kucmova|CZE|862
+102|Estelle Cascino|FRA|858
+103|Valeriya Strakhova|UKR|853
+104|Clara Tauson|DEN|846
+105|Catherine Harrison|USA|825
+106|Sara Sorribes Tormo|ESP|814
+107|Matilde Jorge|POR|786
+108|Ya Hsin Lee|TPE|786
+109|Rutuja Bhosale|IND|780
+110|Sabrina Santamaria|USA|778
+111|Peyton Stearns|USA|764
+112|Peangtarn Plipuech|THA|762
+113|Veronika Erjavec|SLO|755
+114|Shuo Feng|CHN|749
+115|Weronika Falkowska|POL|741
+116|Qiuyu Ye|CHN|740
+117|Yu-Yun Li|TPE|740
+118|Martyna Kubka|POL|739
+119|Anhelina Kalinina|UKR|730
+120|Lucie Havlickova|CZE|728
+121|Savannah Broadus|USA|723
+122|Rasheeda Mcadoo|USA|707
+123|Kimberly Birrell|AUS|691
+124|Elena Micic|AUS|684
+125|Sorana Cirstea|ROU|660
+126|Sofya Lansere|RUS|660
+127|Jaqueline  Cristian|ROU|659
+128|Ying Zhang|CHN|657
+129|Amelia Rajecki|GBR|648
+130|Viktoria Hruncakova|SVK|634
+131|Francisca Jorge|POR|632
+132|Alexandra Osborne|AUS|630
+133|Caroline Dolehide|USA|623
+134|Freya Christie|GBR|620
+135|Sapfo Sakellaridi|GRE|620
+136|Marta Kostyuk|UKR|608
+137|Dominika Salkova|CZE|600
+138|Ekaterina Ovcharenko|RUS|599
+139|Alena Kovackova|CZE|596
+140|Victoria Mboko|CAN|593
+141|Anna Bondar|HUN|589
+142|Gabriella Da Silva Fick|AUS|586
+143|Ayano Shimizu|JPN|585
+144|Ingrid Martins|BRA|584
+145|Alexandra Eala|PHI|582
+146|Ayana Akli|USA|577
+147|Zeynep Sonmez|TUR|575
+148|Ankita Raina|IND|575
+149|Coco Gauff|USA|573
+150|Kylie Collins|USA|569
+151|Angella Okutoyi|KEN|564
+152|Simona Waltert|SUI|559
+153|Hong Yi Cody Wong|HKG|550
+154|Ivana Corley|USA|545
+155|Ekaterine Gorgodze|GEO|543
+156|Yuliia Starodubtseva|UKR|542
+157|Venus Williams|USA|540
+158|Tamara Korpatsch|GER|538
+159|Irina Bara|ROU|537
+160|Lisa Zaar|SWE|536
+161|Sofia Costoulas|BEL|525
+162|Tenika Mcgiffin|AUS|525
+163|Jana Kovackova|CZE|517
+164|Vendula Valdmannova|CZE|515
+165|Ariana Arseneault|CAN|511
+166|Hiroko Kuwata|JPN|506
+167|Maja Chwalinska|POL|503
+168|Darja Semenistaja|LAT|502
+169|Dayana Yastremska|UKR|501
+170|Despina Papamichail|GRE|498
+171|Zongyu Li|CHN|491
+172|Tatjana Maria|GER|488
+173|Carmen Corley|USA|487
+174|Kamilla Rakhimova|UZB|477
+175|Magda Linette|POL|474
+176|Raphaelle Lacasse|CAN|471
+177|Katarina Kuzmova|SVK|470
+178|Eden Silva|GBR|457
+179|Varvara Panshina|RUS|456
+180|Alicia Barnett|GBR|448
+181|Oana Gavrila|ROU|445
+182|Emiliana Arango|COL|443
+183|Sarah Van Emst|NED|440
+184|Adrienn Nagy|HUN|439
+185|Michaela Bayerlova|CZE|439
+186|Emily Appleton|GBR|431
+187|Elena Milovanovic|SRB|420
+188|Renata Zarazua|MEX|416
+189|Ksenia Zaytseva|RUS|414
+190|Irene Burillo|ESP|412
+191|Kristina Novak|SLO|408
+192|Abigail Rencheli|USA|405
+193|Joelle Steur|GER|405
+194|Alicia Herrero Linana|ESP|404
+195|Nuria Brancaccio|ITA|403
+196|Eri Shimizu|JPN|399
+197|Lilli Tagger|AUT|396
+198|Ann Li|USA|395
+199|Yiming Dang|CHN|391
+200|Carole Monnet|FRA|390
+201|Wushuang Zheng|CHN|390
+202|Hailey Baptiste|USA|380
+203|Reese Brantmeier|USA|378
+204|Maria Lourdes Carle|ARG|376
+205|Kayla Cross|CAN|375
+206|Dayeon Back|KOR|375
+207|Demi Tran|NED|374
+208|Rositsa Dencheva|BUL|373
+209|Ipek Oz|TUR|372
+210|Tereza Valentova|CZE|367
+211|Gaia  Maduzzi|ITA|364
+212|Enola Chiesa|ITA|360
+213|Merel Hoedt|NED|360
+214|Polina Kudermetova|UZB|359
+215|Alicia Dudeney|GBR|358
+216|Tiphanie Lemaitre|FRA|357
+217|Vaishnavi Adkar|IND|354
+218|Xiaodi You|CHN|353
+219|Laura Samson|CZE|351
+220|Julia Adams|USA|350
+221|Barbora Krejcikova|CZE|348
+222|Aurora Zantedeschi|ITA|345
+223|Alexandra Vagramov|CAN|344
+224|Sara Saito|JPN|344
+225|Natsumi Kawaguchi|JPN|344
+226|Jasmijn Gimbrere|NED|344
+227|Laura Hietaranta|FIN|344
+228|Elixane Lechemia|FRA|343
+229|Emily Webley-Smith|GBR|338
+230|Magdalena Frech|POL|335
+231|Justina Mikulskyte|LTU|334
+232|Ivana Sebestova|CZE|328
+233|Hikaru Sato|JPN|327
+234|Yujia Huang|CHN|325
+235|Carson Tanguilig|USA|325
+236|Jaeda Daniel|USA|322
+237|Priska Nugroho|INA|322
+238|Caijsa Hennemann|SWE|319
+239|Mell Reasco Gonzalez|ECU|319
+240|Alexandra Shubladze|RUS|318
+241|Monique Barry|NZL|316
+242|Zuzanna Pawlikowska|POL|316
+243|Han Shi|CHN|315
+244|Anita Sahdiieva|UKR|314
+245|Deborah Chiesa|ITA|312
+246|Amy Stevens|AUS|312
+247|Oksana Selekhmeteva|ESP|310
+248|Sofia Cabezas Dominguez|VEN|310
+249|Tatiana Prozorova|RUS|307
+250|Alevtina Ibragimova|RUS|306
+251|Briana Szabo|ROU|305
+252|Anastasia Zolotareva|RUS|302
+253|Belle Thompson|AUS|301
+254|Marian Gomez Pezuela Cano|MEX|297
+255|Tessa Johanna Brockmann|GER|297
+256|Angela Fita Boluda|ESP|297
+257|Elena Malygina|EST|296
+258|Ana Candiotto|BRA|294
+259|Martha Matoula|GRE|294
+260|Sinja Kraus|AUT|293
+261|Diae El Jardi|MAR|292
+262|Nina Vargova|SVK|291
+263|Georgina Garcia Perez|ESP|289
+264|Lucie Nguyen Tan|FRA|289
+265|Victoria Allen|GBR|283
+266|Maria Timofeeva|UZB|281
+267|Lia Karatancheva|BUL|281
+268|Alycia Parks|USA|278
+269|Gabriela Knutson|CZE|278
+270|Sohyun Park|KOR|278
+271|Hibah Shaikh|USA|278
+272|Mana Ayukawa|JPN|274
+273|Federica Urgesi|ITA|274
+274|Solana Sierra|ARG|272
+275|Polina Iatcenko|RUS|270
+276|Maria Fernanda Navarro Oliva|MEX|270
+277|Fiona Crawley|USA|269
+278|Lian Tran|NED|268
+279|Vittoria Paganetti|ITA|268
+280|Mary Stoiana|USA|267
+281|Daria Egorova|RUS|267
+282|Elina Nepliy|RUS|266
+283|Sada Nahimana|BDI|265
+284|Kisa Yoshioka|JPN|265
+285|Anita Wagner|BIH|264
+286|Katie Boulter|GBR|262
+287|Tiantsoa Rakotomanga Rajaonah|FRA|262
+288|Rebecca Sramkova|SVK|261
+289|Kristina Penickova|USA|261
+290|Elsa Jacquemot|FRA|260
+291|Rebeca Pereira|BRA|260
+292|Hiromi Abe|JPN|260
+293|Meiqi Guo|CHN|258
+294|Kanako Morisaki|JPN|257
+295|Beatrise Zeltina|LAT|255
+296|Mariia Golovina|RUS|255
+297|Marie Vogt|GER|254
+298|Clervie Ngounoue|USA|251
+299|Julia Riera|ARG|251
+300|Elyse Tse|NZL|248
+301|Chengyiyi Yuan|CHN|247
+302|Isabella Barrera Aguirre|USA|247
+303|Sahaja  Yamalapalli|IND|246
+304|Eunchae Kim|KOR|246
+305|Mccartney Kessler|USA|245
+306|Prarthana Thombare|IND|243
+307|Nahia Berecoechea|FRA|243
+308|Saisai Zheng|CHN|241
+309|Beatriz Haddad Maia|BRA|240
+310|Victoria Rodriguez|MEX|240
+311|Esther Adeshina|GBR|239
+312|Luciana Moyano|ARG|239
+313|Elisabetta Cocciaretto|ITA|235
+314|Camila Romero|ECU|235
+315|Britt Du Pree|NED|234
+316|Misaki Matsuda|JPN|234
+317|Nauhany Vitoria Leme Da Silva|BRA|233
+318|Carol Young Suh Lee|USA|232
+319|Nastasja Schunk|GER|232
+320|Giorgia Pedone|ITA|231
+321|Ikumi Yamazaki|JPN|231
+322|Taylah Preston|AUS|230
+323|Lucia Cortez Llorca|ESP|229
+324|Jennifer Brady|USA|228
+325|Miriana Tona|ITA|228
+326|Ekaterina Yashina|RUS|228
+327|Lizette Cabrera|AUS|227
+328|Eryn Cayetano|USA|227
+329|Polina Bakhmutkina|BEL|226
+330|Marie Mattel|FRA|223
+331|Min Liu|CHN|222
+332|Hanne Vandewinkel|BEL|221
+333|Anja Stankovic|SRB|221
+334|Tayisiya Morderger|GER|218
+334|Yana Morderger|GER|218
+336|Yulia Putintseva|KAZ|217
+337|Ana Sofia Sánchez|MEX|216
+338|Francesca Pace|ITA|216
+339|Panna Udvardy|HUN|215
+340|Isabella Shinikova|BUL|215
+341|Radka Zelnickova|SVK|214
+342|Heerae  Im|KOR|211
+343|Anri Nagata|JPN|210
+344|Malkia Menguene|USA|209
+345|Tamara Zidansek|SLO|208
+346|Katerina Tsygourova|SUI|207
+347|Isis Louise Van Den Broek|NED|206
+348|Madison Sieg|USA|206
+349|Daria Yesypchuk|UKR|206
+350|Nikola Bartunkova|CZE|205
+351|Heather Watson|GBR|205
+352|Arantxa Rus|NED|205
+353|Jessica Hinojosa Gomez|MEX|205
+354|Celia Cervino Ruiz|ESP|204
+355|Valentina Mediorreal Arias|COL|203
+356|Elena Ruxandra Bertea|ROU|203
+357|Savannah Dada-Mascoll|GBR|203
+358|Natalija Senic|SRB|203
+359|Sofia Johnson|GBR|201
+360|Anastasiia Firman|UKR|201
+361|Loes Ebeling Koning|NED|200
+362|Hayu Kinoshita|JPN|200
+363|Raluka Serban|CYP|199
+364|Yara Bartashevich|FRA|199
+365|Naho Sato|JPN|199
+366|Astrid Cirotte|FRA|197
+367|Daria Zelinskaya|RUS|196
+368|Julia Stusek|GER|195
+369|Jodie Burrage|GBR|193
+370|Vasanti Shinde|IND|193
+371|Erika Sema|JPN|193
+372|Olivia Gadecki|AUS|192
+373|Carolina  Bohrer Martins|BRA|192
+374|Moyuka Uchijima|JPN|191
+375|Sabastiani Leon|MEX|189
+376|Margaux Rouvroy|FRA|189
+377|Yidi Yang|CHN|187
+378|Kaat Coppez|BEL|187
+379|Anna Blinkova|FRA|186
+380|Alexa Guarachi|CHI|186
+381|Anna-Lena Friedsam|GER|186
+382|Angelina Voloshchuk|POR|186
+383|Maria Martinez Vaquero|ESP|185
+384|Sandra Samir|EGY|185
+385|Anastasia Zakharova|RUS|184
+386|Yasmine Mansouri|FRA|184
+387|Federica Sacco|ITA|184
+388|Aliona Bolsova|ESP|182
+389|Ayumi Miyamoto|JPN|182
+390|Jana Otzipka|BEL|182
+391|Luiza Fullana|BRA|180
+392|Mika Stojsavljevic|GBR|179
+393|Noma Noha Akugue|GER|178
+394|Mina Hodzic|GER|178
+395|Ella Mcdonald|GBR|176
+396|Mananchaya Sawangkaew|THA|175
+397|Yufei Ren|CHN|175
+398|Maria Herazo|COL|175
+399|Kamonwan Yodpetch|THA|175
+400|Shrivalli Bhamidipaty|IND|174
+401|Alina Yuneva|RUS|174
+402|Maddison Inglis|AUS|173
+403|Annika Penickova|USA|172
+404|Amelie Justine Hejtmanek|CZE|172
+405|Jessika Ponchet|FRA|170
+406|Stephanie Visscher|NED|169
+407|Carlotta Moccia|ITA|169
+408|Meiling Wang|CHN|168
+409|Alesia Breaz|ROU|168
+410|Lamis Alhussein Abdel Aziz|EGY|168
+411|Elena Korokozidi|GRE|168
+412|Leyre Romero Gormaz|ESP|167
+413|Mayuka Aikawa|JPN|167
+414|Lan Mi|CHN|167
+415|Alina Charaeva|ARM|166
+416|Sol Ailin Larraya Guidi|ARG|166
+417|Alba Rey Garcia|ESP|166
+418|Capucine Jauffret|USA|166
+419|Josy Daems|GER|166
+420|Veronika Podrez|UKR|165
+421|Yasmine Kabbaj|MAR|165
+422|Chenting Zhu|CHN|165
+423|Yasmin Ezzat|EGY|165
+424|Anastasia Potapova|AUT|163
+425|Darja Vidmanova|CZE|163
+426|Lauryn John-Baptiste|GBR|163
+427|Amarissa Toth|HUN|162
+428|Alja Senica|SLO|162
+429|Thea Frodin|USA|162
+430|Marie Weckerle|LUX|162
+431|Gina Feistel|POL|161
+432|Lourdes Ayala|ARG|161
+433|Anastasiia Sobolieva|UKR|161
+434|Thaisa Grana Pedretti|BRA|161
+435|Vaidehee Chaudhari|IND|161
+436|Camila Osorio|COL|160
+437|Laura Bohner|GER|160
+438|Julia Grabher|AUT|158
+439|Kaitlin Quevedo|ESP|158
+440|Jenny Lim|FRA|158
+441|Gina Dittmann|GER|158
+442|Kolie Allen|USA|157
+443|Alina Korneeva|RUS|156
+444|Yanan Hou|CHN|156
+445|Maria Sholokhova|RUS|155
+446|Fernanda Labrana|CHI|155
+447|Valentina Ivanov|NZL|155
+448|Anastasia Abbagnato|ITA|154
+449|Olivia Lincer|USA|154
+450|Chelsea Fontenel|SUI|154
+451|Naiktha Bains|GBR|153
+452|Valentini Grammatikopoulou|GRE|153
+453|Marianna Argyrokastriti|GRE|153
+454|Maria Urrutia|ARG|153
+455|Camilla Rosatello|ITA|151
+456|Matilde Mariani|ITA|151
+457|Xiyu Wang|CHN|150
+457|Daria Kasatkina|AUS|150
+459|Haruna Arakawa|JPN|150
+460|Jennifer Ruggeri|ITA|149
+461|Rada Zolotareva|RUS|149
+462|Haley Giavara|USA|149
+463|Amelia Paszun|POL|147
+464|Astrid Brune Olsen|NOR|147
+465|Camilla Zanolini|ITA|146
+466|Anne Christine Lutkemeyer Obregon|USA|146
+467|Aoi Ito|JPN|146
+468|Oceane Babel|FRA|146
+469|Doga Turkmen|TUR|145
+470|Eva Voracek|GER|145
+471|Petra Marcinko|CRO|144
+472|Julia Konishi Camargo Silva|BRA|144
+473|Lily Fairclough|AUS|143
+474|Andre Lukosiute|LTU|143
+475|Malaika Rapolu|USA|143
+476|Jiaqi Wang|CHN|142
+477|Lanlana Tararudee|THA|141
+478|Whitney Osuigwe|USA|141
+479|Pia Lovric|SLO|141
+480|Mia Wan|AUS|141
+481|Reina Goto|JPN|141
+482|Nanari Katsumi|JPN|141
+483|Diane Parry|FRA|140
+484|Cristiana  Todoni|ROU|140
+485|Mariana Drazic|CRO|139
+486|Justina Gonzalez Daniele|ARG|139
+487|Asylzhan Arystanbekova|KAZ|139
+488|Karla Popovic|CRO|139
+489|Boyoung Jeong|KOR|139
+490|Katie Volynets|USA|137
+491|Nadia Podoroska|ARG|136
+492|Amy Sucha|CZE|136
+493|Jazmin Ortenzi|ARG|135
+494|Valeria Savinykh|RUS|135
+495|Barbara Gatica|CHI|135
+496|Rebecca Munk Mortensen|DEN|135
+497|Chia Yi Tsao|TPE|134
+498|Valentina  Steiner|GER|134
+499|Yuki Naito|JPN|134
+500|Sevil Yuldasheva|UZB|134
+501|Martina Colmegna|ITA|133
+502|Fang An Lin|TPE|133
+503|Fiona Ferro|FRA|132
+504|Maria Paulina Perez Garcia|COL|132
+505|Ingkar Dyussebay|KAZ|132
+506|Eliz Maloney|GBR|132
+507|Andreea Prisacariu|ROU|131
+508|Yuliya Hatouka|BLR|131
+509|Eva Bennemann|GER|131
+510|Anastasiya Zaparyniuk|UKR|131
+511|Kate Sharabura|USA|131
+512|Olga Danilovic|SRB|130
+512|Anastasia Pavlyuchenkova|RUS|130
+512|Arina Rodionova|AUS|130
+515|Anna Kalinskaya|RUS|130
+516|Ekaterina Kazionova|RUS|130
+517|Ekaterina Maklakova|RUS|130
+518|Arina Bulatova|RUS|130
+519|Martina Okalova|SVK|130
+520|Serena Williams|USA|129
+521|Ashley Lahey|USA|129
+522|Iva Ivanova |BUL|129
+523|Yuka Hosoki|JPN|129
+524|Sonja Zhiyenbayeva|KAZ|128
+525|Julia Garcia Ruiz|MEX|126
+526|Anastasija Cvetkovic|SRB|126
+527|Akasha Urhobo|USA|125
+528|Patricia Goina|ROU|124
+529|Lucciana Perez Alarcon|PER|123
+530|Marie Villet|FRA|123
+531|Ella Seidel|GER|122
+532|Kristiana Sidorova|RUS|122
+533|Priscilla Hon|AUS|121
+534|Marina Bassols Ribera|ESP|121
+535|Mary Lewis|USA|121
+536|Luisa Hrda|GER|121
+537|Ruien Zhang|CHN|120
+538|Antonia Stoyanov|NED|120
+539|Rinko Matsuda|JPN|120
+540|Arianna Zucchini|ITA|119
+541|Timea Babos|HUN|118
+542|Marta Lombardini|ITA|118
+543|Noelia Zeballos|BOL|118
+544|Alyssa Reguer|FRA|118
+545|Stefania Bojica|ROU|118
+546|Anna Sedysheva|RUS|117
+547|Eunhye Lee|KOR|115
+548|Mia Horvit|USA|115
+549|Ginevra Parentini Vallega Montebruno|ITA|115
+550|Yuhan Wang|CHN|115
+551|Michika Ozeki|JPN|115
+552|Maaya Rajeshwaran Revathi|IND|114
+553|Noemi Basiletti|ITA|114
+554|Jaedan Brown|USA|114
+555|Zeel Desai|IND|114
+556|Mio Mushika|JPN|113
+557|Antonia Vergara Rivera|CHI|112
+558|Ava Hrastar|USA|112
+559|Simona Ogescu|ROU|112
+560|Aran Teixido Garcia|ESP|111
+561|Natsuho Arakawa|JPN|111
+562|Tyra Caterina Grant|ITA|110
+563|Tena Lukas|CRO|110
+564|Tereza Krejcova|CZE|110
+565|Milana Zhabrailova|RUS|110
+566|Naomi Mckenzie|AUS|110
+567|Sera Nishimoto|JPN|110
+568|Paula Ortega Redondo|ESP|110
+569|Karolina Muchova|CZE|109
+570|Yue Yuan|CHN|109
+571|Alice Tubello|FRA|109
+572|Daria Gorska|POL|109
+573|Brooke Black|GBR|109
+574|Ksenia Smirnova|RUS|109
+575|Joanna Garland|TPE|108
+575|Aryna Sabalenka|BLR|108
+575|Paula Badosa|ESP|108
+578|Darya Khamutsianskaya|BLR|108
+579|Dora Miskovic|CRO|108
+580|Kamilla Bartone|BLR|108
+581|Jiayi Wang|CHN|108
+582|Katherine Sebov|CAN|107
+583|Laia Petretic|FRA|107
+584|Miyu Nakashima|JPN|107
+585|Carolina Kuhl|GER|107
+586|Coco Bosman|NED|107
+587|Kayla Day|USA|106
+588|Julie Struplova|CZE|106
+589|Samira De Stefano|ITA|106
+590|Victoria Mulville|USA|106
+591|Mia Kupres|CAN|105
+592|Mimi Xu|GBR|105
+593|Madhurima Sawant|IND|105
+594|Leticia Garcia Vidal|BRA|104
+595|Mana Kawamura|JPN|104
+596|Marie Mettraux|SUI|104
+597|Olga Danilova|CYP|104
+598|Oriana Gniewkowska|POL|104
+599|Kanon Sawashiro|JPN|103
+600|Sonja Zhenikhova|GER|103
