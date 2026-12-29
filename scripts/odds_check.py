@@ -44,7 +44,7 @@ def markets(offers, home, away):
 
 def managers(w):
     """team -> [manager, country code of the source], from the table "Personnel and ..." """
-    i = re.search(r"==+ *Personnel[^=]*==+", w); w = w[i.end():]; w = w[w.index("{|"):]; w = re.sub(r"<ref[^>/]*/>|<ref.*?</ref>|<!--.*?-->", "", w, flags=re.S); rows = re.split(r"\n\|-[^\n]*", w); col = None; out = {}
+    i = re.search(r"==+ *Personnel[^=]*==+", w); w = w[i.end():]; w = w[w.index("{|"):]; w = w[:re.search(r"\n\|\}(?!\})", w).start()]; w = re.sub(r"<ref[^>/]*/>|<ref.*?</ref>|<!--.*?-->", "", w, flags=re.S); rows = re.split(r"\n\|-[^\n]*", w); col = None; out = {}
     head = [re.sub(r"^.*\|", "", h).strip() for r in rows[:3] for h in re.findall(r"^!([^\n]*)", r, re.M)]; col = head.index("Manager")
     for r in rows:
         c = [x for x in re.split(r"\n\|(?!\})", "\n" + r.strip()) if x.strip()]; c = [re.sub(r"^[^|\[{]*(?:data-sort-value|nowrap|align|style|scope|rowspan)[^|]*\|", "", x.strip()) for x in c]
