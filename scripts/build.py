@@ -318,6 +318,9 @@ for m in M:
         if p1 and 0 < p1 < 1: z = lambda q: round(max(1.01, 1 / (q * g)), 2); m["o"] = [z(p0) if p0 and 0 < p0 < 1 else None, z(1 - p0) if p0 and 0 < p0 < 1 else None, z(p1), z(1 - p1)]; m["oa"] = 1; _c["odds"] += big
         if not m["b"] and I(r["w_svpt"]) and I(r["l_svpt"]): m["b"] = [[I(r[x + k]) or 0 for k in ("ace", "df", "svpt", "1stIn", "1stWon", "2ndWon", "SvGms", "bpSaved", "bpFaced")] for x in ("w_", "l_")]; _c["stats"] += 1
         if not m["mn"]: m["mn"] = I(r["minutes"]) or None
+        if m.get("inc") and not re.search("ret|w/?o|def", r["score"] or "", re.I):    # a score cut short in the other source
+            q = [(int(x), int(y), int(z) if z else None) for x, y, z in re.findall(r"(\d+)-(\d+)(?:\((\d+)\))?", r["score"] or "")]
+            if sum(x > y for x, y, _ in q) >= 2 > sum(x < y for x, y, _ in q): m["sc"] = q; del m["inc"]; _c["scores completed"] += 1
         if not m["d"]: m["d"] = dt.datetime.combine(r["_d"].date(), dt.time())
     elif not m["o"]:                                               # our own price log (Unibet), kept since 29 Dec 2026
         x = [v for d, v in LOGK.get(tuple(sorted((m["w"], m["l"]))), []) if lo <= dt.date.fromisoformat(d) <= hi]
@@ -345,6 +348,9 @@ for m in M:
         b = [b[9:], b[:9]] if turned else [b[:9], b[9:]]
         if m["b"] and m["b"][0] and m["b"][1]: _chk.append(m["b"][0][:9] == b[0] and m["b"][1][:9] == b[1]); _c["same service points"] += m["b"][0][2] == b[0][2]; _ex = (m["b"], b)
         else: m["b"] = b; _c["stats added"] += 1
+    if m.get("inc") and r[11] not in ("ret", "w/o"):              # a score cut short in the other source; the feed writes the winner first
+        q = [(int(x), int(y), int(z) if z else None) for x, y, z in re.findall(r"(\d+)-(\d+)(?:\((\d+)\))?", r[9] or "")]
+        if len(q) >= 2 and sum(x > y for x, y, _ in q) == 2: m["sc"] = q; del m["inc"]; _c["scores completed"] += 1
     if not m["mn"] and r[4]: m["mn"] = r[4]
     if not m["d"]: m["d"] = dt.datetime.combine(d.date(), dt.time()); _c["day added"] += 1
 print("WTA feed", dict(_c), "statistics equal to the other source", sum(_chk), "of", len(_chk), _ex if _chk else "")

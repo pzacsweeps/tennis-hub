@@ -121,7 +121,9 @@ for f in sorted(glob.glob(os.path.join(ST, "wta", "*.json"))):
                 if m[4]: z["mn"] = m[4]
                 continue
             if m[1] == "Q" or m[11] == "ret" or not re.match(r"\d", m[9] or ""): continue
-            sc = [q.split("-") for q in re.findall(r"\d+-\d+", m[9])]; sc = [(p, q) if won else (q, p) for p, q in sc]; sc = " ".join(f"[{p}-{q}]" if k == 2 and max(int(p), int(q)) >= 10 else f"{p}-{q}" for k, (p, q) in enumerate(sc))
+            sc = re.findall(r"(\d+)-(\d+)(?:\((\d+)\))?", m[9])                                   # the feed writes the winner first; 1-0(4) is a match tie-break
+            if sum(int(p) > int(q) for p, q, _ in sc) <= sum(int(p) < int(q) for p, q, _ in sc): continue
+            sc = " ".join(f"[{max(10, int(z or 0) + 2)}-{z or 0}]" if k == 2 and (p, q) == ("1", "0") else f"{p}-{q}" + (f"({z})" if z else "") for k, (p, q, z) in enumerate(sc))
             w, l = ([[pid("w", n, c), n, c] for n, c in q] for q in ((A, B) if won else (B, A))); rr = str(m[2]); n = {4: "R32", 3: "R16"}; z = dict(t="w", d=g(x), h=x, e=e, n=e[1] if e else ev[0].split(" - ")[0], r=WR.get(rr, "R16" if rr == "2" else "R32" if rr == "1" else rr), w=w, l=l, sc=sc, note=m[11] if m[11] in ("ret", "w/o") else 0, b=(s if won else s[9:] + s[:9]) if s else 0, mn=m[4]); M.append(z); add += 1
 print("doubles", len(M), "without an event of ours", len(lost), lost[:12], "| WTA statistics", got, "matches only there", add)
 
