@@ -1,5 +1,5 @@
 """Height, weight, hand and backhand of the players, from the best source for each. Runs after build.py; seconds to spend is the only argument.
-Men: the ATP's own numbers as Wimbledon shows them (same player codes), then Wikipedia. Women: the WTA's player pages, Wimbledon, Wikipedia.
+Men: the ATP list kept by TennisMyLife (ATP player codes), Wimbledon, Wikipedia; for the height two that agree beat the third. Women: the WTA's player pages, Wimbledon, Wikipedia.
 Backhand: Wikipedia (the ATP roster where it has none). What was found is kept in state/bio.json and written into data/."""
 import datetime as dt, glob, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from live import ROOT, D, ST, plain, safe, get
@@ -25,6 +25,10 @@ for i, d in P.items():
 def woman(name, dob):
     """our id of a woman, by name and date of birth"""
     L = W.get(" ".join(sorted(plain(name).split())), []); L = [i for i in L if not P[i].get("dob") or not dob or P[i]["dob"][:4] == dob[:4]]
+    if len(L) == 1: return L[0]
+    if not dob or len(dob) < 8: return None                           # spelt differently ("Xinyu" and "Xin Yu"): same day of birth and a name in common
+    j = lambda n: "".join(sorted(plain(n).replace(" ", ""))); w = set(plain(name).split())
+    L = [i for i in P if i[0] == "w" and P[i].get("dob") == dob and (w & set(plain(P[i]["n"]).split()) or j(P[i]["n"]) == j(name))]
     return L[0] if len(L) == 1 else None
 
 
@@ -41,6 +45,15 @@ def wimbledon():
     B["at"]["wim"] = TODAY; print("Wimbledon", n)
 
 
+def atp():
+    """ATP_Database.csv of github.com/Tennismylife/TML-Database: height and weight as on the ATP site"""
+    import csv, io
+    with urllib.request.urlopen("https://raw.githubusercontent.com/Tennismylife/TML-Database/master/ATP_Database.csv", timeout=60) as q: x = q.read().decode("latin-1")
+    n = lambda v, lo, hi: int(float(v)) if re.match(r"[\d.]+$", v or "") and lo <= float(v) <= hi else None
+    B["atp"] = {i: {"ht": h, "wt": w} for i, h, w in (("a" + p["id"].lower(), n(p["height"], 150, 220), n(p["weight"], 50, 130)) for p in csv.DictReader(io.StringIO(x))) if i in P and (h or w)}
+    B["at"]["atp"] = TODAY; print("ATP list", len(B["atp"]))
+
+
 def wta():
     if old("ids", 6):
         for pg in range(12):
@@ -50,16 +63,18 @@ def wta():
                 if i: B["ids"][i] = p["id"]
             if len(L) < 100: break
             time.sleep(.5)
-        B["at"]["ids"] = TODAY
+        B["at"]["ids"] = TODAY; print("WTA list", len(B["ids"]), "of the top 300 not found", [P[i]["n"] for i in order if i[0] == "w" and (RK.get(i) or [9999])[0] <= 300 and i not in B["ids"]][:40])
     n = 0
-    for i in [i for i in order if i in B["ids"] and B["wta"].get(i, {}).get("at", "") < (dt.date.today() - dt.timedelta(120)).isoformat()]:
-        if time.time() > END or n >= 40: break                       # the WTA limits how fast its site may be read: a few each run, and stop when told to
+    slow = len(sys.argv) > 2; q = sorted(order, key=lambda i: bool(B["wiki"].get(i, {}).get("ht")))        # first the women whose height nobody else has
+    for i in [i for i in q if i in B["ids"] and B["wta"].get(i, {}).get("at", "") < (dt.date.today() - dt.timedelta(120)).isoformat()]:
+        if time.time() > END or n >= 40 and not slow: break                       # the WTA limits how fast its site may be read: a few each run, and stop when told to
         try: x = text(f"https://www.wtatennis.com/players/{B['ids'][i]}/{plain(P[i]['n']).replace(' ', '-')}")
         except urllib.error.HTTPError as e:
-            if e.code == 429: print("  WTA: enough for now"); break
+            if e.code == 429 and slow and time.time() + 90 < END: print("  WTA: wait", e.headers.get("Retry-After"), n, flush=True); time.sleep(max(60, min(600, int(e.headers.get("Retry-After") or 0)))); continue
+            if e.code == 429: print("  WTA: enough for now", e.headers.get("Retry-After")); break
             continue
         except OSError: continue
-        time.sleep(2)
+        time.sleep(4 if slow else 2)
         f = lambda k: html.unescape((re.search(rf'info-title">{k}</h2>\s*<span[^>]*>([^<]*)<', x) or [0, ""])[1]).strip(); h = re.search(r"\((\d\.\d+)\s*m\)", f("Height"))
         B["wta"][i] = dict(ht=round(float(h[1]) * 100) if h else None, hand={"r": "R", "l": "L"}.get(f("Plays")[:1].lower()), at=TODAY); n += 1
     print("WTA pages", n, "of", len(B["ids"]))
@@ -96,12 +111,14 @@ def wiki():
 
 
 if old("wim", 20): safe(wimbledon)
+if old("atp", 6): safe(atp)
 safe(wiki); safe(wta); json.dump(B, open(F, "w"), separators=(",", ":"), sort_keys=True)
 HA, was, cmp = {}, {}, {}
 for i, d in P.items():
-    a, b, c = B["wim"].get(i, {}), B["wta"].get(i, {}), B["wiki"].get(i, {}); first = lambda k, *L: next((x[k] for x in L if x.get(k)), None)
+    z = B.get("atp", {}).get(i, {}); a, b, c = B["wim"].get(i, {}), B["wta"].get(i, {}), B["wiki"].get(i, {}); first = lambda k, *L: next((x[k] for x in L if x.get(k)), None)
     for k in ("ht", "wt", "hand", "bh"):
-        o, n = d.get(k), first(k, *((a, c) if i[0] == "a" else (b, c, a)))
+        o, n = d.get(k), first(k, *((z, a, c) if i[0] == "a" else (b, c, a)))
+        if k == "ht" and a.get(k) and a.get(k) == c.get(k) and i[0] == "a": n = a[k]
         if n and o: cmp.setdefault((i[0], k), [0, 0]); cmp[(i[0], k)][0] += 1; cmp[(i[0], k)][1] += o != n
         d[k] = n or (o if k in ("hand", "bh") else None)          # the older height and weight lists are wrong too often (1 in 5 and 1 in 3)
     if i[0] == "w": d["wt"] = None                                  # the WTA gives no weights
