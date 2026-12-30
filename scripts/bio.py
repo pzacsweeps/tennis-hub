@@ -150,6 +150,7 @@ if old("wim", 20): safe(wimbledon)
 if old("atp", 6): safe(atp)
 safe(wiki); safe(wta); safe(espn); safe(abstract); json.dump(B, open(F, "w"), separators=(",", ":"), sort_keys=True)
 HA, was, cmp = {}, {}, {}
+BH = {x[0]: int(x[1]) for x in (l.split("|") for l in open(os.path.join(ROOT, "scripts", "backhand.txt"), encoding="utf-8") if "|" in l)}      # backhands no source has, given by Panos (30 Dec 2026)
 for i, d in P.items():
     z = B.get("atp", {}).get(i, {}); y, u = B.get("espn", {}).get(i, {}), B.get("ta", {}).get(i, {}); a, b, c = B["wim"].get(i, {}), B["wta"].get(i, {}), B["wiki"].get(i, {}); first = lambda k, *L: next((x[k] for x in L if x.get(k)), None)
     for k in ("ht", "wt", "hand", "bh"):
@@ -157,6 +158,7 @@ for i, d in P.items():
         if k == "ht" and a.get(k) and a.get(k) == c.get(k) and i[0] == "a": n = a[k]
         if n and o: cmp.setdefault((i[0], k), [0, 0]); cmp[(i[0], k)][0] += 1; cmp[(i[0], k)][1] += o != n
         d[k] = n or (o if k in ("hand", "bh") else None)          # the older height and weight lists are wrong too often (1 in 5 and 1 in 3)
+    d["bh"] = d["bh"] or BH.get(i)
     if i[0] == "w": d["wt"] = None                                  # the WTA gives no weights
     HA[i] = d["hand"]
 for i, d in P.items():
