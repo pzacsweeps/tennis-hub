@@ -117,3 +117,5 @@ a.pk-col:hover .pk-bar{filter:brightness(1.15)}
 .hubs img{width:auto;height:20px;max-width:26px;object-fit:contain;flex:none}@media (max-width:899px){.hubs img{height:18px}}
 @media (max-width:899px){.hubs a,.hubs a:first-child{padding:0 4px;font-size:13px;gap:4px}.hubs svg{width:14px;height:14px}}
 @media (max-width:380px){.hubs a,.hubs a:first-child{padding:0 3px;font-size:12.5px;gap:3px}}
+/* home: the page with all hubs */
+.hubs a.hubs-home{margin-left:-10px;padding:0 10px}.hubs a.hubs-home+a{margin-left:0}@media (max-width:899px){.hubs a.hubs-home,.hubs a.hubs-home+a{margin:0}.hubs a.hubs-home{padding:0 4px}.hubs a.hubs-home svg{width:16px;height:16px}}@media (max-width:380px){.hubs a{gap:2px!important;padding:0 2px!important;font-size:12px!important}}
