@@ -71,7 +71,7 @@ for D_ in L.values():
         for r in rows.values():
             if r[1] in NAT: r[3] = NAT[r[1]]
 os.makedirs("state", exist_ok=True); json.dump(dict(sorted(NAT.items())), open("state/nations.json", "w"), indent=0)
-print("nations", len(NAT), "changed", sum(1 for i, c in NAT.items() if info[i][2] and info[i][2] != c), "no country in the newest lists", [r[2] for g in FULL for r in L[g][max(L[g])].values() if not r[3]][:40])
+print("nations", len(NAT), "changed", sum(1 for i, c in NAT.items() if i in info and info[i][2] and info[i][2] != c), "no country in the newest lists", [r[2] for g in FULL for r in L[g][max(L[g])].values() if not r[3]][:40])
 for f in glob.glob(OUT + "/*.json"): os.remove(f)
 W = lambda p, x: json.dump(x, open(p, "w"), separators=(",", ":"), ensure_ascii=False)
 ix = {}; rk = {}
