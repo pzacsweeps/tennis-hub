@@ -1,6 +1,7 @@
 name: Tick
 # Started every 15 minutes by cron-job.org. scripts/auto.py decides if an update is due.
 on:
+  schedule: [{cron: "13,28,43,58 * * * *"}]      # reserve, for when cron-job.org stops
   workflow_dispatch:
     inputs:
       force: {description: "Update now", type: boolean, default: false}
