@@ -98,7 +98,7 @@
 98|Lara Salden|BEL|887
 99|Dalayna Hewitt|USA|881
 100|Aneta Laboutkova|CZE|862
-100|Aneta Laboutkova|CZE|862
+100|Aneta Kucmova|CZE|862
 102|Estelle Cascino|FRA|858
 103|Valeriya Strakhova|UKR|853
 104|Clara Tauson|DEN|846
