@@ -1,6 +1,5 @@
-import urllib.request as U,json
-for d in ('sweepthebooks.com','pzacsweeps.com','sweepthebooks.net','sweepthebook.com'):
-    t='com' if d.endswith('com') else 'net'
-    try:
-        r=json.loads(U.urlopen(f'https://rdap.verisign.com/{t}/v1/domain/{d}',timeout=20).read()); print('DOM',d,'TAKEN',[(e['eventAction'],e['eventDate'][:10]) for e in r['events']])
-    except Exception as e: print('DOM',d,getattr(e,'code',e))
+"""By hand: the next matches with prices, as the site would read them."""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from live import get, safe; from books import unibet, bovada
+for f in (unibet, bovada):
+    for r in f(get, safe): print(json.dumps(r))
