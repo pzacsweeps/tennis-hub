@@ -37,6 +37,7 @@ jobs:
           cp scripts/flags.json data/flags.json
           python3 scripts/live.py
           python3 scripts/fixtures.py $T
+          python3 scripts/entries.py $T || true
           python3 scripts/dlive.py || true
           python3 scripts/auto.py --mark "${{ steps.c.outputs.due || 'manual' }}"
           sed -i "s/?v=[0-9]*/?v=$(date +%s)/g" index.html

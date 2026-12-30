@@ -1,0 +1,98 @@
+"""Who is entered where: data/entries.json, read by the player page to find a player's next tournament.
+{"e": [key of the event in next.json…], "p": {player: [[event, how]…]}, "out": {player: [event…]}}; how: "" main draw, "q" qualifying, "?" planned, not confirmed.
+Sources: scripts/entries_2027.txt (entry lists copied by hand: tour|start|town|names; * qualifying, - out, ? planned), the tournaments'
+Wikipedia pages (seeds, wild cards, withdrawals; those starting within three weeks) and the draws of the running tournaments."""
+import datetime as dt, glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from live import Names, R, ROOT, ST, W, get, plain, safe
+TODAY = sys.argv[1]; NX = R("next.json"); PL = R("players.json"); N = Names(PL)
+LET = {"atp": "a", "ch": "a", "wta": "w", "125": "w"}
+key = lambda z: f"{z[1]}|{z[4]}|{z[0]}"
+IN, OUT, miss = {}, {}, []
+
+
+def put(z, name, how):
+    t = LET[z[1]]; i = name if name in N.n else N.find(t, name)
+    if not i: miss.append(name); return
+    k = key(z)
+    if how == "-": OUT.setdefault(i, set()).add(k)
+    elif how != "q" or k not in IN.get(i, {}): IN.setdefault(i, {})[k] = how
+
+
+for l in open(os.path.join(ROOT, "scripts", "entries_2027.txt"), encoding="utf-8"):
+    t, start, town, names = l.rstrip("\n").split("|"); how = {"*": "q"}.get(t[1:], t[1:])
+    z = next((z for z in NX if z[4][:10] == start and plain(town) in plain(z[6]) and (z[1] == "ch" if t[0] == "c" else z[1] == {"a": "atp", "w": "wta"}[t[0]])), None)
+    if not z:
+        if start >= TODAY: print("  no event for", t, start, town)
+        continue
+    for n in names.split(","): put(z, n, how)
+
+# ---------- Wikipedia ----------
+WK = "https://en.wikipedia.org/w/api.php"; LINK = re.compile(r"\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]")
+lim = (dt.date.fromisoformat(TODAY) + dt.timedelta(21)).isoformat(); near = [z for z in NX if z[4] <= lim and z[5] >= TODAY and z[2] != "Team"]
+STOP = set("the by of open tennis cup presented international championships championship tournament atp wta challenger classic bank singles women womens mens".split())
+
+
+def sections(w):
+    """(headings above it, text) for every part of the page"""
+    path, out, at = [], [], 0
+    for m in list(re.finditer(r"^(=+)\s*(.*?)\s*=+\s*$", w, re.M)) + [None]:
+        out.append((" / ".join(x[1] for x in path), w[at:m.start() if m else len(w)]))
+        if m: path = [x for x in path if x[0] < len(m.group(1))] + [(len(m.group(1)), re.sub(r"<.*?>", "", m.group(2)))]; at = m.end()
+    return out
+
+
+def pages():
+    out = {}
+    for y in sorted({z[4][:4] for z in near} | {z[5][:4] for z in near}):
+        for c in ("ATP Tour", "WTA Tour", "ATP Challenger Tour", "WTA 125 tournaments"):
+            for x in (safe(get, WK, action="query", list="categorymembers", cmtitle=f"Category:{y} {c}", cmlimit=300, format="json") or {}).get("query", {}).get("categorymembers", []):
+                if x["title"].startswith(y) and "–" not in x["title"] and not x["title"].endswith("Tour"): out[x["title"]] = y
+    return out
+
+
+def best(title, y):
+    w = set(plain(title).split()) - STOP; r = []
+    for z in near:
+        if z[5][:4] != y: continue
+        q = (set(plain(z[0]).split()) | set(plain(z[6]).split())) - STOP; s = len(w & q)
+        if s and w <= q: r.append(z)
+    return r
+
+
+for title, y in pages().items():
+    Z = best(title, y)
+    if not Z: continue
+    w = ((safe(get, WK, action="parse", page=title, prop="wikitext", format="json", formatversion=2) or {}).get("parse") or {}).get("wikitext") or ""; c = 0
+    for h, txt in sections(w):
+        g = h.lower()
+        if "singles" not in g or not re.search("entrant|seed|withdraw", g): continue
+        ts = "w" if re.search(r"wta|women", g) else "a" if re.search(r"atp|\bmen", g) else None
+        E = [z for z in Z if ts is None or LET[z[1]] == ts]
+        if len({LET[z[1]] for z in E}) != 1: continue
+        z = E[0]; txt = re.sub(r"<ref.*?(?:</ref>|/>)", "", txt, flags=re.S)
+        for line in txt.split("\n"):
+            if "withdr" in g:
+                a, _, b = re.split(r"(→|replaced by)", line, maxsplit=1) if re.search("→|replaced by", line) else (line, "", "")
+                for n in LINK.findall(a): put(z, n, "-")
+                for n in LINK.findall(b): put(z, n, "")
+            else:
+                for n in LINK.findall(line):
+                    if N.find(LET[z[1]], n): put(z, n, ""); c += 1
+    print("  wiki", title, "->", [key(z) for z in Z], c)
+
+# ---------- draws of the running tournaments ----------
+for f in glob.glob(os.path.join(ST, "run", "*.json")):
+    ev = os.path.basename(f)[:-5]; p = os.path.join(ROOT, "data", "e", ev + ".json")
+    z = next((z for z in NX if z[7] and f"{z[7][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}" == ev), None)
+    if not z or not os.path.exists(p) or z[2] == "Team": continue
+    e = json.load(open(p)); m = [e["m"][i] for r, L in e.get("md") or [] for i in L if i is not None]
+    for x in m:
+        for i in x[:2]:
+            if i in N.n: put(z, i, "")
+
+ks = {k: i for i, k in enumerate(key(z) for z in NX)}; use = sorted({ks[k] for d in list(IN.values()) + list(OUT.values()) for k in d}); at = {i: n for n, i in enumerate(use)}
+for i, o in OUT.items():
+    for k in o: IN.get(i, {}).pop(k, None)
+W("entries.json", dict(e=[key(NX[i]) for i in use], p={i: [[at[ks[k]], h] for k, h in sorted(d.items(), key=lambda x: ks[x[0]])] for i, d in IN.items() if d}, out={i: sorted(at[ks[k]] for k in o) for i, o in OUT.items()}))
+print("entries:", len(IN), "players,", len(use), "tournaments; not found:", sorted(set(miss)))
