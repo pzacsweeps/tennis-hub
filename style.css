@@ -448,3 +448,4 @@ main>.tabs button{font:500 16px var(--hl)}main>.tabs .on{background:#212429;box-
 .enl em{font-style:normal;width:38px;text-align:right;opacity:.65;font-variant-numeric:tabular-nums}.enl a,.enl b{font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.enl i{font-style:normal;font-size:12px;opacity:.75}
 .mt.np .tbd{opacity:.5}
 @media(max-width:900px){.enl{columns:2}}@media(max-width:560px){.enl{columns:1}}
+.mt:not(:has(.win)) b{color:var(--txt)}.enb:first-child .eh.day{margin-top:0}
