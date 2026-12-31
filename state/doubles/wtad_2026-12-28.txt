@@ -28,8 +28,8 @@
 28|Shuko Aoyama|JPN|2759
 29|Laura Siegemund|GER|2754
 30|Xinyu Jiang|CHN|2645
-31|Tereza Mihalikova|SVK|2631
 31|Olivia Nicholls|GBR|2631
+31|Tereza Mihalikova|SVK|2631
 33|Maia Lumsden|GBR|2349
 34|Marie Bouzkova|CZE|2348
 35|Magali Kempen|BEL|2340
@@ -97,8 +97,8 @@
 97|Nadiia Kichenok|UKR|902
 98|Lara Salden|BEL|887
 99|Dalayna Hewitt|USA|881
-100|Aneta Laboutkova|CZE|862
 100|Aneta Kucmova|CZE|862
+100|Aneta Laboutkova|CZE|862
 102|Estelle Cascino|FRA|858
 103|Valeriya Strakhova|UKR|853
 104|Clara Tauson|DEN|846
@@ -454,8 +454,8 @@
 454|Maria Urrutia|ARG|153
 455|Camilla Rosatello|ITA|151
 456|Matilde Mariani|ITA|151
-457|Xiyu Wang|CHN|150
 457|Daria Kasatkina|AUS|150
+457|Xiyu Wang|CHN|150
 459|Haruna Arakawa|JPN|150
 460|Jennifer Ruggeri|ITA|149
 461|Rada Zolotareva|RUS|149
@@ -509,9 +509,9 @@
 509|Eva Bennemann|GER|131
 510|Anastasiya Zaparyniuk|UKR|131
 511|Kate Sharabura|USA|131
-512|Olga Danilovic|SRB|130
-512|Anastasia Pavlyuchenkova|RUS|130
 512|Arina Rodionova|AUS|130
+512|Anastasia Pavlyuchenkova|RUS|130
+512|Olga Danilovic|SRB|130
 515|Anna Kalinskaya|RUS|130
 516|Ekaterina Kazionova|RUS|130
 517|Ekaterina Maklakova|RUS|130
@@ -572,9 +572,9 @@
 572|Daria Gorska|POL|109
 573|Brooke Black|GBR|109
 574|Ksenia Smirnova|RUS|109
-575|Joanna Garland|TPE|108
-575|Aryna Sabalenka|BLR|108
 575|Paula Badosa|ESP|108
+575|Aryna Sabalenka|BLR|108
+575|Joanna Garland|TPE|108
 578|Darya Khamutsianskaya|BLR|108
 579|Dora Miskovic|CRO|108
 580|Kamilla Bartone|BLR|108
