@@ -28,8 +28,8 @@
 28|Shuko Aoyama|JPN|2759
 29|Laura Siegemund|GER|2754
 30|Xinyu Jiang|CHN|2645
-31|Tereza Mihalikova|SVK|2631
 31|Olivia Nicholls|GBR|2631
+31|Tereza Mihalikova|SVK|2631
 33|Maia Lumsden|GBR|2349
 34|Marie Bouzkova|CZE|2348
 35|Magali Kempen|BEL|2340
@@ -97,8 +97,8 @@
 97|Nadiia Kichenok|UKR|902
 98|Lara Salden|BEL|887
 99|Dalayna Hewitt|USA|881
-100|Aneta Laboutkova|CZE|862
 100|Aneta Kucmova|CZE|862
+100|Aneta Laboutkova|CZE|862
 102|Estelle Cascino|FRA|858
 103|Valeriya Strakhova|UKR|853
 104|Clara Tauson|DEN|846
