@@ -21,6 +21,7 @@ def due(now, cal, done, first):
 if __name__ == "__main__":
     now = dt.datetime.fromisoformat(os.environ["NOW"]) if os.environ.get("NOW") else dt.datetime.now(dt.timezone.utc); done = J("state/done.json", [])
     if len(sys.argv) > 2:                                        # --mark <what>
+        if sys.argv[2].startswith("news"): sys.exit()
         os.makedirs(os.path.join(ROOT, "state"), exist_ok=True); json.dump((done + [sys.argv[2]])[-80:], open(os.path.join(ROOT, "state/done.json"), "w")); sys.exit()
     d = due(now, J("state/calendar.json", []), done, J("state/first.json", {}).get("first", {})); print("due:", d)
     if os.environ.get("GITHUB_OUTPUT"): open(os.environ["GITHUB_OUTPUT"], "a").write(f"due={d or ''}\n")

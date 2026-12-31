@@ -8,13 +8,14 @@ from live import Names, R, ROOT, ST, W, get, plain, safe
 TODAY = sys.argv[1]; NX = R("next.json"); PL = R("players.json"); N = Names(PL)
 LET = {"atp": "a", "ch": "a", "wta": "w", "125": "w"}
 key = lambda z: f"{z[1]}|{z[4]}|{z[0]}"
-IN, OUT, miss = {}, {}, []
+IN, OUT, TAG, miss = {}, {}, {}, []
 
 
-def put(z, name, how):
+def put(z, name, how, tag=""):
     t = LET[z[1]]; i = name if name in N.n else N.find(t, name)
     if not i: miss.append(name); return
     k = key(z)
+    if tag: TAG[(i, k)] = tag
     if how == "-": OUT.setdefault(i, set()).add(k)
     elif how != "q" or k not in IN.get(i, {}): IN.setdefault(i, {})[k] = how
 
@@ -70,15 +71,16 @@ for title, y in pages().items():
         ts = "w" if re.search(r"wta|women", g) else "a" if re.search(r"atp|\bmen", g) else None
         E = [z for z in Z if ts is None or LET[z[1]] == ts]
         if len({LET[z[1]] for z in E}) != 1: continue
-        z = E[0]; txt = re.sub(r"<ref.*?(?:</ref>|/>)", "", txt, flags=re.S)
+        z = E[0]; tag = ""; txt = re.sub(r"<ref.*?(?:</ref>|/>)", "", txt, flags=re.S)
         for line in txt.split("\n"):
             if "withdr" in g:
                 a, _, b = re.split(r"(→|replaced by)", line, maxsplit=1) if re.search("→|replaced by", line) else (line, "", "")
                 for n in LINK.findall(a): put(z, n, "-")
                 for n in LINK.findall(b): put(z, n, "")
             else:
+                if re.search("received|entered|entry", line): tag = next((v for p, v in (("wild ?card", "WC"), ("protected|special ranking", "PR"), ("special exempt", "SE"), ("lucky loser", "LL"), ("alternate", "Alt"), ("qualif", "Q"), ("next gen|junior", "NG")) if re.search(p, line, re.I)), "")
                 for n in LINK.findall(line):
-                    if N.find(LET[z[1]], n): put(z, n, ""); c += 1
+                    if N.find(LET[z[1]], n): put(z, n, "", tag); c += 1
     print("  wiki", title, "->", [key(z) for z in Z], c)
 
 # ---------- draws of the running tournaments ----------
@@ -95,7 +97,7 @@ for f in glob.glob(os.path.join(ST, "run", "*.json")):
 ks = {k: i for i, k in enumerate(key(z) for z in NX)}; use = sorted({ks[k] for d in list(IN.values()) + list(OUT.values()) for k in d}); at = {i: n for n, i in enumerate(use)}
 for i, o in OUT.items():
     for k in o: IN.get(i, {}).pop(k, None)
-W("entries.json", dict(e=[key(NX[i]) for i in use], p={i: [[at[ks[k]], h] for k, h in sorted(d.items(), key=lambda x: ks[x[0]])] for i, d in IN.items() if d}, out={i: sorted(at[ks[k]] for k in o) for i, o in OUT.items()}))
+W("entries.json", dict(e=[key(NX[i]) for i in use], p={i: [[at[ks[k]], h] + ([TAG[(i, k)]] if (i, k) in TAG else []) for k, h in sorted(d.items(), key=lambda x: ks[x[0]])] for i, d in IN.items() if d}, out={i: sorted(at[ks[k]] for k in o) for i, o in OUT.items()}))
 print("entries:", len(IN), "players,", len(use), "tournaments; not found:", sorted(set(miss)))
 
 # matches only a bookmaker has carry no tournament: the one both players are entered in; without one the match is left out

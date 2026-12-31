@@ -62,6 +62,12 @@ for t in cal:
 sure = {(x[1], x[7]) for x in out if x[7] and not x[8]}; out = [x for x in out if not (x[8] and (x[1], x[7]) in sure)]      # expected entry of an event that is confirmed elsewhere
 out.sort(key=lambda x: x[4]); json.dump(out, open("data/next.json", "w"), separators=(",", ":"), ensure_ascii=False); print(len(out), sum(1 for x in out if x[7]))
 import os
+# a tournament without an edition of last season gets a page of its own
+for x in out:
+    if x[7] or x[2] == "Team": continue
+    g = "w" if x[1] in ("wta", "125") else "a"; i = f"{g}{int(x[5][:4]) - 1}-n{nk(x[0] + x[4][5:7]).replace(' ', '')[:24]}{x[4][5:7]}"; m = re.search(r"\d+", x[2])
+    json.dump(dict(id=i, t=g, n=x[0], y=int(x[5][:4]) - 1, ser=g + i.split("-", 1)[1], city=(x[6] or "").split(",")[0], cc=None, c2=x[14] if len(x) > 14 else None, alt=None, tz=None, s=x[3], lv="CH" if x[1] == "ch" else "125" if x[1] == "125" else m[0] if m else "250", a=x[4], b=x[5], dr=32, pm=0, cur="", sp=None, spl=None, pl={}, m=[], md=[], qd=[], rr=[], past=[], hist=[]), open(f"data/e/{i}.json", "w"), separators=(",", ":"), ensure_ascii=False); x[7] = i
+json.dump(out, open("data/next.json", "w"), separators=(",", ":"), ensure_ascii=False)
 tz = {}
 for x in out:
     if x[7]:

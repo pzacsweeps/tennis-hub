@@ -120,6 +120,34 @@ def wiki(ev, N):
     return None
 
 
+def fullname(t, s, N, also):
+    """the draw sheets cut long names: "Al… Davidovich Fokina" -> Alejandro Davidovich Fokina"""
+    if "…" not in s[0] and "..." not in s[0]: return s
+    a, _, b = s[0].replace("...", "…").partition("…"); a, b = plain(a), plain(b); fit = lambda n: plain(n).startswith(a) and plain(n).endswith(" " + b)
+    c = [n for n in also if fit(n)] or [p[1] for p in sorted((p for p in N.n.values() if p[0][0] == t and fit(p[1]) and (not s[1] or not p[2] or p[2] == s[1])), key=lambda p: p[3] or 9999)]
+    return ((c[0] if c else " ".join(x for x in (s[0].split("…")[0].split(" ")[0], s[0].split("…")[1].strip()) if x)),) + tuple(s[1:])
+
+
+def sheets(e, w, N):
+    """the tours' draw sheets (state/pdf, watch.py) and the Wikipedia draw as one: a match has the result of the one that knows it"""
+    f = os.path.join(ST, "pdf", e["id"] + ".json"); P = json.load(open(f)) if os.path.exists(f) else {}; out = []; also = {x[0] for d in (w or ())[:2] for L in d.values() for m in L for x in m if x}
+    for k, wk in (("m", w[0] if w else {}), ("q", w[1] if w else {})):
+        r = (P.get(k) or {}).get("r")
+        if not r: out.append(wk); continue
+        r = {q: [tuple(fullname(e["t"], tuple(x), N, also) if isinstance(x, list) else x for x in m) for m in L] for q, L in r.items()}
+        for q, L in r.items():
+            o = wk.get(q) or []
+            if len(o) != len(L): continue
+            for i, (x, y) in enumerate(L):
+                full = isinstance(x, tuple) and isinstance(y, tuple); u, v = o[i]
+                if u and v and (not full or not (x[3] or y[3])) and all(not isinstance(p, tuple) or {N.find(e["t"], p[0]) or plain(p[0])} & {N.find(e["t"], z[0]) or plain(z[0]) for z in (u, v)} for p in (x, y)): L[i] = (u, v)
+        out.append(r)
+    return (*out, (w[2] if w else "") + (" + sheets" if P else "")) if any(out) else None
+
+
+bare = lambda d: {r: [tuple(None if isinstance(x, str) else x for x in m) for m in L] for r, L in d.items()}
+
+
 def score(x, y):
     """two sides of a bracket match -> (0 or 1 = who won, None = not played; sets from the winner's side; retired)"""
     won = 0 if x[3] and not y[3] else 1 if y[3] and not x[3] else None
@@ -139,21 +167,24 @@ def overlay(e, md, qd, N):
         return i
 
     def conv(dr):
-        out = []
+        out = []; part = {}
         for r, L in dr.items():
             row = []
             for x, y in L:
-                if not x or not y: row.append(None); continue
+                if not x or not y or isinstance(x, str) or isinstance(y, str):
+                    z = [pid(q) if q and not isinstance(q, str) else None for q in (x, y)]      # one side is known: he, and Bye or Qualifier
+                    if any(z): part.setdefault(r, {})[len(row)] = [z[0] or 0, z[1] or 0, next((q for q in (x, y) if isinstance(q, str)), "")]
+                    row.append(None); continue
                 a, b = pid(x), pid(y); k = frozenset((a, b)); won, S, ret = score(x, y)
                 if k not in at:
                     sc = "" if won is None else (" ".join(f"{p}-{q}" + (f"({z})" if z is not None else "") for p, q, z in S) or "W/O") + (" ret." if ret else "")
                     e["m"].append([b, a, r, sc, None, None, None, None] if won == 1 else [a, b, r, sc, None, None, None, None]); at[k] = len(e["m"]) - 1
                 row.append(at[k])
             out.append([r, row])
-        while out and all(i is None for i in out[-1][1]): out.pop()
-        return out
-    if md: e["md"] = conv(md); e["dr"] = 2 * len(next(iter(md.values())))
-    if qd: e["qd"] = conv(qd)
+        while out and all(i is None for i in out[-1][1]) and out[-1][0] not in part: out.pop()
+        return out, part
+    if md: e["md"], e["mp"] = conv(md); e["dr"] = 2 * len(next(iter(md.values())))
+    if qd: e["qd"], e["qp"] = conv(qd)
     return e
 
 
@@ -339,8 +370,8 @@ def main():
     for f in os.listdir(rd_):
         if json.load(open(os.path.join(rd_, f)))["b"] < (now.date() - dt.timedelta(40)).isoformat(): os.remove(os.path.join(rd_, f))
     for e in act:
-        w = None if e["lv"] == "Team" else safe(wiki, e, N); f = os.path.join(rd_, e["id"] + ".json"); old = json.load(open(f)) if os.path.exists(f) else {}
-        json.dump({**{k: e.get(k) for k in ("n", "t", "y", "lv", "s", "a", "b", "city", "dr")}, "draw": w[:2] if w else old.get("draw")}, open(f, "w"), separators=(",", ":"), ensure_ascii=False)
+        w = None if e["lv"] == "Team" else safe(wiki, e, N); w = None if e["lv"] == "Team" else safe(sheets, e, w, N) or w; f = os.path.join(rd_, e["id"] + ".json"); old = json.load(open(f)) if os.path.exists(f) else {}
+        json.dump({**{k: e.get(k) for k in ("n", "t", "y", "lv", "s", "a", "b", "city", "dr")}, "draw": [bare(x) for x in w[:2]] if w else old.get("draw")}, open(f, "w"), separators=(",", ":"), ensure_ascii=False)
         if e["lv"] == "Team": continue
         if w: overlay(e, w[0], w[1], N); print("  draw", e["id"], w[2], {r: len(x) for r, x in w[0].items()})
         W(f"e/{e['id']}.json", e)
@@ -356,7 +387,7 @@ def main():
         if w and any(m and m[0] and m[0][3] or m and m[1] and m[1][3] for m in w[0].get("F", [])): json.dump(w, open(f, "w"), separators=(",", ":"), ensure_ascii=False)
     W("events.json", sorted(ev, key=lambda e: (e[6], e[0])))
     days = [now.date() + dt.timedelta(i) for i in (0, 1)]; boards = [b for d in days for b in (safe(espn, d) or [])]
-    sched = schedule(boards, {d.isoformat() for d in days}, N); key = os.environ.get("ODDS_API_KEY") if now.hour in (1, 2, 10, 11, 19, 20) else None; prices = prices_of(key, N)
+    sched = schedule(boards, {d.isoformat() for d in days}, N); key = os.environ.get("ODDS_API_KEY") if now.hour in (1, 2, 10, 11, 19, 20) and re.search(r"T\d\d$", os.environ.get("DUE", "")) else None; prices = prices_of(key, N)
     os.makedirs(ST, exist_ok=True); sp = os.path.join(ST, "odds.json"); state = json.load(open(sp)) if os.path.exists(sp) else {}
     rows = merge(sched, prices, state, N, now, act); json.dump(state, open(sp, "w"), separators=(",", ":"), sort_keys=True, ensure_ascii=False)
     first = {}
