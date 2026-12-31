@@ -43,6 +43,7 @@ class Names:
         c = s.last.get((t, w[0][:1], " ".join(w[1:]))) or []
         if len(c) == 1: return c[0]
         c = [i for (g, k), i in s.full.items() if g == t and len(w) > 1 and set(w) <= set(k.split())]      # "Daniel Mérida" for "Daniel Merida Aguilar"
+        if len(c) != 1: c = [i for (g, k), i in s.full.items() if g == t and len(k.split()) > 1 and len(w) > 2 and set(k.split()) < set(w)]
         return c[0] if len(c) == 1 else None
 
 
@@ -114,8 +115,8 @@ def wiki(ev, N):
             if t.startswith(y) and re.search(rf"– ({g}'s singles|Singles)$", t, re.I) and set(plain(q).split()) & (set(plain(t).split()) - {"open", "international", "singles", "mens", "womens", "tennis"}): seen.append(t)
     for t in dict.fromkeys(seen):
         md, qd = draws(get("https://en.wikipedia.org/w/api.php", action="parse", page=t, prop="wikitext", format="json", formatversion=2)["parse"]["wikitext"])
-        who = {x[0] for r in md.values() for m in r for x in (m or []) if x}
-        if md and sum(N.find(ev["t"], n) is not None for n in who) >= 0.4 * len(who): return md, qd, t      # not the men's event of the same town
+        who = {x[0] for d in (md, qd) for r in d.values() for m in r for x in (m or []) if x}
+        if who and (md or qd) and sum(N.find(ev["t"], n) is not None for n in who) >= 0.4 * len(who): return md, qd, t      # not the men's event of the same town
     return None
 
 
@@ -167,11 +168,12 @@ def schedule(boards, days, N):
             for g in e.get("groupings", []):
                 k = {"Men's Singles": "a", "Women's Singles": "w"}.get(g["grouping"]["displayName"])
                 if not k: continue
+                rn = collections.Counter(c["round"]["displayName"] for c in g["competitions"]); rd = lambda r: {"Final": "F", "Semifinal": "SF", "Quarterfinal": "QF", "Qualifying 1st Round": "Q1", "Qualifying 2nd Round": "Q2", "Qualifying Final": "Q3" if rn["Qualifying 2nd Round"] else "Q2", "Round Robin": "RR"}.get(r) or ({8: "R16", 16: "R32", 32: "R64", 64: "R128"}.get(rn[r], r) if r.startswith("Round ") else r)
                 for c in g["competitions"]:
                     P = [x["athlete"]["displayName"] for x in c["competitors"]]
                     if c["date"][:10] not in days or len(P) != 2 or "TBD" in P or c["status"]["type"].get("completed"): continue
                     a, b = (N.find(k, x) for x in P)
-                    out[(k, frozenset(P))] = dict(t=k, utc=c["date"][:16] + "Z", day=c["date"][:10], tv=c.get("timeValid", True), r=c["round"]["displayName"], an=P[0], bn=P[1], a=a, b=b, evn=e["name"], city=(e.get("venue") or {}).get("displayName", ""))
+                    out[(k, frozenset(P))] = dict(t=k, utc=c["date"][:16] + "Z", day=c["date"][:10], tv=c.get("timeValid", True), r=rd(c["round"]["displayName"]), an=P[0], bn=P[1], a=a, b=b, evn=e["name"], city=(e.get("venue") or {}).get("displayName", ""))
     return list(out.values())
 
 
@@ -316,10 +318,10 @@ def meetings(a, b):
 
 
 def running(now):
-    """events of the calendar on now or starting within two days: page made from last season's edition when the results files do not have it yet"""
-    ev = {e[0]: e for e in R("events.json")}; out = []; lo, hi = now.date().isoformat(), (now.date() + dt.timedelta(2)).isoformat()
+    """events of the calendar on now, in qualifying or about to start (main draw within four days, eight for a Grand Slam; qualifying is played before it): page made from last season's edition when the results files do not have it yet"""
+    ev = {e[0]: e for e in R("events.json")}; out = []; lo, hi = now.date().isoformat(), (now.date() + dt.timedelta(4)).isoformat(); hs = (now.date() + dt.timedelta(8)).isoformat()
     for n in R("next.json"):
-        if not (n[4] <= hi and n[5] >= lo) or not n[7]: continue
+        if not (n[4] <= (hs if n[2] == "Grand Slam" else hi) and n[5] >= lo) or not n[7]: continue
         old = R(f"e/{n[7]}.json"); y = int(n[5][:4]); k = f"{n[7][0]}{y}-{n[7].split('-', 1)[1]}"
         if k in ev: e = R(f"e/{k}.json")
         else: e = {**old, "id": k, "y": y, "n": n[0], "a": n[4], "b": n[5], "pl": {}, "m": [], "md": [], "qd": [], "rr": [], "sp": None, "spl": None, "pm": 0, "s": n[3]}

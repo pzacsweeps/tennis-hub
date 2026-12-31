@@ -87,9 +87,10 @@ for f in glob.glob(os.path.join(ST, "run", "*.json")):
     z = next((z for z in NX if z[7] and f"{z[7][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}" == ev), None)
     if not z or not os.path.exists(p) or z[2] == "Team": continue
     e = json.load(open(p)); m = [e["m"][i] for r, L in e.get("md") or [] for i in L if i is not None]
-    for x in m:
-        for i in x[:2]:
-            if i in N.n: put(z, i, "")
+    for how, L in (("", m), ("q", [e["m"][i] for r, L in e.get("qd") or [] for i in L if i is not None])):
+        for x in L:
+            for i in x[:2]:
+                if i in N.n: put(z, i, how)
 
 ks = {k: i for i, k in enumerate(key(z) for z in NX)}; use = sorted({ks[k] for d in list(IN.values()) + list(OUT.values()) for k in d}); at = {i: n for n, i in enumerate(use)}
 for i, o in OUT.items():
@@ -102,6 +103,9 @@ f = os.path.join(ROOT, "data", "live.json"); live = json.load(open(f)); keep = [
 for m in live["matches"]:
     if not m.get("ev"):
         both = [z for z in NX if key(z) in IN.get(m["a"], {}) and key(z) in IN.get(m["b"], {}) and (dt.date.fromisoformat(z[4]) - dt.timedelta(6)).isoformat() <= m["day"] <= z[5]]
+        w = set(plain(m.get("evn") or "").split()) - STOP      # the schedule has it, under a name of its own
+        both = both or [z for z in NX if w and LET[z[1]] == m["a"][0] and z[7] and (dt.date.fromisoformat(z[4]) - dt.timedelta(8)).isoformat() <= m["day"] <= z[5] and w & ((set(plain(z[0]).split()) | set(plain(z[6]).split())) - STOP)]
+        if not both and m.get("evn"): keep.append(m); continue
         if not both or not both[0][7]: print("  left out, no tournament:", m["an"], m["bn"], m["day"]); continue
         z = both[0]; l = z[2]
         m.update(ev=f"{z[7][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}", evn=z[0], s=z[3], lv="GS" if l == "Grand Slam" else "Team" if l == "Team" else "CH" if z[1] == "ch" else re.sub(r"^(ATP|WTA) ", "", l), tour=z[1])
