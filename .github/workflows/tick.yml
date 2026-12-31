@@ -13,6 +13,7 @@ jobs:
     environment: {name: github-pages}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}                          # the newest state, also after waiting for another run
       - id: c
         run: python3 scripts/auto.py
       - id: w                                      # new draws, names or matches: update at once

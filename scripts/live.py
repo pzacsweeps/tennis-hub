@@ -183,6 +183,9 @@ def overlay(e, md, qd, N):
             out.append([r, row])
         while out and all(i is None for i in out[-1][1]) and out[-1][0] not in part: out.pop()
         return out, part
+    # a page somebody has started with a few seeds is not a draw yet
+    known = lambda d: len({x[0] for L in d.values() for m in L for x in m if x and not isinstance(x, str)}) >= len(next(iter(d.values()))) / 2
+    md = md if md and known(md) else {}; qd = qd if qd and known(qd) else {}
     if md: e["md"], e["mp"] = conv(md); e["dr"] = 2 * len(next(iter(md.values())))
     if qd: e["qd"], e["qp"] = conv(qd)
     return e
