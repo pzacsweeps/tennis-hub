@@ -449,3 +449,8 @@ main>.tabs button{font:500 16px var(--hl)}main>.tabs .on{background:#212429;box-
 .mt.np .tbd{opacity:.5}
 @media(max-width:900px){.enl{columns:2}}@media(max-width:560px){.enl{columns:1}}
 .mt:not(:has(.win)) b{color:var(--txt)}.enb:first-child .eh.day{margin-top:0}
+/* line under the name of a tournament: surface, level and dates in one size on one line */
+.hero .tsub{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;line-height:1.45}
+.hero .tsub .st{display:inline-flex;align-items:center;font:inherit;color:inherit;letter-spacing:inherit;margin:0;padding:0}
+.hero .tsub .st i{align-self:center}
+.hero .tsub .st{gap:0;white-space:pre}.hero .tsub .st i{margin-right:7px}.hero .tsub .st::after{content:" ·"}
