@@ -96,3 +96,14 @@ for i, o in OUT.items():
     for k in o: IN.get(i, {}).pop(k, None)
 W("entries.json", dict(e=[key(NX[i]) for i in use], p={i: [[at[ks[k]], h] for k, h in sorted(d.items(), key=lambda x: ks[x[0]])] for i, d in IN.items() if d}, out={i: sorted(at[ks[k]] for k in o) for i, o in OUT.items()}))
 print("entries:", len(IN), "players,", len(use), "tournaments; not found:", sorted(set(miss)))
+
+# matches only a bookmaker has carry no tournament: the one both players are entered in; without one the match is left out
+f = os.path.join(ROOT, "data", "live.json"); live = json.load(open(f)); keep = []
+for m in live["matches"]:
+    if not m.get("ev"):
+        both = [z for z in NX if key(z) in IN.get(m["a"], {}) and key(z) in IN.get(m["b"], {}) and (dt.date.fromisoformat(z[4]) - dt.timedelta(6)).isoformat() <= m["day"] <= z[5]]
+        if not both or not both[0][7]: print("  left out, no tournament:", m["an"], m["bn"], m["day"]); continue
+        z = both[0]; l = z[2]
+        m.update(ev=f"{z[7][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}", evn=z[0], s=z[3], lv="GS" if l == "Grand Slam" else "Team" if l == "Team" else "CH" if z[1] == "ch" else re.sub(r"^(ATP|WTA) ", "", l), tour=z[1])
+    keep.append(m)
+live["matches"] = keep; json.dump(live, open(f, "w"), separators=(",", ":"), ensure_ascii=False)

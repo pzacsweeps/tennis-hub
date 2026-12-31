@@ -15,7 +15,12 @@ for i, x in enumerate(open("scripts/fixtures_2027.txt", encoding="utf-8").read()
     u, an, bn, note, t = x.split("|"); a, b = N.find(t, an), N.find(t, bn)
     if not a: miss.append(an)
     if not b: miss.append(bn)
-    if u[:10] < today or frozenset((a, b)) in have or not a or not b: continue
+    if u[:10] < today or not a or not b: continue
+    old = next((m for m in live["matches"] if {m["a"], m["b"]} == {a, b} and abs((dt.date.fromisoformat(m["day"]) - dt.date.fromisoformat(u[:10])).days) <= 1), None)
+    if old:                                     # already there: from a bookmaker (no tournament, no round, a rough time) or from the schedule
+        if not old.get("ev"): old.update(day=u[:10], utc=u.replace("+", "Z"), after=u.endswith("+"))
+        old.update(r=old.get("r") or "RR", note=note, ev=t + "2027-9900", evn="United Cup", lv="Team", s="H", tour="atp" if t == "a" else "wta"); continue
+    if frozenset((a, b)) in have: continue
     live["matches"].append(dict(a=a, b=b, an=by[a][1], bn=by[b][1], ac=by[a][2], bc=by[b][2], day=u[:10], utc=u.replace("+", "Z"), after=u.endswith("+"), r="RR", note=note, ev=t + "2027-9900", evn="United Cup", lv="Team", s="H", tour="atp" if t == "a" else "wta", h2h=h2h(a, b), o=i))
 # prices already seen for these matches (state/odds.json, written by live.py)
 S = json.load(open("state/odds.json")) if os.path.exists("state/odds.json") else {}
