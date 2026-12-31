@@ -167,6 +167,7 @@ use = {i for i in ACT if len(PM[i]) >= 5}
 SC = lambda sc: "W/O" if not sc else " ".join(f"{a}-{b}" + (f"({t})" if t is not None else "") for a, b, t in sc)
 for e in E.values(): e["n"] = re.sub(r"\s+(presented|présenté|powered)\s.*|\s+20\d\d$|^20\d\d\s+", "", e["n"], flags=re.I)
 for e in E.values(): e["n"] = re.sub(r"\bDe\b", "de", e["n"].title()) if e["n"].isupper() and len(e["n"]) > 9 else e["n"]
+for e in E.values(): e["n"] = re.sub(r"\bUs\b", "US", e["n"])
 evs = {k: e for k, e in E.items() if e["y"] >= EVENTS_FROM and not e["n"].startswith("BJK Cup")}
 # the later WTA feed leaves walkovers out: add one where a round has exactly one player who moved on without a match and one who vanished
 KO = ["R128", "R64", "R32", "R16", "QF", "SF", "F"]; added = 0
