@@ -76,4 +76,5 @@ for x in out:
 os.makedirs("state", exist_ok=True)
 cal = [[f"{x[7][0]}{x[5][:4]}-{x[7].split('-', 1)[1]}" if x[7] else x[0], x[4], x[5], tz.get(x[7])] for x in out]
 cal += [[e[0], e[6], e[7], None] for e in ev if e[7] >= today and e[0] not in {c[0] for c in cal}]
+lim2 = (dt.date.fromisoformat(today) + dt.timedelta(24)).isoformat(); json.dump([[x[5][:4], x[0] + " " + (x[6] or "")] for x in out if x[4] <= lim2], open("state/names.json", "w"), ensure_ascii=False)      # watch.py: which Wikipedia pages count
 json.dump(cal, open("state/calendar.json", "w"), separators=(",", ":"), ensure_ascii=False)

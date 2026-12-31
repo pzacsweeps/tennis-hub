@@ -3,7 +3,7 @@ If so an update starts at once (GITHUB_OUTPUT due). state/pdf/<event>.json keeps
 The ATP's server allows few requests: four a run, ten seconds apart, and none after it says no."""
 import datetime as dt, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from live import ST, UA, get, safe, espn
+from live import ST, UA, get, plain, safe, espn
 import pdfdraw
 now = dt.datetime.now(dt.timezone.utc); today = now.date(); J = lambda f, d: json.load(open(f)) if os.path.exists(f) else d
 WF = os.path.join(ST, "watch.json"); PD = os.path.join(ST, "pdf"); old = J(WF, {}); new = {"sheets": dict(old.get("sheets", {})), "wiki": dict(old.get("wiki", {})), "espn": []}; first = []; more = []; write = {}
@@ -49,12 +49,14 @@ for L, gap in ((W[:16], 1.5), (A, 10)):
         if not sheet(*x): break
 
 # ---------- Wikipedia: tournament and draw pages changed since the last look; only new names count ----------
-for y in sorted({today.year, (today + dt.timedelta(21)).year}):
+GEN = set("the by of open tennis cup presented international championships championship tournament atp wta challenger classic singles women womens mens s men".split()); wds = lambda x: set(plain(x).split()) - GEN; NM = J(os.path.join(ST, "names.json"), [])
+near = lambda t: any(t[:4] == y and wds(t[4:]) and wds(t[4:]) <= wds(n) for y, n in NM)
+for y in sorted({int(x[0]) for x in NM}):
     for tpl in ("Infobox tennis tournament year", "Infobox tennis tournament event"):
         r = safe(get, "https://en.wikipedia.org/w/api.php", action="query", list="search", srlimit=40, srsort="last_edit_desc", srprop="timestamp", srsearch=f'intitle:"{y}" hastemplate:"{tpl}"', format="json") or {}
         for i, x in enumerate(r.get("query", {}).get("search", [])):
             t, ts = x["title"], x["timestamp"]; o = new["wiki"].get(t)
-            if not t.startswith(str(y)) or "oubles" in t or o and o[0] == ts or (now - dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))).days > 2 or i > 7: continue
+            if not t.startswith(str(y)) or not near(t) or "oubles" in t or o and o[0] == ts or (now - dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))).days > 2 : continue
             w = ((safe(get, "https://en.wikipedia.org/w/api.php", action="parse", page=t, prop="wikitext", format="json", formatversion=2) or {}).get("parse") or {}).get("wikitext")
             if not w: continue
             n = h(sorted(set(re.findall(r"\[\[([^\]|#]+)", re.sub(r"<ref.*?(?:</ref>|/>)|<!--.*?-->", "", w, flags=re.S)))))
