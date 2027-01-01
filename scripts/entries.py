@@ -98,7 +98,9 @@ for z in NX:
             if (N.n[i][3] or 9999) <= cut: OUT.setdefault(i, set()).add(k)      # in by ranking, so withdrawn
     for q, how in (("Q", "q"), ("M", "")):
         for n in L[q]: put(z, n, how)
-        for i in ids[q]: IN[i][k] = how; OUT.get(i, set()).discard(k)
+        for i in ids[q]:
+            if how == "q" and TAG.get((i, k)) == "WC": IN[i][k] = ""; continue      # also on the qualifying list, but has a wild card
+            IN[i][k] = how; OUT.get(i, set()).discard(k)
     print("  WTA list", k, len(L["M"]), len(L["Q"]))
 
 # ---------- draws of the running tournaments ----------
