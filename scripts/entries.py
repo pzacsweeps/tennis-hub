@@ -8,7 +8,7 @@ from live import Names, R, ROOT, ST, W, get, plain, safe
 TODAY = sys.argv[1]; NX = R("next.json"); PL = R("players.json"); N = Names(PL)
 LET = {"atp": "a", "ch": "a", "wta": "w", "125": "w"}
 key = lambda z: f"{z[1]}|{z[4]}|{z[0]}"
-IN, OUT, TAG, miss = {}, {}, {}, []
+IN, OUT, TAG, miss = {}, {}, {}, []; HAND = {"": set(), "q": set()}
 
 
 def put(z, name, how, tag=""):
@@ -26,6 +26,7 @@ for l in open(os.path.join(ROOT, "scripts", "entries_2027.txt"), encoding="utf-8
     if not z:
         if start >= TODAY: print("  no event for", t, start, town)
         continue
+    if how in HAND and not tag: HAND[how].add(key(z))
     for n in names.split(","): put(z, n, how, tag)
 
 # ---------- Wikipedia ----------
@@ -83,25 +84,49 @@ for title, y in pages().items():
                     if N.find(LET[z[1]], n): put(z, n, "", tag); c += 1
     print("  wiki", title, "->", [key(z) for z in Z], c)
 
-# ---------- the WTA's own lists (watch.py): newer than the copied ones; who is no longer on them is out, wild cards stay ----------
-for z in NX:
-    f = os.path.join(ST, "acc", f"{z[7][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}.json") if z[7] else ""
-    if LET[z[1]] != "w" or not os.path.exists(f): continue
-    L = json.load(open(f)); k = key(z); ids = {q: {i for i in (N.find("w", n) for n in L[q]) if i} for q in "MQ"}; r = sorted(N.n[i][3] or 9999 for i in ids["M"]); cut = r[len(r) * 17 // 20] if r else 0
+# ---------- published lists: who is no longer on one is out, wild cards stay ----------
+def apply(z, M, Q, outs=(), live=False, what=""):
+    """M, Q: [[name, tag]]; live: the tour's own list, it beats what Wikipedia says about withdrawals"""
+    t, k = LET[z[1]], key(z); ids = {q: {i for i in (N.find(t, n) for n, _ in L) if i} for q, L in (("M", M), ("Q", Q))}; r = sorted(N.n[i][3] or 9999 for i in ids["M"]); cut = r[len(r) * 17 // 20] if r else 0
+    gone = {i for i, o in OUT.items() if k in o} if not live else set()
+    for n in outs:
+        i = N.find(t, n)
+        if i and i not in ids["M"] | ids["Q"]: IN.get(i, {}).pop(k, None); OUT.setdefault(i, set()).add(k)
     for i in [i for i, d in IN.items() if k in d]:
-        if i in ids["M"] | ids["Q"]: continue
+        if i in ids["M"] | ids["Q"] or IN[i][k] == "?": continue
         if IN[i][k] == "q":
-            if L["Q"]: del IN[i][k]
-        elif (i, k) in TAG: continue
+            if Q: del IN[i][k]
+        elif (i, k) in TAG or not M: continue
         else:
             del IN[i][k]; print("   no longer on the list:", k, N.n[i][1], N.n[i][3])
             if (N.n[i][3] or 9999) <= cut: OUT.setdefault(i, set()).add(k)      # in by ranking, so withdrawn
-    for q, how in (("Q", "q"), ("M", "")):
-        for n in L[q]: put(z, n, how)
+    for L, q, how in ((Q, "Q", "q"), (M, "M", "")):
+        for n, tag in L: put(z, n, how, tag if how == "" else "")
         for i in ids[q]:
-            if how == "q" and TAG.get((i, k)) == "WC": IN[i][k] = ""; continue      # also on the qualifying list, but has a wild card
+            if i in gone: IN.get(i, {}).pop(k, None); continue
+            if how == "q" and TAG.get((i, k)) == "WC": IN[i][k] = ""; continue   # also on the qualifying list, but has a wild card
             IN[i][k] = how; OUT.get(i, set()).discard(k)
-    print("  WTA list", k, len(L["M"]), len(L["Q"]))
+    print("  list", what, k, len(M), len(Q))
+
+
+# Spazio Tennis and LiveTennis (lists.py): ATP, Challenger, Grand Slams, and the WTA before its own list is out; the newest one of a tournament
+f = os.path.join(ST, "lists.json"); LS = list(json.load(open(f)).values()) if os.path.exists(f) else []; lost = []; G = {}
+for x in LS:
+    day = lambda s: dt.date.fromisoformat(s[:10]); C = [z for z in NX if LET[z[1]] == x["tour"] and (z[1] in ("ch", "125")) >= x["ch"] and (z[1] != "ch" or x["ch"]) and (z[2] == "Grand Slam") == x["slam"] and abs((day(z[4]) - day(x["start"])).days) <= (16 if x["slam"] else 4)]
+    c = [z for z in C if x["slam"] or plain(x["town"]) and (plain(x["town"]) in plain(z[6] + " " + z[0]) or plain(z[6].split(",")[0]) in plain(x["town"]))]
+    if len(c) == 1: G.setdefault(key(c[0]), (c[0], []))[1].append(x)
+    elif x["start"] >= TODAY: lost.append(f'{x["tour"]} {x["start"]} {x["town"]} {x["src"]}')
+for k, (z, L) in G.items():
+    L.sort(key=lambda x: x["at"]); m = next((x for x in L[::-1] if x["M"]), None); q = next((x for x in L[::-1] if x["Q"]), None)
+    if m and m["at"] < "2026-12-30" and k in HAND[""]: m = None          # the lists copied by hand on 30 December are newer
+    if q and q["at"] < "2026-12-30" and k in HAND["q"]: q = None
+    if m or q: apply(z, m["M"] if m else [], q["Q"] if q else [], m["out"] if m else (), what=(m or q)["src"])
+print("lists without a tournament:", sorted(set(lost)))
+# the WTA's own ones (watch.py)
+for z in NX:
+    f = os.path.join(ST, "acc", f"{z[7][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}.json") if z[7] else ""
+    if LET[z[1]] != "w" or not os.path.exists(f): continue
+    L = json.load(open(f)); apply(z, [[n, ""] for n in L["M"]], [[n, ""] for n in L["Q"]], live=True, what="WTA")
 
 # ---------- draws of the running tournaments ----------
 for f in glob.glob(os.path.join(ST, "run", "*.json")):

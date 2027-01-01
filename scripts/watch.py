@@ -68,6 +68,21 @@ for k, *_ in (E5 if os.environ.get("DUE") == "manual" else (E5[t:] + E5[:t])[:5]
     L = {q: sorted(x) for q, x in L.items()}; n = h(L)
     if n != new["lists"].get(k): (more if k in new["lists"] else first).append("entries " + k); new["lists"][k] = n; write[os.path.join(AD, k + ".json")] = L
 
+# ---------- entry lists of the men and the Grand Slams: one small request to Spazio Tennis every time, LiveTennis every three hours ----------
+import lists
+LF = os.path.join(ST, "lists.json"); K = J(LF, {}); K0 = json.dumps(K, sort_keys=True)
+def keep(L):
+    for x in L:
+        if x["start"] and x["start"] >= (today - dt.timedelta(16)).isoformat(): K["|".join((x["tour"], "c" if x["ch"] else "s" if x["slam"] else "t", x["start"], x["town"], "Q" if not x["M"] else "M", x["src"]))] = x
+for p in safe(get, "https://www.spaziotennis.com/wp-json/wp/v2/posts", search="entry list", per_page=20, orderby="modified", _fields="id,modified,link,title,content") or []: keep(safe(lists.spazio, p) or [])
+if now.hour % 3 == 0 and now.minute < 15 or os.environ.get("DUE") == "manual":
+    page = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA["User-Agent"]}), timeout=40).read().decode("utf8", "replace")
+    b = safe(page, "https://www.livetennis.it/") or ""; U = list(dict.fromkeys(u for u in re.findall(r'href="(https://www\.livetennis\.it/post/\d+/[^"]+)"', b) if re.search(r"/(atp-|challenger-)[^/]*(entry-list|situazione-aggiornata)", u)))[:5]
+    for u in U: time.sleep(4); keep(safe(lists.livetennis, safe(page, u) or "", u) or [])
+K = {k: x for k, x in K.items() if x["start"] >= (today - dt.timedelta(16)).isoformat()}; names = lambda d: {k: [sorted(n for n, _ in x["M"]), sorted(n for n, _ in x["Q"]), sorted(x["out"])] for k, x in d.items()}
+a_, b_ = names(json.loads(K0)), names(K); fresh = [k for k in b_ if k not in a_]; first += ["list " + k for k in fresh]; more += ["list " + k for k in b_ if k in a_ and a_[k] != b_[k]]
+write[LF] = K
+
 # ---------- Wikipedia: tournament and draw pages changed since the last look; only new names count ----------
 GEN = set("the by of open tennis cup presented international championships championship tournament atp wta challenger classic singles women womens mens s men".split()); wds = lambda x: set(plain(x).split()) - GEN; NM = J(os.path.join(ST, "names.json"), [])
 near = lambda t: any(t[:4] == y and wds(t[4:]) and wds(t[4:]) <= wds(n) for y, n in NM)
