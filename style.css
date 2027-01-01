@@ -454,4 +454,4 @@ main>.tabs button{font:500 16px var(--hl)}main>.tabs .on{background:#212429;box-
 .hero .tsub .st{display:inline-flex;align-items:center;font:inherit;color:inherit;letter-spacing:inherit;margin:0;padding:0}
 .hero .tsub .st i{align-self:center}
 .hero .tsub .st{gap:0;white-space:pre}.hero .tsub .st i{margin-right:7px}.hero .tsub .st::after{content:" ·"}
-.mr .lv{color:#ff5a4d;font-weight:600;font-size:12px}
+.mr .nowon{color:#ff5a4d;font-weight:600;font-size:12px}

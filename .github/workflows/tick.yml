@@ -27,6 +27,7 @@ jobs:
           git clone -q --depth 1 https://github.com/$(sed -n 2p sources.txt) /tmp/thd
           git clone -q --depth 1 https://github.com/$(sed -n 3p sources.txt) /tmp/cal
           T=$(date -u +%F)
+          node --check app.js && node --check propkit.js      # broken code never goes out
           python3 scripts/days.py
           python3 scripts/united.py || true
           python3 scripts/wta.py || true
