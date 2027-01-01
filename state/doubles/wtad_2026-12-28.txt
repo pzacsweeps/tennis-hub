@@ -509,9 +509,9 @@
 509|Eva Bennemann|GER|131
 510|Anastasiya Zaparyniuk|UKR|131
 511|Kate Sharabura|USA|131
-512|Olga Danilovic|SRB|130
 512|Anastasia Pavlyuchenkova|RUS|130
 512|Arina Rodionova|AUS|130
+512|Olga Danilovic|SRB|130
 515|Anna Kalinskaya|RUS|130
 516|Ekaterina Kazionova|RUS|130
 517|Ekaterina Maklakova|RUS|130
