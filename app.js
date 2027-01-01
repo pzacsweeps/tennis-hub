@@ -121,7 +121,7 @@ function mrows(L, opt = {}) {
 
 // ---------- live scores ----------
 // every minute while a match of the list should be on: ESPN, for the United Cup Wikipedia; the score goes on the match of live.json as res
-const LV = { t: 0, busy: 0 }, ltok = s => low(s).replace(/ł/g, 'l').replace(/ø/g, 'o').replace(/đ/g, 'd').replace(/-/g, ' ').replace(/[^a-z ]/g, '').split(' ').filter(Boolean);
+const LSC = { t: 0, busy: 0 }, ltok = s => low(s).replace(/ł/g, 'l').replace(/ø/g, 'o').replace(/đ/g, 'd').replace(/-/g, ' ').replace(/[^a-z ]/g, '').split(' ').filter(Boolean);
 const same = (a, b) => { const x = ltok(a), y = ltok(b), p = x.join(''), q = y.join(''); return p.length > 3 && (p === q || p === [...y].reverse().join('') || [...x].reverse().join('') === q || x.length > 1 && x.every(z => y.includes(z)) || y.length > 1 && y.every(z => x.includes(z))); };
 function ucTies(w) {
   const out = [], sets = t => t.split('|').slice(1).map(v => v.replace(/<sup>\(?(\d+)\)?<\/sup>/g, '($1)').replace(/[^\w().]/g, '').match(/^(\d+)(?:\((\d+)\)|\.(\d\d)\d?)?(r?)/));
@@ -133,8 +133,8 @@ function ucTies(w) {
   return out;
 }
 async function liveScores() {
-  if (LV.busy || document.hidden || !META) return; const L = (await opt('live.json'))?.matches || [], now = Date.now(), want = L.filter(m => m.utc && !(m.res && m.res.w != null) && new Date(m.utc) < now + 3e5 && new Date(m.utc) > now - 30 * 36e5);
-  if (!want.length || now - LV.t < 55e3) return; LV.busy = 1; LV.t = now; const F = [], j = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), day = new Date(now).toISOString().slice(0, 10).replace(/-/g, ''), uc = want.filter(m => m.evn === 'United Cup'), T = [...new Set(want.filter(m => m.evn !== 'United Cup' && m.lv !== 'CH').map(m => m.a[0] === 'a' ? 'atp' : 'wta'))];
+  if (LSC.busy || document.hidden || !META) return; const L = (await opt('live.json'))?.matches || [], now = Date.now(), want = L.filter(m => m.utc && !(m.res && m.res.w != null) && new Date(m.utc) < now + 3e5 && new Date(m.utc) > now - 30 * 36e5);
+  if (!want.length || now - LSC.t < 55e3) return; LSC.busy = 1; LSC.t = now; const F = [], j = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), day = new Date(now).toISOString().slice(0, 10).replace(/-/g, ''), uc = want.filter(m => m.evn === 'United Cup'), T = [...new Set(want.filter(m => m.evn !== 'United Cup' && m.lv !== 'CH').map(m => m.a[0] === 'a' ? 'atp' : 'wta'))];
   const [W, ...E] = await Promise.all([uc.length ? j(`https://en.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&formatversion=2&origin=*&page=${uc[0].ev.slice(1, 5)}%20United%20Cup`) : null, ...T.map(t => j(`https://site.api.espn.com/apis/site/v2/sports/tennis/${t}/scoreboard?limit=300&dates=${day}`))]);
   if (W?.parse) F.push(...ucTies(W.parse.wikitext).map(x => ({ ...x, uc: 1 })));
   E.forEach(e => (e?.events || []).forEach(v => (v.groupings || []).forEach(g => /singles/i.test(g.grouping?.displayName) && g.competitions.forEach(c => {
@@ -148,9 +148,9 @@ async function liveScores() {
     const res = { sc: f.wo ? 'W/O' : Z.map(([a, b, t]) => `${a}-${b}${t != null ? `(${t})` : ''}`).join(' ') + (f.ret ? ' ret.' : ''), w, on: w == null };
     if (JSON.stringify(res) !== JSON.stringify(m.res)) { m.res = res; ch = 1; }
   });
-  LV.busy = 0; const k = location.hash.replace(/^#\/?/, '').split('/')[0] || 's'; if (ch && (k === 's' || k === 't') && !/INPUT|SELECT/.test(document.activeElement?.tagName || '')) { const y = scrollY; await again(); scrollTo(0, y); }
+  LSC.busy = 0; const k = location.hash.replace(/^#\/?/, '').split('/')[0] || 's'; if (ch && (k === 's' || k === 't') && !/INPUT|SELECT/.test(document.activeElement?.tagName || '')) { const y = scrollY; await again(); scrollTo(0, y); }
 }
-setInterval(() => liveScores().catch(() => { LV.busy = 0; }), 15e3); document.addEventListener('visibilitychange', () => liveScores().catch(() => { LV.busy = 0; }));
+setInterval(() => liveScores().catch(() => { LSC.busy = 0; }), 15e3); document.addEventListener('visibilitychange', () => liveScores().catch(() => { LSC.busy = 0; }));
 
 // ---------- schedule ----------
 const evMini = (h, n, city, s, lv, t, a, b, w, tier, c) => `<a class="ev" ${h ? `href="${h}"` : ''}>${badge(lv, tier, t, s)}<span class="nmx"><b>${tf(c)}${esc(n)}</b><small>${[city && !n.includes(city) ? esc(city) : '', w ? 'Winner: ' + esc(ini(w)) : ''].filter(Boolean).join(' · ')}</small></span><span class="dt">${rng(a, b)}</span></a>`;
@@ -508,7 +508,7 @@ async function route() {
   again = () => (SUB = '', Promise.resolve(PG[k](p))).then(() => { const sb = $('#sub'); sb.innerHTML = SUB; sb.hidden = !SUB; main.querySelectorAll('select').forEach(x => x.onchange = () => onSeg(x.name, x.name === 'yr' ? +x.value : x.value)); });
   try { if (!META) { let rk; [META, FLG, rk] = await Promise.all([get('meta.json'), get('flags.json'), get('rk.json')]); RK = rk; RKD = await opt('rkd.json') || {}; const lv = await opt('live.json'); (lv?.doubles || []).forEach(m => { if (m.utc) m.day = lday(m.utc); }); (lv?.matches || []).forEach(m => { if (m.utc) m.day = lday(m.utc); }); } if (me !== tick) return; await again(); }
   catch (e) { main.innerHTML = '<p class="empty">This page could not be loaded. <a href="#/s">Back to the schedule</a></p>'; if (typeof e !== 'number') throw e; }
-  tabTitle(k, p); liveScores().catch(() => { LV.busy = 0; });
+  tabTitle(k, p); liveScores().catch(() => { LSC.busy = 0; });
   if (route.h !== location.hash && !(k === 's' && (route.h || '').startsWith('#/s'))) scrollTo(0, 0); route.h = location.hash;
 }
 const fs = finder('gs', 'Search players and tournaments', findAll, h => { $('#gs').value = ''; location.hash = h; }); $('#find').innerHTML = fs.html; fs.bind();
