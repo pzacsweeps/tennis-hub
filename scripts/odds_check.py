@@ -1,5 +1,3 @@
-"""By hand: the next matches with prices, as the site would read them."""
-import json, os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from live import get, safe; from books import unibet, bovada
-for f in (unibet, bovada):
-    for r in f(get, safe): print(json.dumps(r))
+import urllib.request as U
+for u in ('https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270101','https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=parse&prop=wikitext&page=2027%20United%20Cup'):
+    r=U.urlopen(U.Request(u,headers={'User-Agent':'Mozilla/5.0','Origin':'https://pzacsweeps.github.io'}),timeout=30);print('CO',u[:60],r.headers.get('access-control-allow-origin'),r.headers.get('cache-control'),len(r.read()))
