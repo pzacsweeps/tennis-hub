@@ -83,6 +83,21 @@ for title, y in pages().items():
                     if N.find(LET[z[1]], n): put(z, n, "", tag); c += 1
     print("  wiki", title, "->", [key(z) for z in Z], c)
 
+# ---------- the WTA's own lists (watch.py): newer than the copied ones; who is no longer on them is out, wild cards stay ----------
+for z in NX:
+    f = os.path.join(ST, "acc", f"{z[7][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}.json") if z[7] else ""
+    if LET[z[1]] != "w" or not os.path.exists(f): continue
+    L = json.load(open(f)); k = key(z); ids = {q: {i for i in (N.find("w", n) for n in L[q]) if i} for q in "MQ"}
+    for i in [i for i, d in IN.items() if k in d]:
+        if i in ids["M"] | ids["Q"]: continue
+        if IN[i][k] == "q":
+            if L["Q"]: del IN[i][k]
+        elif (i, k) not in TAG: del IN[i][k]; OUT.setdefault(i, set()).add(k)
+    for q, how in (("Q", "q"), ("M", "")):
+        for n in L[q]: put(z, n, how)
+        for i in ids[q]: IN[i][k] = how; OUT.get(i, set()).discard(k)
+    print("  WTA list", k, len(L["M"]), len(L["Q"]))
+
 # ---------- draws of the running tournaments ----------
 for f in glob.glob(os.path.join(ST, "run", "*.json")):
     ev = os.path.basename(f)[:-5]; p = os.path.join(ROOT, "data", "e", ev + ".json")
@@ -97,7 +112,7 @@ for f in glob.glob(os.path.join(ST, "run", "*.json")):
 ks = {k: i for i, k in enumerate(key(z) for z in NX)}; use = sorted({ks[k] for d in list(IN.values()) + list(OUT.values()) for k in d}); at = {i: n for n, i in enumerate(use)}
 for i, o in OUT.items():
     for k in o: IN.get(i, {}).pop(k, None)
-W("entries.json", dict(e=[key(NX[i]) for i in use], p={i: [[at[ks[k]], h] + ([TAG[(i, k)]] if (i, k) in TAG else []) for k, h in sorted(d.items(), key=lambda x: ks[x[0]])] for i, d in IN.items() if d}, out={i: sorted(at[ks[k]] for k in o) for i, o in OUT.items()}))
+W("entries.json", dict(e=[key(NX[i]) for i in use], p={i: [[at[ks[k]], h] + ([TAG[(i, k)]] if (i, k) in TAG else []) for k, h in sorted(d.items(), key=lambda x: ks[x[0]])] for i, d in IN.items() if d}, out={i: sorted(at[ks[k]] for k in o) for i, o in OUT.items() if o}))
 print("entries:", len(IN), "players,", len(use), "tournaments; not found:", sorted(set(miss)))
 
 # matches only a bookmaker has carry no tournament: the one both players are entered in; without one the match is left out

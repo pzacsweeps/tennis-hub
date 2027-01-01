@@ -48,6 +48,26 @@ for L, gap in ((W[:16], 1.5), (A, 10)):
         if i: time.sleep(gap)
         if not sheet(*x): break
 
+# ---------- entry lists of the WTA (its own feed has them about two weeks ahead): five tournaments a run ----------
+AD = os.path.join(ST, "acc"); os.makedirs(AD, exist_ok=True); E5 = [x for x in J(os.path.join(ST, "calendar.json"), []) if re.fullmatch(r"w\d{4}-\d+", x[0]) and today < day(x[1]) <= today + dt.timedelta(42)]
+t = int(now.timestamp() // 900) * 5 % max(1, len(E5)); new.setdefault("lists", dict(old.get("lists", {})))
+for k, *_ in (E5 if os.environ.get("DUE") == "manual" else (E5[t:] + E5[:t])[:5]):
+    time.sleep(1.5)
+    try: d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.wtatennis.com/tennis/tournaments/{k.split('-')[1]}/{k[1:5]}/players", headers={"User-Agent": UA["User-Agent"]}), timeout=30))
+    except urllib.error.HTTPError as e:
+        print("   WTA list", k, e.code)
+        if e.code in (401, 403, 429): break
+        continue
+    except Exception as e: print("   WTA list", k, type(e).__name__); continue
+    L = {"M": [], "Q": []}
+    for v in d.get("events", []):
+        if v.get("eventTypeCode") == "LS":
+            for p in v["eventPlayers"]:
+                if p.get("entryType") in L: L[p["entryType"]].append(p["players"][0]["fullName"])
+    if len(L["M"]) < 10: continue                                    # not out yet, or the draw has taken its place
+    L = {q: sorted(x) for q, x in L.items()}; n = h(L)
+    if n != new["lists"].get(k): (more if k in new["lists"] else first).append("entries " + k); new["lists"][k] = n; write[os.path.join(AD, k + ".json")] = L
+
 # ---------- Wikipedia: tournament and draw pages changed since the last look; only new names count ----------
 GEN = set("the by of open tennis cup presented international championships championship tournament atp wta challenger classic singles women womens mens s men".split()); wds = lambda x: set(plain(x).split()) - GEN; NM = J(os.path.join(ST, "names.json"), [])
 near = lambda t: any(t[:4] == y and wds(t[4:]) and wds(t[4:]) <= wds(n) for y, n in NM)
@@ -84,7 +104,8 @@ if due:
     for f, x in write.items(): json.dump(x, open(f, "w"), separators=(",", ":"), ensure_ascii=False)
     lim = (today - dt.timedelta(40)).isoformat(); new["wiki"] = {t: x for t, x in new["wiki"].items() if x[0] >= lim}; new["at"] = now.isoformat(timespec="seconds"); json.dump(new, open(WF, "w"), separators=(",", ":"), ensure_ascii=False)
     ids = {x[0] for x in J(os.path.join(ST, "calendar.json"), [])}
-    for f in os.listdir(PD):
-        if ids and f[:-5] not in ids: os.remove(os.path.join(PD, f))
+    for D in (PD, AD):
+        for f in os.listdir(D):
+            if ids and f[:-5] not in ids: os.remove(os.path.join(D, f))
 print("due:", due)
 if os.environ.get("GITHUB_OUTPUT"): open(os.environ["GITHUB_OUTPUT"], "a").write(f"due={due}\n")
