@@ -87,13 +87,15 @@ for title, y in pages().items():
 for z in NX:
     f = os.path.join(ST, "acc", f"{z[7][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}.json") if z[7] else ""
     if LET[z[1]] != "w" or not os.path.exists(f): continue
-    L = json.load(open(f)); k = key(z); ids = {q: {i for i in (N.find("w", n) for n in L[q]) if i} for q in "MQ"}; r = sorted(N.n[i][3] or 9999 for i in ids["M"]); cut = r[len(r) * 3 // 4] if r else 0
+    L = json.load(open(f)); k = key(z); ids = {q: {i for i in (N.find("w", n) for n in L[q]) if i} for q in "MQ"}; r = sorted(N.n[i][3] or 9999 for i in ids["M"]); cut = r[len(r) * 17 // 20] if r else 0
     for i in [i for i, d in IN.items() if k in d]:
         if i in ids["M"] | ids["Q"]: continue
         if IN[i][k] == "q":
             if L["Q"]: del IN[i][k]
         elif (i, k) in TAG: continue
-        elif (N.n[i][3] or 9999) <= cut: del IN[i][k]; OUT.setdefault(i, set()).add(k)      # he would be in by ranking; anybody else has a wild card
+        else:
+            del IN[i][k]; print("   no longer on the list:", k, N.n[i][1], N.n[i][3])
+            if (N.n[i][3] or 9999) <= cut: OUT.setdefault(i, set()).add(k)      # in by ranking, so withdrawn
     for q, how in (("Q", "q"), ("M", "")):
         for n in L[q]: put(z, n, how)
         for i in ids[q]: IN[i][k] = how; OUT.get(i, set()).discard(k)
