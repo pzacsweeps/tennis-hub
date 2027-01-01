@@ -93,7 +93,12 @@ for i in range(3):
                 if "ingles" in g["grouping"]["displayName"]:
                     for c in g["competitions"]:
                         n = sorted((x.get("athlete") or {}).get("displayName") or "TBD" for x in c["competitors"])
-                        if "TBD" not in n and len(n) == 2: P.add(h(n))
+                        if "TBD" not in n and len(n) == 2: P.add(h(n)); done = c["status"]["type"].get("completed"); P |= {h(n + ["over"])} if done else set()
+x = next((x for x in J(os.path.join(ST, "calendar.json"), []) if re.fullmatch(r"a\d{4}-9900", x[0])), None)
+if x and x[1] <= today.isoformat() <= x[2]:                          # United Cup: only Wikipedia has it
+    import united
+    for m in united.ties((((safe(get, "https://en.wikipedia.org/w/api.php", action="parse", page=f"{x[0][1:5]} United Cup", prop="wikitext", format="json", formatversion=2) or {}).get("parse") or {}).get("wikitext")) or ""):
+        if m[5] is not None: P.add(h(["uc", m[2], m[3]]))
 if P - set(old.get("espn", [])): more.append(f"{len(P - set(old.get('espn', [])))} matches")
 new["espn"] = sorted(P) or old.get("espn", [])
 

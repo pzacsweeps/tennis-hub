@@ -28,6 +28,7 @@ jobs:
           git clone -q --depth 1 https://github.com/$(sed -n 3p sources.txt) /tmp/cal
           T=$(date -u +%F)
           python3 scripts/days.py
+          python3 scripts/united.py || true
           python3 scripts/wta.py || true
           python3 scripts/dblrank.py || true
           python3 scripts/dslam.py || true

@@ -17,12 +17,12 @@ def ties(w):
             if len(S) != 2: continue
             A, B = ([x.strip(" '\n") for x in p.split("|")] for p in (re.sub(r"^.*?T1P1\s*=", "", S[0], flags=re.S), S[1])); note = 0; Z = []
             for x, y in zip(A[1:], B[1:]):
-                x, y = (re.sub(r"[^\w()]", "", v) for v in (x, y))
+                x, y = (re.sub(r"[^\w().]", "", v) for v in (x, y))
                 if re.search("w/?o", x + y, re.I): note = "w/o"; won = 1 if re.search("w/?o", x, re.I) else 0
-                p, q = re.match(r"(\d+)(?:\((\d+)\))?(r?)", x), re.match(r"(\d+)(?:\((\d+)\))?(r?)", y)
+                p, q = (re.match(r"(\d+)(?:\((\d+)\)|\.(\d\d)\d?)?(r?)", v) for v in (x, y))        # 6.035 = six, and three points in the tiebreak
                 if p and q:
-                    Z.append((int(p[1]), int(q[1]), p[2] or q[2]))
-                    if p[3] or q[3]: note = "ret"; won = 1 if p[3] else 0
+                    tb = p[2] or p[3] or q[2] or q[3]; Z.append((int(p[1]), int(q[1]), str(int(tb)) if tb else None))
+                    if p[4] or q[4]: note = "ret"; won = 1 if p[4] else 0
             if not A[0] or not B[0]: continue
             if not note:
                 full = [(a > b) for a, b, _ in Z if max(a, b) >= 7 or max(a, b) >= 6 and abs(a - b) >= 2]; won = 0 if full.count(True) == 2 else 1 if full.count(False) == 2 else None

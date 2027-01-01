@@ -107,17 +107,50 @@ const SURF = ['A', 'H', 'I', 'C', 'G'], GRP = m => m[5] === 'CH' || m[5] === '12
 // x = {ev,i,day,time,note,r,a:[id,name,cc,seed],b:[…],sc,w,o:[oa,ob,ca,cb],h}
 const fromD = z => ({ ev: z[0], i: z[1], day: z.day, time: z[2] === '00:00' || +z[2].slice(3) % 5 ? '' : localT(`${z.day}T${z[2]}Z`), r: z[3], a: [z[4], z[5], z[6]], b: [z[7], z[8], z[9]], sc: z[10], w: 0, o: z[11], h: z[12] });
 const fromE = (d, i) => { const m = d.m[i], p = j => [m[j], ...d.pl[m[j]]]; return { ev: d.id, i, day: m[4], time: '', r: m[2], a: p(0), b: p(1), sc: m[3], w: m[3] ? 0 : null, o: m[7], h: m[8] }; };
-const fromL = z => ({ ev: z.ev, day: z.day, time: z.after ? 'After' : z.utc ? localT(z.utc) : '', note: z.note, r: z.r, a: [z.a, z.an, z.ac], b: [z.b, z.bn, z.bc], sc: '', w: null, o: z.cur ? [z.open[0], z.open[1], z.cur[0], z.cur[1]] : null, h: z.h2h, evn: z.evn });
+const fromL = z => ({ ev: z.ev, day: z.day, time: z.after ? 'After' : z.utc ? localT(z.utc) : '', note: z.note, r: z.r, a: [z.a, z.an, z.ac], b: [z.b, z.bn, z.bc], sc: '', w: null, o: z.cur ? [z.open[0], z.open[1], z.cur[0], z.cur[1]] : null, h: z.h2h, evn: z.evn, ...(z.res || {}) });
 const plink = (p, sh) => { const n = sh ? `<span class="nfu">${esc(p[1])}</span><span class="nsh">${esc(ini(p[1]))}</span>` : esc(p[1]); return p[0] && p[3] !== undefined && p.length > 4 && !p[4] ? n : `<a href="#/p/${p[0]}">${n}</a>`; };
 function mrows(L, opt = {}) {
   const five = opt.five ? 5 : L.some(x => x.sc && x.sc.split(' ').filter(s => /-/.test(s)).length > 3) ? 5 : 3;
   return `<div class="ml">${L.map(x => {
-    const s = (x.sc || '').replace(/ ret\.|…/g, '').split(' ').map(z => z.match(/^\[?(\d+)-(\d+)(?:\((\d+)\))?/)).filter(Boolean), go = opt.box && x.i != null ? `data-box="${x.ev}|${x.i}"` : `data-go="${x.D ? dh(x.D[0], x.D[1], x.ev) : h2(x.a[0], x.b[0], x.ev, x.i)}"`, o = x.o || [], sw = j => s.filter(z => j ? +z[2] > +z[1] : +z[1] > +z[2]).length;
+    const s = (x.sc || '').replace(/ ret\.|…/g, '').split(' ').map(z => z.match(/^\[?(\d+)-(\d+)(?:\((\d+)\))?/)).filter(Boolean), go = opt.box && x.i != null ? `data-box="${x.ev}|${x.i}"` : `data-go="${x.D ? dh(x.D[0], x.D[1], x.ev) : h2(x.a[0], x.b[0], x.ev, x.i)}"`, o = x.o || [], sw = j => s.filter(z => (!x.on || Math.max(z[1], z[2]) >= 7 || Math.max(z[1], z[2]) >= 6 && Math.abs(z[1] - z[2]) >= 2) && (j ? +z[2] > +z[1] : +z[1] > +z[2])).length;
     const line = j => { const p = j ? x.b : x.a, win = x.w === j; return `<div class="pn${x.w == null || win ? ' win' : ''}">${x.D ? `<span class="nfu">${tm2(x.D[j])}</span><span class="nsh">${tm2(x.D[j], 2)}</span>` : flag(p[2]) + plink(p, 1)}${p[3] ? `<small>${esc(p[3])}</small>` : ''}${/ret/.test(x.sc) && !win ? '<small>ret.</small>' : ''}</div>`; };
     const col = j => `<div class="ss">${x.sc ? (x.sc === 'W/O' ? `<b>${j ? '' : 'w/o'}</b>` : `<b class="${x.w === j ? 'win' : ''}">${sw(j)}</b>` + Array.from({ length: five }, (_, k) => s[k] ? `<i class="${+s[k][j + 1] > +s[k][2 - j] ? 'win' : ''}">${s[k][j + 1]}${s[k][3] != null && +s[k][j + 1] < +s[k][2 - j] ? `<sup>${s[k][3]}</sup>` : ''}</i>` : '<i></i>').join('')) : ''}</div>`;
-    return `<div class="mr${x.D ? x.o ? ' md mo' : ' md' : ''}" tabindex="0" ${go}><div class="tm">${opt.date ? `${x.wk || dD(x.day)}${opt.year ? ' <br>' + (x.day || '').slice(0, 4) : ''}` : x.time}${opt.date ? '' : ''}</div>${opt.ev ? `<div class="ec"><a href="#/t/${x.ev}">${tf(x.c2)}${esc(x.evn)}</a><span>${opt.surf ? stag(x.s) : ''}<span class="nfu">${RD[x.r] || x.r || ''}</span><span class="nsh">${x.r || ''}</span></span></div>` : `<div class="rn">${x.r || ''}</div>`}<div class="pp">${line(0)}${line(1)}${x.note ? `<div class="nt">${esc(x.note)}</div>` : ''}</div><div class="sb">${col(0)}${col(1)}</div>${opt.noh || x.D ? '' : `<div class="hh"><span>H2H</span>${x.h ? `${x.h[0]}-${x.h[1]}` : '–'}</div>`}${o[2] == null && o[3] == null ? '<div class="oo"></div>' : `<div class="oo"><div>${price(o[0], o[2])}</div><div>${price(o[1], o[3])}</div></div>`}</div>`;
+    return `<div class="mr${x.D ? x.o ? ' md mo' : ' md' : ''}${x.on ? ' on' : ''}" tabindex="0" ${go}><div class="tm">${opt.date ? `${x.wk || dD(x.day)}${opt.year ? ' <br>' + (x.day || '').slice(0, 4) : ''}` : x.on ? '<b class="lv">Live</b>' : x.time}</div>${opt.ev ? `<div class="ec"><a href="#/t/${x.ev}">${tf(x.c2)}${esc(x.evn)}</a><span>${opt.surf ? stag(x.s) : ''}<span class="nfu">${RD[x.r] || x.r || ''}</span><span class="nsh">${x.r || ''}</span></span></div>` : `<div class="rn">${x.r || ''}</div>`}<div class="pp">${line(0)}${line(1)}${x.note ? `<div class="nt">${esc(x.note)}</div>` : ''}</div><div class="sb">${col(0)}${col(1)}</div>${opt.noh || x.D ? '' : `<div class="hh"><span>H2H</span>${x.h ? `${x.h[0]}-${x.h[1]}` : '–'}</div>`}${o[2] == null && o[3] == null ? '<div class="oo"></div>' : `<div class="oo"><div>${price(o[0], o[2])}</div><div>${price(o[1], o[3])}</div></div>`}</div>`;
   }).join('')}</div>`;
 }
+
+// ---------- live scores ----------
+// every minute while a match of the list should be on: ESPN, for the United Cup Wikipedia; the score goes on the match of live.json as res
+const LV = { t: 0, busy: 0 }, ltok = s => low(s).replace(/ł/g, 'l').replace(/ø/g, 'o').replace(/đ/g, 'd').replace(/-/g, ' ').replace(/[^a-z ]/g, '').split(' ').filter(Boolean);
+const same = (a, b) => { const x = ltok(a), y = ltok(b), p = x.join(''), q = y.join(''); return p.length > 3 && (p === q || p === [...y].reverse().join('') || [...x].reverse().join('') === q || x.length > 1 && x.every(z => y.includes(z)) || y.length > 1 && y.every(z => x.includes(z))); };
+function ucTies(w) {
+  const out = [], sets = t => t.split('|').slice(1).map(v => v.replace(/<sup>\(?(\d+)\)?<\/sup>/g, '($1)').replace(/[^\w().]/g, '').match(/^(\d+)(?:\((\d+)\)|\.(\d\d)\d?)?(r?)/));
+  for (const [, t] of w.replace(/<ref[\s\S]*?(?:<\/ref>|\/>)|<!--[\s\S]*?-->/g, '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => (b || a).split(' (')[0]).matchAll(/\{\{TennisMatch\d?\s*(\|[^{}]*)\}\}/g)) {
+    if (t.includes('T1P2')) continue; const S = t.replace(/^[\s\S]*?T1P1\s*=/, '').split(/\|\s*T2P1\s*=/); if (S.length !== 2) continue;
+    const A = sets(S[0]), B = sets(S[1]), Z = []; let w = null, ret = 0; A.forEach((p, i) => { const q = B[i]; if (p && q) { const tb = p[2] || p[3] || q[2] || q[3]; Z.push([+p[1], +q[1], tb ? +tb : null]); if (p[4] || q[4]) { ret = 1; w = p[4] ? 1 : 0; } } });
+    if (Z.length) out.push({ n: S.map(x => x.split('|')[0].replace(/'/g, '').trim()), Z, ret, w });
+  }
+  return out;
+}
+async function liveScores() {
+  if (LV.busy || document.hidden || !META) return; const L = (await opt('live.json'))?.matches || [], now = Date.now(), want = L.filter(m => m.utc && !(m.res && m.res.w != null) && new Date(m.utc) < now + 3e5 && new Date(m.utc) > now - 30 * 36e5);
+  if (!want.length || now - LV.t < 55e3) return; LV.busy = 1; LV.t = now; const F = [], j = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), day = new Date(now).toISOString().slice(0, 10).replace(/-/g, ''), uc = want.filter(m => m.evn === 'United Cup'), T = [...new Set(want.filter(m => m.evn !== 'United Cup' && m.lv !== 'CH').map(m => m.a[0] === 'a' ? 'atp' : 'wta'))];
+  const [W, ...E] = await Promise.all([uc.length ? j(`https://en.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&formatversion=2&origin=*&page=${uc[0].ev.slice(1, 5)}%20United%20Cup`) : null, ...T.map(t => j(`https://site.api.espn.com/apis/site/v2/sports/tennis/${t}/scoreboard?limit=300&dates=${day}`))]);
+  if (W?.parse) F.push(...ucTies(W.parse.wikitext).map(x => ({ ...x, uc: 1 })));
+  E.forEach(e => (e?.events || []).forEach(v => (v.groupings || []).forEach(g => /singles/i.test(g.grouping?.displayName) && g.competitions.forEach(c => {
+    const st = c.status?.type || {}, X = c.competitors || []; if (st.state === 'pre' || X.length !== 2) return; const ls = X.map(x => x.linescores || []);
+    F.push({ n: X.map(x => x.athlete?.displayName || ''), at: +new Date(c.date), Z: ls[0].map((s, i) => [s.value, ls[1][i]?.value ?? 0, s.tiebreak != null && ls[1][i]?.tiebreak != null ? Math.min(s.tiebreak, ls[1][i].tiebreak) : null]), ret: /RETIRED|DEFAULT/.test(st.name) ? 1 : 0, wo: /WALKOVER/.test(st.name), w: st.completed ? (X[0].winner ? 0 : X[1].winner ? 1 : null) : null, on: !st.completed });
+  }))));
+  let ch = 0; want.forEach(m => {
+    const f = F.find(f => !!f.uc === (m.evn === 'United Cup') && (!f.at || Math.abs(f.at - new Date(m.utc)) < 30 * 36e5) && (same(f.n[0], m.an) && same(f.n[1], m.bn) || same(f.n[0], m.bn) && same(f.n[1], m.an))); if (!f) return;
+    const fl = !(same(f.n[0], m.an) && same(f.n[1], m.bn)), Z = f.Z.map(([a, b, t]) => [fl ? b : a, fl ? a : b, t]), over = ([a, b]) => Math.max(a, b) >= 7 || Math.max(a, b) >= 6 && Math.abs(a - b) >= 2, need = m.lv === 'GS' && m.a[0] === 'a' ? 3 : 2, c = k => Z.filter(z => over(z) && z[k] > z[1 - k]).length;
+    let w = f.w == null ? (f.uc ? (c(0) === need ? 0 : c(1) === need ? 1 : null) : null) : fl ? 1 - f.w : f.w; if (!Z.length && !f.wo) return; if (!f.uc && !f.on && w == null) return;
+    const res = { sc: f.wo ? 'W/O' : Z.map(([a, b, t]) => `${a}-${b}${t != null ? `(${t})` : ''}`).join(' ') + (f.ret ? ' ret.' : ''), w, on: w == null };
+    if (JSON.stringify(res) !== JSON.stringify(m.res)) { m.res = res; ch = 1; }
+  });
+  LV.busy = 0; const k = location.hash.replace(/^#\/?/, '').split('/')[0] || 's'; if (ch && (k === 's' || k === 't') && !/INPUT|SELECT/.test(document.activeElement?.tagName || '')) { const y = scrollY; await again(); scrollTo(0, y); }
+}
+setInterval(() => liveScores().catch(() => { LV.busy = 0; }), 15e3); document.addEventListener('visibilitychange', () => liveScores().catch(() => { LV.busy = 0; }));
 
 // ---------- schedule ----------
 const evMini = (h, n, city, s, lv, t, a, b, w, tier, c) => `<a class="ev" ${h ? `href="${h}"` : ''}>${badge(lv, tier, t, s)}<span class="nmx"><b>${tf(c)}${esc(n)}</b><small>${[city && !n.includes(city) ? esc(city) : '', w ? 'Winner: ' + esc(ini(w)) : ''].filter(Boolean).join(' · ')}</small></span><span class="dt">${rng(a, b)}</span></a>`;
@@ -134,7 +167,7 @@ function introBox(ev, nx, LL) {
   const T = META.today, N = (nx || []).filter(n => str(nlv(n)) < 8), on = N.filter(n => n[4] <= T && n[5] >= T), E = ev.filter(e => e[6] <= T && e[7] >= T && str(e[4]) < 8), uniq = L => [...new Map(L.map(x => [x[0], x])).values()];
   const big = L => uniq([...L].sort((a, b) => str(nlv(a)) - str(nlv(b)) || a[4].localeCompare(b[4]))), run = big(on).length ? big(on) : uniq(E.map(e => [e[1], e[2] === 'a' ? 'atp' : 'wta', String(e[4]), e[5], e[6], e[7], e[8], e[0]])), fut = N.filter(n => n[4] > T).sort((a, b) => a[4].localeCompare(b[4]) || str(nlv(a)) - str(nlv(b))), x = run[0] || fut[0]; if (!x) return '';
   const dn = d => Math.round((new Date(d) - new Date(T)) / 864e5), k = dn(x[4]), when = run.length ? (dn(x[5]) === 0 ? 'ends today' : 'is on now') : k === 1 ? 'starts tomorrow' : k < 7 ? 'starts on ' + dD(x[4], { weekday: 'long' }) : 'starts ' + dD(x[4], { day: 'numeric', month: 'long' });
-  const link = n => n[7] ? `#/t/${n[7]}${N.includes(n) ? '/' + n[4] : ''}` : '#/s', now = Date.now(), m = LL.filter(z => z.utc && new Date(z.utc) > now - 5400e3).sort((a, b) => a.utc.localeCompare(b.utc))[0], one = t => PLS.find(p => p[0][0] === t && RK[p[0]]?.[0] === 1), sl = N.filter(n => nlv(n) === 'GS' && n[5] >= T).sort((a, b) => a[4].localeCompare(b[4]))[0], sd = sl && dn(sl[4]), a1 = one('a'), w1 = one('w');
+  const link = n => n[7] ? `#/t/${n[7]}${N.includes(n) ? '/' + n[4] : ''}` : '#/s', now = Date.now(), m = LL.filter(z => z.utc && !z.res && new Date(z.utc) > now - 5400e3).sort((a, b) => a.utc.localeCompare(b.utc))[0], one = t => PLS.find(p => p[0][0] === t && RK[p[0]]?.[0] === 1), sl = N.filter(n => nlv(n) === 'GS' && n[5] >= T).sort((a, b) => a[4].localeCompare(b[4]))[0], sd = sl && dn(sl[4]), a1 = one('a'), w1 = one('w');
   const more = run.length > 1 ? ` · also ${run.slice(1, 4).map(n => `<a href="${link(n)}">${esc(n[0])}</a>`).join(', ')}` : '', cell = (l, b) => `<div><span>${l}</span><b>${b}</b></div>`;
   return `<section class="intro0 sf-${x[3]}">${COURT}<div class="i-t"><h1><a href="${link(x)}">${esc(x[0])}</a> ${when}</h1><p>${esc((x[6] || '').replace(' + ', ' and '))} · ${rng(x[4], x[5])} · ${SN[x[3]]}${more}</p>
     ${m ? `<a class="i-m" href="${h2(m.a, m.b, m.ev)}"><span>Next match<b>${dD(lday(m.utc), { weekday: 'short', day: 'numeric', month: 'short' })}, ${m.after ? 'later' : localT(m.utc)}</b></span><i>${flag(m.ac)}${esc(m.an)}</i><em>v</em><i>${flag(m.bc)}${esc(m.bn)}</i></a>` : ''}</div>
@@ -475,7 +508,7 @@ async function route() {
   again = () => (SUB = '', Promise.resolve(PG[k](p))).then(() => { const sb = $('#sub'); sb.innerHTML = SUB; sb.hidden = !SUB; main.querySelectorAll('select').forEach(x => x.onchange = () => onSeg(x.name, x.name === 'yr' ? +x.value : x.value)); });
   try { if (!META) { let rk; [META, FLG, rk] = await Promise.all([get('meta.json'), get('flags.json'), get('rk.json')]); RK = rk; RKD = await opt('rkd.json') || {}; const lv = await opt('live.json'); (lv?.doubles || []).forEach(m => { if (m.utc) m.day = lday(m.utc); }); (lv?.matches || []).forEach(m => { if (m.utc) m.day = lday(m.utc); }); } if (me !== tick) return; await again(); }
   catch (e) { main.innerHTML = '<p class="empty">This page could not be loaded. <a href="#/s">Back to the schedule</a></p>'; if (typeof e !== 'number') throw e; }
-  tabTitle(k, p);
+  tabTitle(k, p); liveScores().catch(() => { LV.busy = 0; });
   if (route.h !== location.hash && !(k === 's' && (route.h || '').startsWith('#/s'))) scrollTo(0, 0); route.h = location.hash;
 }
 const fs = finder('gs', 'Search players and tournaments', findAll, h => { $('#gs').value = ''; location.hash = h; }); $('#find').innerHTML = fs.html; fs.bind();

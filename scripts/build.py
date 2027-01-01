@@ -289,6 +289,14 @@ for e, r in GO.items():
                 if won is not None: w, l = (x, y) if won == 0 else (y, x); _add(e, rd_, r["t"], w[:2], l[:2], sc, ret, not sc, "draws")
 _g = {"open", "international", "tennis", "championships", "championship", "masters", "the", "cup", "atp", "wta", "presented", "by", "classic"}; _lost = collections.Counter()
 for ev, place, t, r, d, w, l, sc, note in RES.values():
+    if ev == "United Cup":                                          # not at ESPN (united.py); its page starts with the first result
+        k = f"{t}{(_id(d[:10]) + dt.timedelta(5)).year}-9900"; cal_ = {x[0]: x for x in json.load(open(os.path.join(ROOT, "state", "calendar.json")))}
+        if k not in E and k in cal_:
+            old = max((e for e in E.values() if e["ser"] == t + "9900"), key=lambda e: e["y"], default={}); E[k] = dict(t=t, n="United Cup", y=int(k[1:5]), ser=t + "9900", city=old.get("city") or "Sydney", cc=old.get("cc"), s="H", io=old.get("io"), lv="Team", a=_id(cal_[k][1]), b=_id(cal_[k][2]), dr=old.get("dr") or 18, pm=0, cur="")
+        if k in E:
+            n0 = len(M); _add(k, r, t, w, l, [] if note == "w/o" else parse(sc)[0], note == "ret", note == "w/o", "Wikipedia")
+            for m in M[n0:]: m["d"] = dt.datetime.combine(_id(d[:10]), dt.time())
+            continue
     d = _id(d[:10]); C = [k for k, e in E.items() if e["t"] == t and e["y"] in (d.year, d.year + 1) and e["a"] and e["lv"] != "CH" and e["a"] - dt.timedelta(8) <= d <= (e["b"] or e["a"] + dt.timedelta(9)) + dt.timedelta(1)]; c = _w(place.split(",")[0]); n = set(norm(ev)) - _g
     e = next((k for k in C if c and (_w(E[k]["city"]) == c or c in _w(E[k]["n"]))), None) or next((k for k in C if n & (set(norm(E[k]["n"] + " " + E[k]["city"])) - _g)), None)
     if not e: _lost[ev] += 1; continue
