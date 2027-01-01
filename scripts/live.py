@@ -31,7 +31,7 @@ plain = lambda s: re.sub(r"[^a-z ]", "", unicodedata.normalize("NFD", (s or "").
 class Names:
     def __init__(s, players):
         s.full, s.last = {}, collections.defaultdict(list); s.n = {}
-        for p in players:
+        for p in sorted(players, key=lambda p: ("wd-" in p[0], p[3] or 9999)):      # two entries of one name: the one with a ranking
             t = p[0][0]; w = plain(p[1]).split(); s.full.setdefault((t, " ".join(sorted(w))), p[0]); s.n[p[0]] = p
             for i in range(1, len(w)): s.last[(t, w[0][:1], " ".join(w[i:]))].append(p[0])
 

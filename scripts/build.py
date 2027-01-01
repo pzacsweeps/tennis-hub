@@ -268,18 +268,20 @@ for m in M + WO:
 _nm = lambda n: [i for i in _nx.get(" ".join(sorted(norm(n))), [])]; _nx = collections.defaultdict(list)
 for i, p in P.items(): _nx[" ".join(sorted(norm(p["n"])))].append(i)
 def _who(t, n, cc):
-    c = [i for i in _nm(n) if i[0] == t]; i = next((i for i in c if i in _act), c[0] if c else None)
+    c = [i for i in _nm(n) if i[0] == t]; i = max(c, key=lambda i: (i in _act, _cnt[i]), default=None)      # two entries of one name: the one who plays more
     if not i:                                                       # Holger Rune = Holger Vitus Nodskov Rune, Schwaerzler = Schwarzler; only among the players of the last two years
         u = {re.sub("([aou])e", r"\1", x) for x in norm(n)}; c = [i for i, v in _act.items() if i[0] == t and len(u & v) >= 2 and (u <= v or v <= u)]; i = c[0] if len(c) == 1 else None
     if not i: _new[n] += 1; i = t + "x" + "".join(norm(n)); P.setdefault(i, dict(n=n, cc=cc or None, dob="", hand=None, bh=None, ht=None, wt=None, pro=None, birth=None, res=None, t=t))
     return i
+_cnt = collections.Counter(i for m in M if m["e"] in E and E[m["e"]]["y"] >= TODAY.year - 1 for i in (m["w"], m["l"]))
 _act = {i: {re.sub("([aou])e", r"\1", x) for x in norm(P[i]["n"])} for i in {i for m in M if m["e"] in E and E[m["e"]]["y"] >= TODAY.year - 1 for i in (m["w"], m["l"])} if P.get(i)}
-_c = collections.Counter(); _new = collections.Counter()
+_c = collections.Counter(); _new = collections.Counter(); _last = [None]
 def _add(e, r, t, w, l, sc, ret, wo, src):
+    _last[0] = None
     if e in _full: return                                           # the archive has the whole tournament
-    i, j = _who(t, *w), _who(t, *l); k = frozenset((i, j, r in ("Q1", "Q2", "Q3")))
+    i, j = _who(t, *w), _who(t, *l); k = frozenset((i, j, r in ("Q1", "Q2", "Q3"))); _last[0] = _h[e].get(k)
     if i == j or k in _h[e] or not (sc or wo): return
-    m = dict(e=e, r=r, w=i, l=j, sc=sc, ret=ret, wo=int(not sc), mn=None, b=None, sw="", sl="", d=None, o=None, feed=1); (M if sc else WO).append(m); _h[e][k] = m; _c[src] += 1
+    m = dict(e=e, r=r, w=i, l=j, sc=sc, ret=ret, wo=int(not sc), mn=None, b=None, sw="", sl="", d=None, o=None, feed=1); (M if sc else WO).append(m); _h[e][k] = _last[0] = m; _c[src] += 1
 for e, r in GO.items():
     for part in r.get("draw") or []:
         for rd_, ms in part.items():
@@ -302,6 +304,7 @@ for ev, place, t, r, d, w, l, sc, note in RES.values():
     if not e: _lost[ev] += 1; continue
     if r[:5] == "Round": z = math.ceil(math.log2(max(E[e]["dr"] or 32, 8))) - int(r[-1]) + 1; r = f"R{2 ** z}" if z >= 4 else "R16"
     q, ret = parse(re.sub(r"[\[\]]", "", sc)) if sc else ([], False); _add(e, r, t, w, l, [] if note == "w/o" else q, note == "ret", note == "w/o", "ESPN")
+    if _last[0] and not _last[0]["d"]: _last[0]["d"] = dt.datetime.combine(d, dt.time())      # ESPN's day, corrected below when the names match
 print("tournaments on now or just over", len(RUN), "new", now_e, "matches not in the archives yet", dict(_c), "ESPN events not ours", dict(_lost), "new players", dict(_new))
 
 # the feed can stop before the end of a match and then name the wrong winner. Whoever plays the next round won this one.
