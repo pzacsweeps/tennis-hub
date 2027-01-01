@@ -8,8 +8,9 @@ for n in NX:
     if not n[7] or n[2] == "Team" or "inals" in n[0]: n.append(None); continue
     s = day(n[4]); gs = n[2] == "Grand Slam"; low = n[1] in ("ch", "125"); cap = 7 if gs else 2 if low else 3; k = f"{n[7][0]}{n[5][:4]}-{n[7].split('-', 1)[1]}"
     old = R(f"e/{n[7]}.json") or {}; oq = any(m[2] in Q for m in old.get("m", [])) or bool(old.get("qd")); est = None
-    if oq:
-        d = (s.weekday() - day(old["a"]).weekday()) % 7; est = s - dt.timedelta(d if d <= cap else 6 if gs else 1 if low else 2) if d or not old["m"] else None
+    if gs: d = (s.weekday() - day(old["a"]).weekday()) % 7 if old.get("a") else 6; est = s - dt.timedelta(d if d in (5, 6) else 6)
+    elif oq:
+        d = (s.weekday() - day(old["a"]).weekday()) % 7; est = s - dt.timedelta(d if 0 < d <= cap else 6 if gs else 1 if low else 2) if d or "1000" not in n[2] else None      # a 1000 can be in the calendar with its qualifying
     elif not old.get("m"): est = s - dt.timedelta(6 if gs else 1 if low else 2)
     cur = R(f"e/{k}.json") or {} if k != n[7] else old; first = [m[4] for m in cur.get("m", []) if m[2] == "Q1" and m[4]] + [m["day"] for m in live if m.get("ev") == k and m.get("r") == "Q1"]
     rest = [m["day"] for m in live if m.get("ev") == k and m["day"] < n[4]] + [m[4] for m in cur.get("m", []) if m[2] in Q and m[4]]
