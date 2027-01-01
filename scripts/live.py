@@ -39,6 +39,14 @@ class Names:
         w = plain(re.sub(r"\(.*?\)", "", name)).split()
         if not w: return None
         i = s.full.get((t, " ".join(sorted(w))))
+        if i and "wd-" not in i: return i
+        if not hasattr(s, "sq"):                                 # "Xinyu Wang", "Wang Xinyu" and "Xin Yu Wang" are one
+            s.sq = {}
+            for p in s.n.values():
+                v = plain(p[1]).split()
+                if "wd-" not in p[0]:
+                    for q in range(len(v)): s.sq.setdefault((p[0][0], "".join(v[q:] + v[:q])), p[0])
+        i = s.sq.get((t, "".join(w))) or i
         if i: return i
         c = s.last.get((t, w[0][:1], " ".join(w[1:]))) or []
         if len(c) == 1: return c[0]

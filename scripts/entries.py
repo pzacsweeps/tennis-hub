@@ -1,6 +1,6 @@
 """Who is entered where: data/entries.json, read by the player page to find a player's next tournament.
 {"e": [key of the event in next.json…], "p": {player: [[event, how]…]}, "out": {player: [event…]}}; how: "" main draw, "q" qualifying, "?" planned, not confirmed.
-Sources: scripts/entries_2027.txt (entry lists copied by hand: tour|start|town|names; * qualifying, - out, ? planned), the tournaments'
+Sources: scripts/entries_2027.txt (entry lists copied by hand: tour|start|town|names; * qualifying, - out, + wild card, ? planned), the tournaments'
 Wikipedia pages (seeds, wild cards, withdrawals; those starting within three weeks) and the draws of the running tournaments."""
 import datetime as dt, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -21,12 +21,12 @@ def put(z, name, how, tag=""):
 
 
 for l in open(os.path.join(ROOT, "scripts", "entries_2027.txt"), encoding="utf-8"):
-    t, start, town, names = l.rstrip("\n").split("|"); how = {"*": "q"}.get(t[1:], t[1:])
+    t, start, town, names = l.rstrip("\n").split("|"); tag = "WC" if t[1:] == "+" else ""; how = {"*": "q", "+": ""}.get(t[1:], t[1:])
     z = next((z for z in NX if z[4][:10] == start and plain(town) in plain(z[6]) and (z[1] == "ch" if t[0] == "c" else z[1] == {"a": "atp", "w": "wta"}[t[0]])), None)
     if not z:
         if start >= TODAY: print("  no event for", t, start, town)
         continue
-    for n in names.split(","): put(z, n, how)
+    for n in names.split(","): put(z, n, how, tag)
 
 # ---------- Wikipedia ----------
 WK = "https://en.wikipedia.org/w/api.php"; LINK = re.compile(r"\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]")
@@ -87,12 +87,13 @@ for title, y in pages().items():
 for z in NX:
     f = os.path.join(ST, "acc", f"{z[7][0]}{z[5][:4]}-{z[7].split('-', 1)[1]}.json") if z[7] else ""
     if LET[z[1]] != "w" or not os.path.exists(f): continue
-    L = json.load(open(f)); k = key(z); ids = {q: {i for i in (N.find("w", n) for n in L[q]) if i} for q in "MQ"}
+    L = json.load(open(f)); k = key(z); ids = {q: {i for i in (N.find("w", n) for n in L[q]) if i} for q in "MQ"}; r = sorted(N.n[i][3] or 9999 for i in ids["M"]); cut = r[len(r) * 3 // 4] if r else 0
     for i in [i for i, d in IN.items() if k in d]:
         if i in ids["M"] | ids["Q"]: continue
         if IN[i][k] == "q":
             if L["Q"]: del IN[i][k]
-        elif (i, k) not in TAG: del IN[i][k]; OUT.setdefault(i, set()).add(k)
+        elif (i, k) in TAG: continue
+        elif (N.n[i][3] or 9999) <= cut: del IN[i][k]; OUT.setdefault(i, set()).add(k)      # he would be in by ranking; anybody else has a wild card
     for q, how in (("Q", "q"), ("M", "")):
         for n in L[q]: put(z, n, how)
         for i in ids[q]: IN[i][k] = how; OUT.get(i, set()).discard(k)

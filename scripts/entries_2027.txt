@@ -29,3 +29,5 @@ a-|2027-01-17|Melbourne|Jannik Sinner,Matteo Berrettini
 w-|2027-01-17|Melbourne|Madison Keys
 a-|2027-01-04|Brisbane|Joao Fonseca
 a?|2027-04-03|Monte|Jannik Sinner
+w+|2027-01-11|Adelaide|Talia Gibson,Kimberly Birrell,Daria Kasatkina,Storm Hunter
+a+|2027-01-11|Adelaide|Thanasi Kokkinakis,Cruz Hewitt
